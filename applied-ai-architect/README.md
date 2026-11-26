@@ -1,17 +1,17 @@
-# Applied AI Architect Track: Vendor-Neutral Solution Architecture with Claude and OpenAI
+# Track 3 · Applied AI Architect (Vendor-Neutral)
 
-> **Goal:** be job-ready as an **Applied AI Solution Architect** · **Main certification served:** Claude Certified Architect – Professional (**CCAR-P**), plus parts of CCAO-F and CCDV-F · **OpenAI Academy courses served:** Scope AI Solutions, Evaluate AI Applications, Build with RAG, Optimize AI Application Performance, AI Leadership · **Status:** 19 chapters planned, capstones 01–04 written (📝), capstones 05–06 planned · **Facts checked:** 2026-10-03
+> **Goal:** be job-ready as an **Applied AI Solution Architect** · **Main certification served:** Claude Certified Architect – Professional (**CCAR-P**), plus parts of CCAO-F and CCDV-F · **OpenAI Academy courses served:** Scope AI Solutions, Evaluate AI Applications, Build with RAG, Optimize AI Application Performance, AI Leadership · **Status:** 19 chapters planned, capstones 01–04 written (📝), capstones 05–06 planned · **Facts checked:** 2026-11-26
 
-The [Claude path](../anthropic-claude/README.md) and the [OpenAI path](../openai-codex/README.md) teach how each vendor's platform works: APIs, tools, agent SDKs, MCP, coding agents, batching and context. This third track covers the work that sits **above** any one vendor. That is what an applied AI architect does with a customer: find the right use case, design the system, prove it works with evals, secure and govern it, deploy it on the right platform, run it in production, and hand it over.
+The [Claude path](../anthropic-claude-solution-architect/README.md) and the [OpenAI path](../openai-codex-solution-architect/README.md) teach how each vendor's platform works: APIs, tools, agent SDKs, MCP, coding agents, batching and context. This third track covers the work that sits **above** any one vendor. That is what an applied AI architect does with a customer: find the right use case, design the system, prove it works with evals, secure and govern it, deploy it on the right platform, run it in production, and hand it over.
 
 Every chapter is written vendor-neutral first. Then it shows **the same solution built with Claude and with OpenAI** and compares the two on capability, cost, latency, governance and lock-in. Customers ask "Claude or OpenAI, and why?" in almost every engagement, so a side-by-side comparison is the most useful thing an architect can bring.
 
 ```mermaid
 flowchart LR
-    P["00 Prerequisites"] --> A
+    P["AI architect foundations"] --> A
     P --> O
-    A["anthropic-claude/<br/>Claude mechanics<br/>(chapters 01–22)"] --> T
-    O["openai-codex/<br/>OpenAI mechanics<br/>(chapters 01–24)"] --> T
+    A["anthropic-claude-solution-architect/<br/>Claude mechanics<br/>(chapters 01–22)"] --> T
+    O["openai-codex-solution-architect/<br/>OpenAI mechanics<br/>(chapters 01–24)"] --> T
     T["applied-ai-architect/<br/>vendor-neutral architecture<br/>and delivery (chapters 01–19)"] --> K["capstones/<br/>6 end-to-end builds<br/>in both stacks"]
     A --> CF(("CCAR-F"))
     K --> CF
@@ -50,13 +50,13 @@ flowchart LR
 
 You do **not** need a machine-learning background. Where an architect needs ML basics (for example to judge a fine-tuning proposal), chapter 05 teaches just enough.
 
-**Prerequisites:** [00-prerequisites](../00-prerequisites/README.md), plus the Claude path chapters 01–06 or the OpenAI path chapters 01–06. Chapters 01 and 02 of this track are the exception: they target business users (CCAO-F) and need no coding background.
+**Prerequisites:** [ai-architect-foundations](../ai-architect-foundations/README.md), plus the Claude path chapters 01–06 or the OpenAI path chapters 01–06. Chapters 01 and 02 of this track are the exception: they target business users (CCAO-F) and need no coding background.
 
 ---
 
 ## How this track relates to the vendor tracks
 
-| | `anthropic-claude/` | `openai-codex/` | `applied-ai-architect/` (this track) |
+| | `anthropic-claude-solution-architect/` | `openai-codex-solution-architect/` | `applied-ai-architect/` (this track) |
 |---|---|---|---|
 | **Question it answers** | How does Claude work, and how do I build with it? | How does the OpenAI platform work, and how is it different from Claude? | What should we build, why, and how do we prove, secure, ship and run it? |
 | **Unit of study** | API features, SDKs, Claude Code | API features, SDKs, Codex | Decisions, patterns, trade-offs, deliverables |
@@ -72,24 +72,27 @@ You do **not** need a machine-learning background. Where an architect needs ML b
 
 ### Anthropic: Claude Certified Architect – Professional (CCAR-P) relies on this track
 
-CCAR-P (63 items, 120 minutes, scaled passing score 720 out of 1,000; exam guide v1.0, effective July 2026) is aimed at architects who own Claude solutions end to end. Its blueprint is mostly vendor-neutral. The guide lists **38 task statements**; this repo's requirement checklist splits their enumerated sub-points into 87 items. **29 of the 38 statements (69 of the 87 items) have their primary home in this track**:
+CCAR-P (120 minutes, scaled passing score 720 out of 1,000, $175) is aimed at architects who own Claude solutions end to end. Its blueprint is mostly vendor-neutral. Tests taken through 6 December 2026 use exam guide v1.1 (effective November 2026, same content as v1.0): 63 items. **From 7 December 2026** a revised guide applies: 70 items (60 scored, 10 unscored), the same seven domains with new weights, and CCAR-F recommended but not required. The date you test decides which version you take. The v1.1 guide lists **38 task statements**; this repo's requirement checklist splits their enumerated sub-points into 87 items. **29 of the 38 statements (69 of the 87 items) have their primary home in this track**:
 
-| CCAR-P domain | Weight | Where it is taught |
-|---|---|---|
-| 1. Solution Design & Architecture | 17% | Chapters 03, 04 (4 of 6 task statements); multi-agent design and decomposition are in Claude 03 and 08 |
-| 2. Claude Models, Prompting & Context Engineering | 13% | The Claude track (Claude 06, 11, and planned 16 and 17) for all 5 statements; chapter 11 here covers the "guardrails" part of the system-prompt statement |
-| 3. Integration | 19% | Chapters 04, 06, 07, 10, 15, 16 (all 8 task statements) |
-| 4. Evaluation, Testing & Optimization | 16% | Chapters 08, 09, 15, 16 (all 6) |
-| 5. Governance, Safety & Risk Management | 14% | Chapters 11, 12 (all 5) |
-| 6. Stakeholder Communication & Lifecycle Management | 14% | Chapters 03, 18, 19 (all 5) |
-| 7. Developer Productivity & Operational Enablement | 7% | Mostly the Claude track (planned Claude 19 and 20); chapter 16 here covers one of the 3 statements (debugging and operational support) |
+| CCAR-P domain | Weight to 6 Dec 2026 | Weight from 7 Dec 2026 | Where it is taught |
+|---|---|---|---|
+| 1. Solution Design & Architecture | 17% | 18% | Chapters 03, 04 (4 of 6 task statements); multi-agent design and decomposition are in Claude 03 and 08 |
+| 2. Claude Models, Prompting & Context Engineering | 13% | 13% | The Claude track (Claude 06, 11, and planned 16 and 17) for all 5 statements; chapter 11 here covers the "guardrails" part of the system-prompt statement |
+| 3. Integration | 19% | 21% | Chapters 04, 06, 07, 10, 15, 16 (all 8 task statements) |
+| 4. Evaluation, Testing & Optimization | 16% | 17% | Chapters 08, 09, 15, 16 (all 6) |
+| 5. Governance, Safety & Risk Management | 14% | 16% | Chapters 11, 12 (all 5) |
+| 6. Stakeholder Communication & Lifecycle Management | 14% | 7% | Chapters 03, 18, 19 (all 5) |
+| 7. Developer Productivity & Operational Enablement | 7% | 8% | Mostly the Claude track (planned Claude 19 and 20); chapter 16 here covers one of the 3 statements (debugging and operational support) |
 
-The CCAR-P guide's "How to Prepare" section recommends building and operating at least one end-to-end Claude solution that includes RAG, evaluation and observability. Capstone 05 is that build. A CCAR-P study path (blueprint review, scenario drills, an original mock exam) is planned at `anthropic-claude/exam-prep/ccar-p`.
+> **Note: changed since 2026-10-03.** The 7 December blueprint moves weight from Stakeholder Communication (14% → 7%) to Integration, Governance and Evaluation. The task-statement counts and the "where it is taught" column still follow the v1.1 guide; this repo's CCAR-P checklist has not yet been regenerated from the 7 December guide.
+
+The CCAR-P guide's "How to Prepare" section recommends building and operating at least one end-to-end Claude solution that includes RAG, evaluation and observability. Capstone 05 is that build. A CCAR-P study path (blueprint review, scenario drills, an original mock exam) is planned at `anthropic-claude-solution-architect/exam-prep/ccar-p`.
 
 ### Other Anthropic certifications
 
-- **CCAO-F (Claude Certified Associate – Foundations):** chapters 01, 02, 11, 12, 17 and 18 cover its business-facing domains: prompting and task execution, output evaluation, workflow design, governance and responsible use, and troubleshooting. About half of the CCAO-F checklist lives here; the rest is in the Claude track (product and model selection, configuration and knowledge management).
-- **CCDV-F (Claude Certified Developer – Foundations):** chapters 03, 04, 08, 10, 11, 13, 16 and 19 cover domain 7 (Security and Safety), which lives almost entirely here, plus a few weighted skills from other domains: Agent Architecture (domain 1), Understanding Requirements and Systems Life Cycle (domain 2), and trace analysis for debugging (domain 4). The rest of CCDV-F is in the Claude track.
+- **CCAO-F (Claude Certified Associate – Foundations):** chapters 01, 02, 11, 12, 17 and 18 cover its business-facing domains: prompting and task execution, output evaluation, workflow design, governance and responsible use, and troubleshooting. About half of the CCAO-F checklist lives here; the rest is in the Claude track (product and model selection, configuration and knowledge management). From 7 December 2026 CCAO-F has 70 items (60 scored) in 6 domains instead of 7; Troubleshooting is no longer a domain of its own.
+- **CCDV-F (Claude Certified Developer – Foundations):** chapters 03, 04, 08, 10, 11, 13, 16 and 19 cover domain 7 (Security and Safety), which lives almost entirely here, plus a few weighted skills from other domains: Agent Architecture (domain 1), Understanding Requirements and Systems Life Cycle (domain 2), and trace analysis for debugging (domain 4). The rest of CCDV-F is in the Claude track. From 7 December 2026 CCDV-F has 70 items (60 scored) and 8 reweighted domains whose objectives are named skills; Security and Safety stays at 8%.
+- **CCDV-P (Claude Certified Developer – Professional, new in November 2026):** the fifth Claude certification ($175, 70 items with 60 scored, 120 minutes, guide v1.0). It targets senior engineers who run Claude systems in production. Its vendor-neutral domains line up with chapters here: Production Integration, Reliability, and Knowledge Grounding (20%) with chapters 06, 07 and 13; Observability and Production Monitoring (12%) with 16; Evaluation Engineering and Quality Assurance (12%) with 08 and 09; Cost and Latency Optimization at Scale (8%) with 15; Runtime Guardrails and Production Security (11%) with 10 and 11. The agent-architecture, debugging and agent-fleet domains are mostly Claude-track material. This mapping is by domain name only; the repo has no CCDV-P checklist yet.
 - **CCAR-F (Claude Certified Architect – Foundations):** CCAR-F is taught in the Claude track. Its four official preparation exercises become [capstones 01–04](#capstones), built in both stacks. The six official exam scenarios are mapped to the capstones in [capstones/README.md](capstones/README.md).
 
 ### OpenAI Academy: the API pathway and AI Leadership
@@ -100,13 +103,13 @@ OpenAI has no proctored architect certification. Its Academy issues course badge
 |---|---|
 | Scope AI Solutions | Chapters 03 (main), 04, 05, 08, 19 |
 | Evaluate AI Applications | Chapters 08 (main), 09, 11 |
-| Design and Build Agentic Systems | Mostly the OpenAI track ([03](../openai-codex/03-agents-sdk-and-agents-api/README.md), [08](../openai-codex/08-task-decomposition-and-orchestration/README.md)); its deliverable (a multi-agent workflow tested against outcome and safety requirements) is built across capstones 01 (safety and escalation) and 02 (multi-agent orchestration) |
-| Build with Retrieval-Augmented Generation | Chapters 06, 07 (main), 05; OpenAI [04](../openai-codex/04-built-in-tools-and-mcp/README.md) for `file_search`; its deliverable is built in capstone 05 |
-| Optimize AI Application Performance | Chapters 09, 15, 16 (main), 05; OpenAI [07](../openai-codex/07-batch-and-cost/README.md) for Batch and caching |
+| Design and Build Agentic Systems | Mostly the OpenAI track ([03](../openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md), [08](../openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md)); its deliverable (a multi-agent workflow tested against outcome and safety requirements) is built across capstones 01 (safety and escalation) and 02 (multi-agent orchestration) |
+| Build with Retrieval-Augmented Generation | Chapters 06, 07 (main), 05; OpenAI [04](../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md) for `file_search`; its deliverable is built in capstone 05 |
+| Optimize AI Application Performance | Chapters 09, 15, 16 (main), 05; OpenAI [07](../openai-codex-solution-architect/07-batch-and-cost/README.md) for Batch and caching |
 | AI Leadership (standalone course) | Chapters 02, 03, 12, 17, 18, 19; its "AI strategy brief" deliverable is built in capstone 06 |
 | Foundations pathway (AI Foundations, Applied AI Foundations, Agents and Workflows) | Chapters 01, 02 |
 
-Badge rules, assessment formats and a checklist per course are planned at `openai-codex/exam-prep`.
+Badge rules, assessment formats and a checklist per course are planned at `openai-codex-solution-architect/exam-prep`.
 
 ---
 
@@ -190,7 +193,7 @@ A gap review in November 2026 found these applied topics thin or missing across 
 - **14 · Cloud deployment**
   - Four paths: Claude Enterprise direct, Bedrock, Vertex AI, Microsoft Foundry
   - A one-page deployment decision doc: cloud commitments, buying route, compliance, who owns seats and budgets
-  - Feature-parity gaps found before contract (builds on [Claude chapter 01 §1.8](../anthropic-claude/01-claude-api-fundamentals/README.md))
+  - Feature-parity gaps found before contract (builds on [Claude chapter 01 §1.8](../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md))
   - Three separate data controls: no-training default, custom retention, Zero Data Retention
   - Residency and ZDR/HIPAA eligibility question bank for security reviews
   - Feeds: Product Foundations; Deployment Architecture; Security and Governance
@@ -242,14 +245,14 @@ The matrix has **113 competencies in 16 areas**. 88 of them have their primary h
 |---|---|---|---|---|---|
 | **DISC** | Customer discovery, use-case scoping and ROI | 6 | 40 | Technical discovery and requirements translation | Chapter 03 (5 competencies), chapter 17 (account plan); capstone 06 |
 | **ARCH** | Solution design and reference architectures | 6 | 39 | Model selection and trade-off reasoning | Chapters 04 (end-to-end design, blueprints, resilience), 05 (model choice, multi-model), 14 (cloud foundations); every capstone |
-| **BUILD** | Hands-on engineering and prototyping | 7 | 39 | Python proficiency | [00-prerequisites](../00-prerequisites/README.md) (Python, TypeScript), chapter 19 (prototyping, production delivery), chapter 14 (CI/CD and IaC), planned Claude 14 (API integration) and Claude 19 (coding agents); capstone 04 |
-| **PROMPT** | Prompt and context engineering | 6 | 21 | Advanced prompt engineering | [Claude 06](../anthropic-claude/06-prompt-engineering/README.md), [Claude 11](../anthropic-claude/11-context-management/README.md), [Claude 02](../anthropic-claude/02-tool-use/README.md) (structured outputs), [Claude 08](../anthropic-claude/08-task-decomposition/README.md) (chaining), planned Claude 14 (reasoning control); chapter 09 here (prompt versioning) |
-| **AGENT** | Tool use and agents | 11 | 21 | Agent architecture and agentic workflows | Chapter 04 (agent architecture), [Claude 02](../anthropic-claude/02-tool-use/README.md), [Claude 03](../anthropic-claude/03-agent-sdk/README.md), [Claude 04](../anthropic-claude/04-model-context-protocol/README.md), [Claude 09](../anthropic-claude/09-escalation-human-in-the-loop/README.md), [OpenAI 03](../openai-codex/03-agents-sdk-and-agents-api/README.md), [OpenAI 04](../openai-codex/04-built-in-tools-and-mcp/README.md), planned Claude 21 (memory, frameworks), chapter 14 (cloud agent runtimes); capstones 01, 02 |
+| **BUILD** | Hands-on engineering and prototyping | 7 | 39 | Python proficiency | [ai-architect-foundations](../ai-architect-foundations/README.md) (Python, TypeScript), chapter 19 (prototyping, production delivery), chapter 14 (CI/CD and IaC), planned Claude 14 (API integration) and Claude 19 (coding agents); capstone 04 |
+| **PROMPT** | Prompt and context engineering | 6 | 21 | Advanced prompt engineering | [Claude 06](../anthropic-claude-solution-architect/06-prompt-engineering/README.md), [Claude 11](../anthropic-claude-solution-architect/11-context-management/README.md), [Claude 02](../anthropic-claude-solution-architect/02-tool-use/README.md) (structured outputs), [Claude 08](../anthropic-claude-solution-architect/08-task-decomposition/README.md) (chaining), planned Claude 14 (reasoning control); chapter 09 here (prompt versioning) |
+| **AGENT** | Tool use and agents | 11 | 21 | Agent architecture and agentic workflows | Chapter 04 (agent architecture), [Claude 02](../anthropic-claude-solution-architect/02-tool-use/README.md), [Claude 03](../anthropic-claude-solution-architect/03-agent-sdk/README.md), [Claude 04](../anthropic-claude-solution-architect/04-model-context-protocol/README.md), [Claude 09](../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md), [OpenAI 03](../openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md), [OpenAI 04](../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md), planned Claude 21 (memory, frameworks), chapter 14 (cloud agent runtimes); capstones 01, 02 |
 | **RAG** | RAG, retrieval, embeddings and vector stores | 7 | 15 | RAG architecture and grounding | Chapters 06 (pipeline), 07 (strategy, quality, freshness, enterprise data); capstone 05 |
 | **EVAL** | Evaluation: offline, online, LLM-as-judge, red teaming | 9 | 21 | Use-case-specific evaluation frameworks | Chapters 08 (frameworks, graders, datasets, agent evals), 09 (online evals, release gates), 10 (red teaming), 11 (safety and fairness evals); capstones 01, 05 |
-| **SAFE** | Safety, guardrails, security and compliance | 11 | 29 | Responsible AI and safety-first judgment | Chapters 10 (injection, PII, agent access), 11 (guardrails, responsible AI), 12 (compliance, audit), 14 (residency); [Claude 12](../anthropic-claude/12-provenance/README.md) (citations and hallucination mitigation) |
+| **SAFE** | Safety, guardrails, security and compliance | 11 | 29 | Responsible AI and safety-first judgment | Chapters 10 (injection, PII, agent access), 11 (guardrails, responsible AI), 12 (compliance, audit), 14 (residency); [Claude 12](../anthropic-claude-solution-architect/12-provenance/README.md) (citations and hallucination mitigation) |
 | **CLOUD** | Deployment on cloud platforms | 9 | 10 | Deployment options, quotas and throughput | Chapter 14 (all three clouds for Claude, Azure and Bedrock for OpenAI), chapter 18 (cloud-partner co-sell) |
-| **COST** | Cost and latency optimization | 7 | 17 | Throughput and scaling at production volume | Chapter 15 (trade-offs, routing, budgets, scale), [Claude 07](../anthropic-claude/07-message-batches/README.md) and [OpenAI 07](../openai-codex/07-batch-and-cost/README.md) (batch), planned Claude 16 (prompt caching) and Claude 14 (streaming); capstone 03 |
+| **COST** | Cost and latency optimization | 7 | 17 | Throughput and scaling at production volume | Chapter 15 (trade-offs, routing, budgets, scale), [Claude 07](../anthropic-claude-solution-architect/07-message-batches/README.md) and [OpenAI 07](../openai-codex-solution-architect/07-batch-and-cost/README.md) (batch), planned Claude 16 (prompt caching) and Claude 14 (streaming); capstone 03 |
 | **OBS** | Observability, monitoring and troubleshooting | 5 | 22 | Troubleshooting and root-cause analysis | Chapter 16 (tracing, monitoring, root-cause analysis, incidents), chapter 17 (adoption and value tracking); capstone 05 |
 | **TUNE** | Fine-tuning vs prompting trade-offs | 4 | 17 | ML and data-science foundations | Chapter 05 (all four competencies) |
 | **MM** | Multimodal and voice | 3 | 9 | Vision and document understanding | Planned Claude 15 (vision and PDFs), planned OpenAI 15 (image generation) and OpenAI 23 (realtime voice) |
@@ -263,23 +266,23 @@ The two strongest areas by demand (CHANGE and DISC) are almost absent from vendo
 
 ## Claude ↔ OpenAI at the architecture level
 
-The [API-level translation table](../openai-codex/README.md#claude--openai-concept-mapping) in the OpenAI path maps every parameter and field. This table stays at the level an architect presents to a customer: which building block each vendor offers for each architectural concern, and where the repo teaches it.
+The [API-level translation table](../openai-codex-solution-architect/README.md#claude--openai-concept-mapping) in the OpenAI path maps every parameter and field. This table stays at the level an architect presents to a customer: which building block each vendor offers for each architectural concern, and where the repo teaches it.
 
 | Architectural concern | Claude | OpenAI | Where to learn it |
 |---|---|---|---|
-| Core model call | Messages API (stateless) | Responses API (stateless or server-stateful) | [Claude 01](../anthropic-claude/01-claude-api-fundamentals/README.md), [OpenAI 01](../openai-codex/01-responses-api-fundamentals/README.md) |
-| Reliable structured output | Strict tool schemas, JSON-schema output format | Strict function tools, Structured Outputs | [Claude 02](../anthropic-claude/02-tool-use/README.md), [OpenAI 02](../openai-codex/02-function-calling-and-structured-outputs/README.md) |
-| Agent runtime you embed | Claude Agent SDK (the Claude Code harness as a library) | OpenAI Agents SDK (orchestration library on top of Responses) | [Claude 03](../anthropic-claude/03-agent-sdk/README.md), [OpenAI 03](../openai-codex/03-agents-sdk-and-agents-api/README.md) |
-| Managed agent runtime | Claude Managed Agents (beta) | Agents API (beta) | [OpenAI 03](../openai-codex/03-agents-sdk-and-agents-api/README.md); planned Claude 21 |
-| Multi-agent pattern | Coordinator with subagents (the Agent tool, called `Task` in the exam guide) | Agents-as-tools (coordinator keeps control) or handoffs (control moves) | [Claude 08](../anthropic-claude/08-task-decomposition/README.md), [OpenAI 08](../openai-codex/08-task-decomposition-and-orchestration/README.md) |
-| Deterministic policy enforcement | Hooks (for example `PreToolUse`) and permission modes | Tool guardrails, input/output guardrails, tool approvals | [Claude 03](../anthropic-claude/03-agent-sdk/README.md), [Claude 09](../anthropic-claude/09-escalation-human-in-the-loop/README.md), [OpenAI 09](../openai-codex/09-escalation-human-in-the-loop/README.md) |
-| Tool and data integration | MCP (Claude Code, Agent SDK, MCP connector in the API) | MCP (remote MCP tool in Responses, Agents SDK, Codex) | [Claude 04](../anthropic-claude/04-model-context-protocol/README.md), [OpenAI 04](../openai-codex/04-built-in-tools-and-mcp/README.md) |
-| Retrieval (RAG) | Bring your own retriever; Anthropic has no first-party embedding model (its docs point to Voyage AI) | Embeddings, vector stores and the hosted `file_search` tool | [OpenAI 04](../openai-codex/04-built-in-tools-and-mcp/README.md); planned chapters 06–07 here |
-| Citations and provenance | Claim-to-source mapping in your own schema, plus API citations | Annotations on output, plus your own schema | [Claude 12](../anthropic-claude/12-provenance/README.md); planned OpenAI 12 |
-| Bulk, non-urgent work | Message Batches API (50% off, results within 24 h) | Batch API (50% off, results within 24 h; JSONL upload) | [Claude 07](../anthropic-claude/07-message-batches/README.md), [OpenAI 07](../openai-codex/07-batch-and-cost/README.md) |
-| Prompt caching | `cache_control` (explicit breakpoints or automatic) | Automatic prefix caching; explicit mode on newer models | [OpenAI 07](../openai-codex/07-batch-and-cost/README.md); planned Claude 16 |
-| Coding agent for a team | Claude Code with `CLAUDE.md`, rules, skills, hooks | Codex with `AGENTS.md`, skills, approval and sandbox policies | [Claude 05](../anthropic-claude/05-claude-code/README.md), [OpenAI 05](../openai-codex/05-codex/README.md) |
-| Evaluation | Your own harness | Your own harness or Promptfoo (the OpenAI Evals platform is being retired) | [Claude 06](../anthropic-claude/06-prompt-engineering/README.md), [OpenAI 06](../openai-codex/06-prompt-engineering-and-evals/README.md); planned chapter 08 here |
+| Core model call | Messages API (stateless) | Responses API (stateless or server-stateful) | [Claude 01](../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md), [OpenAI 01](../openai-codex-solution-architect/01-responses-api-fundamentals/README.md) |
+| Reliable structured output | Strict tool schemas, JSON-schema output format | Strict function tools, Structured Outputs | [Claude 02](../anthropic-claude-solution-architect/02-tool-use/README.md), [OpenAI 02](../openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md) |
+| Agent runtime you embed | Claude Agent SDK (the Claude Code harness as a library) | OpenAI Agents SDK (orchestration library on top of Responses) | [Claude 03](../anthropic-claude-solution-architect/03-agent-sdk/README.md), [OpenAI 03](../openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md) |
+| Managed agent runtime | Claude Managed Agents (beta) | Agents API (beta) | [OpenAI 03](../openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md); planned Claude 21 |
+| Multi-agent pattern | Coordinator with subagents (the Agent tool, called `Task` in the exam guide) | Agents-as-tools (coordinator keeps control) or handoffs (control moves) | [Claude 08](../anthropic-claude-solution-architect/08-task-decomposition/README.md), [OpenAI 08](../openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md) |
+| Deterministic policy enforcement | Hooks (for example `PreToolUse`) and permission modes | Tool guardrails, input/output guardrails, tool approvals | [Claude 03](../anthropic-claude-solution-architect/03-agent-sdk/README.md), [Claude 09](../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md), [OpenAI 09](../openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md) |
+| Tool and data integration | MCP (Claude Code, Agent SDK, MCP connector in the API) | MCP (remote MCP tool in Responses, Agents SDK, Codex) | [Claude 04](../anthropic-claude-solution-architect/04-model-context-protocol/README.md), [OpenAI 04](../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md) |
+| Retrieval (RAG) | Bring your own retriever; Anthropic has no first-party embedding model (its docs point to Voyage AI) | Embeddings, vector stores and the hosted `file_search` tool | [OpenAI 04](../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md); planned chapters 06–07 here |
+| Citations and provenance | Claim-to-source mapping in your own schema, plus API citations | Annotations on output, plus your own schema | [Claude 12](../anthropic-claude-solution-architect/12-provenance/README.md); planned OpenAI 12 |
+| Bulk, non-urgent work | Message Batches API (50% off, results within 24 h) | Batch API (50% off, results within 24 h; JSONL upload) | [Claude 07](../anthropic-claude-solution-architect/07-message-batches/README.md), [OpenAI 07](../openai-codex-solution-architect/07-batch-and-cost/README.md) |
+| Prompt caching | `cache_control` (explicit breakpoints or automatic) | Automatic prefix caching; explicit mode on newer models | [OpenAI 07](../openai-codex-solution-architect/07-batch-and-cost/README.md); planned Claude 16 |
+| Coding agent for a team | Claude Code with `CLAUDE.md`, rules, skills, hooks | Codex with `AGENTS.md`, skills, approval and sandbox policies | [Claude 05](../anthropic-claude-solution-architect/05-claude-code/README.md), [OpenAI 05](../openai-codex-solution-architect/05-codex/README.md) |
+| Evaluation | Your own harness | Your own harness or Promptfoo (the OpenAI Evals platform is being retired) | [Claude 06](../anthropic-claude-solution-architect/06-prompt-engineering/README.md), [OpenAI 06](../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md); planned chapter 08 here |
 | Enterprise workspace | Claude Enterprise | ChatGPT Enterprise | Planned chapter 17 here, planned Claude 22 and OpenAI 22 |
 | Hyperscaler availability | Amazon Bedrock, Google Cloud (Gemini Enterprise Agent Platform, formerly Vertex AI), Microsoft Foundry | Azure (Microsoft Foundry), Amazon Bedrock | Planned chapter 14 here |
 | Voice and image generation | No first-party speech or image-generation API | Realtime API; image generation | Planned OpenAI 15 and 23 |
@@ -413,12 +416,12 @@ This page is the track overview: it maps certifications, courses and role compet
 
 ## Sources and credits
 
-- **Official exam guides:** Claude Certified Architect – Foundations and – Professional, Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (exam guides v1.0, effective July 2026). Domain names and weights above come from these guides. Where this page and the official guides disagree, the guides win.
+- **Official exam guides:** Claude Certified Architect – Foundations and – Professional, Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (exam guides v1.1, effective November 2026, plus the revised CCAR-P, CCDV-F and CCAO-F guides effective 7 December 2026), and Claude Certified Developer – Professional (guide v1.0, November 2026). All are linked from the [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications). Domain names and weights above come from these guides. Where this page and the official guides disagree, the guides win.
 - **OpenAI Academy:** the API, Codex and Foundations pathway pages and the AI Leadership course at [academy.openai.com](https://academy.openai.com), plus the [OpenAI developer learning tracks](https://developers.openai.com/tracks/ai-application-development).
 - **Role competency matrix:** this repo's own analysis of public Anthropic and OpenAI job postings and of the AWS, Google Cloud and Microsoft generative-AI certification guides, as of 2026-10-03. The keyword-based demand scores are a heuristic, not a hiring guarantee.
 - **Community study guide:** [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect/blob/main/guide_en.md). The capstones build on its walkthroughs of the CCAR-F exercises, rewritten and extended to both vendors in my own words.
-- Facts checked on **2026-10-03**. Certification programs and product names change often, so please open an issue if something looks out of date.
+- Facts checked on **2026-10-03**; certification facts re-checked on **2026-11-26**. Certification programs and product names change often, so please open an issue if something looks out of date.
 
 ---
 
-[↑ Root README](../README.md) | [← OpenAI path](../openai-codex/README.md) | [Capstones →](capstones/README.md)
+[↑ Root README](../README.md) | [← OpenAI path](../openai-codex-solution-architect/README.md) | [Capstones →](capstones/README.md)

@@ -1,4 +1,4 @@
-# Loads only in a trusted repo
+# Loads only in a trusted project: interactive trust, or `codex exec --trust` in CI (Codex CLI 0.169+)
 model = "gpt-6-luna"
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"

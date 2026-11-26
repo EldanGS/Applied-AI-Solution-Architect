@@ -3,6 +3,8 @@
 > **Certs and courses served:** CCAO-F Domain 4 — Workflow Integration and Solution Design (**16%**, tasks 4.1–4.4) and Domain 7 — Troubleshooting and Optimization (**10%**, task 7.3) · OpenAI Academy Foundations pathway: **Applied AI Foundations** and **Agents and Workflows**; AI Leadership ("Designing AI workflows") · Role area **CHANGE** (workflow redesign)
 > **Est. time:** 4–5 hours (reading + 2 notebooks) · **Status:** [ ] not started
 
+> **Note: changed since 2026-10-03.** The CCAO-F weights above are the blueprint for tests taken through 6 December 2026. From 7 December 2026 the exam has 6 domains; this chapter's domain becomes D4 Workflow Design and Integration (18%), and Troubleshooting is no longer a domain of its own. The skills in this chapter do not change.
+
 Most people use AI one prompt at a time: they ask, read the answer, and start again the next day. This chapter is about the step after that, from **"I use AI"** to **"our process uses AI"**. You take a piece of recurring work, break it into steps, decide for each step whether AI does it, a human keeps it or the two share it, add review checkpoints where mistakes would hurt, and hand larger pieces to an agent with a clear brief. The design is the same whether the work runs in Claude or in ChatGPT; only the place it lives changes ([2.11](#211-claude-and-openai-side-by-side)).
 
 The README needs no coding background. The notebooks turn the worksheets into small Python functions so you can test your decisions.
@@ -18,7 +20,7 @@ The README needs no coding background. The notebooks turn the worksheets into sm
 
 ## Prerequisites
 
-None for the README. For the notebooks: the venv from [00-prerequisites](../../00-prerequisites/README.md). Helpful background: [Claude 06 §6.4](../../anthropic-claude/06-prompt-engineering/README.md#64-the-interview-pattern) (the interview pattern), [Claude 08 §8.11](../../anthropic-claude/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens) (decomposing a request) and [chapter 01](../01-ai-fluency-prompting-and-output-validation/README.md) of this track (AI fluency, prompting and output validation; its [§1.3](../01-ai-fluency-prompting-and-output-validation/README.md#13-delegation-choosing-the-mode-of-collaboration) introduces Delegation for single tasks).
+None for the README. For the notebooks: the venv from [ai-architect-foundations](../../ai-architect-foundations/README.md). Helpful background: [Claude 06 §6.4](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#64-the-interview-pattern) (the interview pattern), [Claude 08 §8.11](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens) (decomposing a request) and [chapter 01](../01-ai-fluency-prompting-and-output-validation/README.md) of this track (AI fluency, prompting and output validation; its [§1.3](../01-ai-fluency-prompting-and-output-validation/README.md#13-delegation-choosing-the-mode-of-collaboration) introduces Delegation for single tasks).
 
 ## Concepts
 
@@ -84,7 +86,7 @@ class Step:
 
 AI is useful before it does any step: it can help you **analyze the requirements**, **plan** the workflow and **iterate on the design**. Three habits make that work:
 
-1. **Let it interview you.** Describe the goal and ask it to ask you questions, one at a time, about inputs, users, volumes, deadlines and what "good" looks like ([Claude 06 §6.4](../../anthropic-claude/06-prompt-engineering/README.md#64-the-interview-pattern)).
+1. **Let it interview you.** Describe the goal and ask it to ask you questions, one at a time, about inputs, users, volumes, deadlines and what "good" looks like ([Claude 06 §6.4](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#64-the-interview-pattern)).
 2. **Ask for a structured plan, not prose:** the step table from 2.2 plus **assumptions** and **open questions**. You check the assumptions; the model cannot know your org.
 3. **Ask for options, then choose.** "Give me two designs for this workflow, one that changes as little as possible and one that redesigns it, with the trade-offs." Then refine one with feedback from the people who run it.
 
@@ -150,7 +152,7 @@ Checkpoints cost human time, so do not add one after every step. A good checkpoi
 
 **Review drafts and results, not just the final text.** For the digest: are the counts right (compare with the trend table), are the quotes verbatim (search the source), is every claim backed by the data, is anything important missing? Reading for style alone is a rubber stamp. Spot checks on AI-only steps work the same way on a sample, for example 20 random tags a week.
 
-Escalation rules and approval gates in code are taught in [Claude 09](../../anthropic-claude/09-escalation-human-in-the-loop/README.md#91-when-to-escalate) and [OpenAI 09](../../openai-codex/09-escalation-human-in-the-loop/README.md#91-when-to-escalate); checking claims against sources in [Claude 12 §12.10](../../anthropic-claude/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide).
+Escalation rules and approval gates in code are taught in [Claude 09](../../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate) and [OpenAI 09](../../openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate); checking claims against sources in [Claude 12 §12.10](../../anthropic-claude-solution-architect/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide).
 
 ### 2.6 Model and reasoning effort per step: quality, speed and cost
 
@@ -184,7 +186,7 @@ def openai_step(prompt: str, effort: str) -> str:
 # Fernhill: measure tagging at "low" vs "medium"; trend analysis -> "high"
 ```
 
-Model tiers and every effort value are in [Claude 06 §6.8](../../anthropic-claude/06-prompt-engineering/README.md#68-reasoning-sampling-and-grounding-on-current-models-expanded-beyond-the-guide) and [OpenAI 01 §1.7](../../openai-codex/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort).
+Model tiers and every effort value are in [Claude 06 §6.8](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#68-reasoning-sampling-and-grounding-on-current-models-expanded-beyond-the-guide) and [OpenAI 01 §1.7](../../openai-codex-solution-architect/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort).
 
 ### 2.7 From asking to assigning: the agent brief
 
@@ -270,9 +272,9 @@ The design (steps, decisions, checkpoints, brief, run log) is vendor-neutral. Wh
 |---|---|---|---|
 | Standing context for a team workflow | Projects (instructions + knowledge) | ChatGPT Projects | Planned Claude 22 / OpenAI 22 |
 | Hand a multi-step job to an agent in the app | Claude working on your files and apps (Cowork) | ChatGPT agent mode, workspace agents | Planned Claude 22 / OpenAI 22 |
-| Build the workflow in code | Messages API chain, Claude Agent SDK | Responses API, OpenAI Agents SDK | [Claude 08](../../anthropic-claude/08-task-decomposition/README.md), [OpenAI 08](../../openai-codex/08-task-decomposition-and-orchestration/README.md) |
+| Build the workflow in code | Messages API chain, Claude Agent SDK | Responses API, OpenAI Agents SDK | [Claude 08](../../anthropic-claude-solution-architect/08-task-decomposition/README.md), [OpenAI 08](../../openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md) |
 | Reasoning depth per step | `output_config={"effort": ...}` | `reasoning={"effort": ...}` | 2.6 |
-| Approval before risky actions | Agent SDK permission modes, `can_use_tool`, hooks | Agents SDK `needs_approval` | [Claude 09 §9.5](../../anthropic-claude/09-escalation-human-in-the-loop/README.md#95-human-approval-checkpoints-on-each-claude-surface-expanded-beyond-the-guide), [OpenAI 09 §9.4](../../openai-codex/09-escalation-human-in-the-loop/README.md#94-approval-gated-tools-in-the-agents-sdk) |
+| Approval before risky actions | Agent SDK permission modes, `can_use_tool`, hooks | Agents SDK `needs_approval` | [Claude 09 §9.5](../../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#95-human-approval-checkpoints-on-each-claude-surface-expanded-beyond-the-guide), [OpenAI 09 §9.4](../../openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#94-approval-gated-tools-in-the-agents-sdk) |
 
 Keep the workflow card free of vendor features so you can move it between tools; keep the vendor-specific setup (project instructions, approval settings) in a short appendix.
 
@@ -364,7 +366,7 @@ Keep the workflow card free of vendor features so you can move it between tools;
 - [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) (Claude docs): effort levels and when to use each
 - [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) (OpenAI docs): `reasoning.effort` and how to prompt reasoning models
 - [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) (Claude Help Center): standing instructions and knowledge for a workflow
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy): Delegation and project planning
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations) (Anthropic Academy): Delegation and project planning
 - [Workflow Integration & Solution Design](https://anthropic-partners.skilljar.com/path/claude-associate/workflow-integration-solution-design) (Anthropic Partner Academy, CCAO-F prep module)
 - [OpenAI Academy](https://academy.openai.com/): Foundations pathway (Applied AI Foundations, Agents and Workflows)
 

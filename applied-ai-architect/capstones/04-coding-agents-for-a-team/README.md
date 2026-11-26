@@ -21,10 +21,10 @@ This capstone asks you to do what an Applied AI architect does on a real engagem
 
 Everything here builds on two chapters. Read them first, because this capstone does not re-teach their basics:
 
-- [Claude Chapter 5 — Claude Code: Configuration and Workflows](../../../anthropic-claude/05-claude-code/README.md)
-- [OpenAI Chapter 5 — Codex: Configuration, Sandboxing and CI](../../../openai-codex/05-codex/README.md)
+- [Claude Chapter 5 — Claude Code: Configuration and Workflows](../../../anthropic-claude-solution-architect/05-claude-code/README.md)
+- [OpenAI Chapter 5 — Codex: Configuration, Sandboxing and CI](../../../openai-codex-solution-architect/05-codex/README.md)
 
-Useful but optional: [Claude Chapter 13 — Claude Code Built-in Tools](../../../anthropic-claude/13-claude-code-builtin-tools/README.md), for the Read/Grep/Glob exploration habits that the `codebase-map` skill relies on.
+Useful but optional: [Claude Chapter 13 — Claude Code Built-in Tools](../../../anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md), for the Read/Grep/Glob exploration habits that the `codebase-map` skill relies on.
 
 ## The brief
 
@@ -340,7 +340,8 @@ Design choices worth defending in a review:
 - **Trusted poster code.** `post-comments` checks out the **base** commit, so a PR cannot change the script that runs with a write token.
 - **Read-only means removed, not just un-approved.** On the CLI, `--allowedTools` only pre-approves the tools it names; every other tool stays available and is then decided by the permission mode and by any settings the checkout carries (and a `-p` session that does not fetch feature flags, for example with telemetry off, starts in `auto` mode from Claude Code v2.1.285). `--tools "Read,Grep,Glob"` removes every other built-in tool, `--disallowedTools "mcp__*"` removes MCP tools (which `--tools` does not cover), and `--permission-mode dontAsk` denies anything that would still prompt. In the Action, the prompt-driven automation mode grants no shell or GitHub API access until `--allowedTools` (or a settings `allow` rule) grants it, which is why the workflow only pre-approves `Bash(git diff *)` there.
 - **Fail closed.** `post-comments` runs with `always()` so it can still report, but it receives `needs.<job>.result` for both reviewers and exits 1 when either is not `success` (`failure`, `cancelled`, `skipped`) or its output is missing or unparseable, and says so in the review body. A required check that passes when no review happened is worse than no check.
-- **What a PR can change.** Without `--bare`, `claude -p` loads the checkout's hooks, `.mcp.json` servers and `CLAUDE.md` without a trust prompt. Codex skips project `.codex/` layers unless the project is trusted. Trust is recorded per path in the user's `~/.codex/config.toml` (`projects.<path>.trust_level`), which a fresh runner does not have; the docs do not say how `codex exec` treats a path with no entry, so put CI-critical Codex settings in the runner's own config, a profile or `-c` overrides rather than in the project layer. Treat PR-controlled config as untrusted input: on public repos GitHub withholds secrets from fork PRs, and for the CLI path you can run `claude --bare -p ... --append-system-prompt-file AGENTS.md` (note: `AGENTS.md`, because `--bare` skips `CLAUDE.md` and therefore its `@AGENTS.md` import).
+- **What a PR can change.** Without `--bare`, `claude -p` loads the checkout's hooks, `.mcp.json` servers and `CLAUDE.md` without a trust prompt. Codex skips project `.codex/` layers unless the project is trusted. Trust is recorded per path in the user's `~/.codex/config.toml` (`projects.<path>.trust_level`), which a fresh runner does not have. Since Codex CLI 0.169.0, `codex exec` and `codex review` keep project config and project MCP servers disabled in an untrusted directory, even with `--sandbox workspace-write`; `--trust` saves trust for the run's directory (it cannot be combined with `--ignore-user-config`). For a review of PR-controlled code, do not pass `--trust`: put CI-critical Codex settings in the runner's own config, a profile or `-c` overrides rather than in the project layer. Treat PR-controlled config as untrusted input: on public repos GitHub withholds secrets from fork PRs, and for the CLI path you can run `claude --bare -p ... --append-system-prompt-file AGENTS.md` (note: `AGENTS.md`, because `--bare` skips `CLAUDE.md` and therefore its `@AGENTS.md` import).
+- **Fork PRs are skipped by default (changed 2026-11-23).** Since `claude-code-action` v1.0.288, `allow_fork_prs` defaults to `"false"`. On a PR from a fork the step is skipped but shows green, posts nothing and leaves `structured_output` empty. The fail-closed rule above turns that into a visible failure instead of a silent pass. Set `allow_fork_prs: "true"` only after a security review, because a fork's content is untrusted input.
 - **CI context comes from the repo.** Testing standards and review criteria live in `AGENTS.md` (`## Code Review Rules`), which both agents read, so the CI prompt stays short.
 
 > **Checked offline only.** The practice notebook parses and audits `agent-review.yml` and tests `post_review.py` against a fake GitHub API (the poster reads the first page of 100 earlier comments and reviews; paginate for long-lived PRs). Neither has run on GitHub. Before relying on them, open one test PR and confirm that the Claude job passes the action's write-access check with the read-only `GITHUB_TOKEN`, that both `findings` outputs reach `post-comments`, and that the review posts once. The workflow pins `actions/checkout@v6` as in the Claude Code docs example; the Codex Action docs example uses `@v5`, and newer majors exist, so pin the major you have tested.
@@ -371,7 +372,7 @@ Test generation goes wrong in two predictable ways: it repeats scenarios the sui
 |---|---|---|
 | Write access | `--permission-mode acceptEdits` + `--allowedTools "Read,Grep,Glob,Edit,Write,Bash(python scripts/verify.py *)"` | `--sandbox workspace-write` |
 | Output | `--json-schema` with `tests_added`, `skipped_as_duplicate`, `verify_exit_code` | same schema via `--output-schema` |
-| In CI | Generate in a job without write permissions, upload the diff as an artifact, open the PR from a separate job (the Codex autofix pattern from [Chapter 5](../../../openai-codex/05-codex/README.md#510-github-openaicodex-actionv1-and-codex-review)) | same |
+| In CI | Generate in a job without write permissions, upload the diff as an artifact, open the PR from a separate job (the Codex autofix pattern from [Chapter 5](../../../openai-codex-solution-architect/05-codex/README.md#510-github-openaicodex-actionv1-and-codex-review)) | same |
 
 ### 4.10 The verification contract and evidence
 
@@ -429,7 +430,7 @@ The Codex pathway asks for "a verified change with the evidence a reviewer needs
 | [`01_practice.ipynb`](01_practice.ipynb) | Sections 4.1–4.10: builds `kestrel-shop` in a temp dir, writes both agents' configuration, and validates it offline (YAML frontmatter, TOML, JSON, Starlark rules parsed with `ast`, glob matching, permission evaluation, MCP scope resolution with env expansion). Builds CI argv for both CLIs, parses **sample** Claude JSON and Codex JSONL outputs, generates and audits the GitHub workflow, filters review findings against the real diff, dedupes generated tests, and runs the real `scripts/verify.py` before and after a scripted fix. Live CLI cells are off by default (`RUN_CLAUDE = False`, `RUN_CODEX = False`) | **Mini-project:** `team_kit_audit()`, one command that checks R1–R10 and prints the acceptance table, plus a reviewer-ready evidence bundle and PR description |
 | [`02_homework.ipynb`](02_homework.ipynb) | Self-test: 10 original scenario questions (hashed answer key), 6 offline auto-checked config-writing exercises (layered `CLAUDE.md`, path-scoped rule, MCP config for both tools, permission evaluation, CI argv + findings parsing for both CLIs, evidence validator), and a rollout scenario with a rubric | A scorecard against the 72% pass mark; solutions are collapsed at the bottom |
 
-Theory stays in this README; notebooks hold code. Run them from the repo root venv (see [../../../00-prerequisites/README.md](../../../00-prerequisites/README.md)).
+Theory stays in this README; notebooks hold code. Run them from the repo root venv (see [../../../ai-architect-foundations/README.md](../../../ai-architect-foundations/README.md)).
 
 ---
 
@@ -519,7 +520,7 @@ Score yourself (or ask a peer) after finishing both notebooks. **Pass:** at leas
 
 ## Certification coverage
 
-Requirement IDs come from the official exam guides, Academy course outlines and the role-competency list (see the [Claude path overview](../../../anthropic-claude/README.md) and the [OpenAI path overview](../../../openai-codex/README.md)). **Primary** means this capstone is where the item is built end to end; **Supporting** means it is applied here and taught in full in [Claude Chapter 5](../../../anthropic-claude/05-claude-code/README.md), [OpenAI Chapter 5](../../../openai-codex/05-codex/README.md) or the other linked chapters. "Practice" and "homework" refer to this folder's two notebooks.
+Requirement IDs come from the official exam guides, Academy course outlines and the role-competency list (see the [Claude path overview](../../../anthropic-claude-solution-architect/README.md) and the [OpenAI path overview](../../../openai-codex-solution-architect/README.md)). **Primary** means this capstone is where the item is built end to end; **Supporting** means it is applied here and taught in full in [Claude Chapter 5](../../../anthropic-claude-solution-architect/05-claude-code/README.md), [OpenAI Chapter 5](../../../openai-codex-solution-architect/05-codex/README.md) or the other linked chapters. "Practice" and "homework" refer to this folder's two notebooks.
 
 | Requirement ID | What it asks (short) | Where in this chapter | Depth (Primary/Supporting) |
 |---|---|---|---|
@@ -640,4 +641,4 @@ Notes + notebooks: https://github.com/EldanGS/Applied-AI-Solution-Architect
 
 ---
 
-[← Capstone 3 — Structured extraction pipeline at scale](../03-extraction-pipeline-at-scale/README.md) | [↑ Capstones](../README.md) | Capstone 5 — Enterprise RAG assistant with evals and observability (planned) · Preparing for CCAR-F? Continue with [CCAR-F exam prep →](../../../anthropic-claude/exam-prep/ccar-f/README.md)
+[← Capstone 3 — Structured extraction pipeline at scale](../03-extraction-pipeline-at-scale/README.md) | [↑ Capstones](../README.md) | Capstone 5 — Enterprise RAG assistant with evals and observability (planned) · Preparing for CCAR-F? Continue with [CCAR-F exam prep →](../../../anthropic-claude-solution-architect/exam-prep/ccar-f/README.md)

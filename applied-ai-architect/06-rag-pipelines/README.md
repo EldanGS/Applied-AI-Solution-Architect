@@ -16,7 +16,7 @@ Retrieval-augmented generation (**RAG**) finds the right passages in your own do
 
 ## Prerequisites
 
-[00-prerequisites §2.7](../../00-prerequisites/README.md#27-embeddings-at-a-glance) (embeddings at a glance) · [Claude 01](../../anthropic-claude/01-claude-api-fundamentals/README.md) or [OpenAI 01](../../openai-codex/01-responses-api-fundamentals/README.md) · [Claude 12 §12.7–12.8](../../anthropic-claude/12-provenance/README.md#127-the-citations-api-document-blocks-expanded-beyond-the-guide) (citations) · [OpenAI 04 §4.3](../../openai-codex/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag) (vector stores and `file_search`)
+[ai-architect-foundations §2.7](../../ai-architect-foundations/README.md#27-embeddings-at-a-glance) (embeddings at a glance) · [Claude 01](../../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md) or [OpenAI 01](../../openai-codex-solution-architect/01-responses-api-fundamentals/README.md) · [Claude 12 §12.7–12.8](../../anthropic-claude-solution-architect/12-provenance/README.md#127-the-citations-api-document-blocks-expanded-beyond-the-guide) (citations) · [OpenAI 04 §4.3](../../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag) (vector stores and `file_search`)
 
 ## Concepts
 
@@ -62,7 +62,7 @@ A **chunk** is the unit you index, retrieve and cite. If chunks are too large, o
 | **Semantic** | Where the embedding similarity between neighboring sentences drops | Long, loosely structured text | One embedding call per sentence; harder to debug |
 | **Parent-child** | Small child chunks for search, the larger parent section returned for the answer | Precise matching that still needs surrounding context | Two levels to keep in sync |
 
-Start with **structure-aware chunks of about 200–800 tokens** and 10–20% overlap only where a split falls inside a passage. Then tune the size on your own questions (chapter 07). OpenAI's vector stores default to 800-token chunks with 400 tokens of overlap, which you can change through `chunking_strategy`. On Claude, the chunk is also the **citation unit**, because Claude cites whole text blocks ([Claude 12 §12.8](../../anthropic-claude/12-provenance/README.md#128-search_result-blocks-citations-for-your-own-retrieval-expanded-beyond-the-guide)).
+Start with **structure-aware chunks of about 200–800 tokens** and 10–20% overlap only where a split falls inside a passage. Then tune the size on your own questions (chapter 07). OpenAI's vector stores default to 800-token chunks with 400 tokens of overlap, which you can change through `chunking_strategy`. On Claude, the chunk is also the **citation unit**, because Claude cites whole text blocks ([Claude 12 §12.8](../../anthropic-claude-solution-architect/12-provenance/README.md#128-search_result-blocks-citations-for-your-own-retrieval-expanded-beyond-the-guide)).
 
 ```python
 def chunk_markdown(doc_id: str, text: str, max_words: int = 150):
@@ -186,7 +186,7 @@ Embedding and BM25 retrievers score the query and each chunk **separately**, whi
 | Reranker | Example | Trade-off |
 |---|---|---|
 | Hosted cross-encoder | Voyage `rerank-3` / `rerank-3-lite`, Cohere Rerank | Accurate, adds one API call and about 100–500 ms |
-| LLM as reranker | A fast model (`claude-haiku-4-5`) scores candidates with structured output | Flexible (you can add business rules), but slower and more expensive per candidate |
+| LLM as reranker | A fast model (`claude-haiku-5-5`) scores candidates with structured output | Flexible (you can add business rules), but slower and more expensive per candidate |
 | Built into a managed service | `file_search` `ranking_options.ranker` | No extra work; little control. Add business-rule boosts (recency, official sources) in code |
 
 ```python
@@ -213,7 +213,7 @@ Users rarely type good search queries. Fix the query before retrieval, and measu
 | **Decomposition** | Splits a compound question into sub-questions, retrieves for each; can also pull out filters ("for the Summit 40") | "Compare X and Y", multi-part questions |
 | **HyDE** | Embeds a hypothetical answer instead of the question | Questions phrased very differently from the documents |
 
-On OpenAI, `vector_stores.search(..., rewrite_query=True)` rewrites the query for you, and `file_search` lets the model write its own queries. On Claude, make retrieval a tool ([Claude 02](../../anthropic-claude/02-tool-use/README.md)), and Claude writes the query arguments itself. That is the step from a fixed RAG pipeline toward **agentic search**, where the model decides what to search for, reads the results and searches again.
+On OpenAI, `vector_stores.search(..., rewrite_query=True)` rewrites the query for you, and `file_search` lets the model write its own queries. On Claude, make retrieval a tool ([Claude 02](../../anthropic-claude-solution-architect/02-tool-use/README.md)), and Claude writes the query arguments itself. That is the step from a fixed RAG pipeline toward **agentic search**, where the model decides what to search for, reads the results and searches again.
 
 ### 6.10 Contextual retrieval
 
@@ -221,7 +221,9 @@ Chunking cuts a passage off from its document. "The frame is covered for 2 years
 
 Anthropic measured the effect as the share of questions whose relevant chunk was missing from the top 20 retrieved chunks. Contextual embeddings cut that failure rate by **35%**, adding contextual BM25 cut it by **49%**, and adding reranking cut it by **67%** (from 5.7% to 1.9%). Your numbers will differ, so measure on your own questions.
 
-**Cost control.** Each document is sent once per chunk, so put it first in the prompt with `cache_control`. The first call writes the cache and the later calls read it. Remember the minimum cacheable length: 4,096 tokens on Haiku 4.5, so documents shorter than that are simply not cached. Run the job through the Message Batches API ([Claude 07](../../anthropic-claude/07-message-batches/README.md)) at half price, and re-run it only for changed documents. A rough estimate at Haiku 4.5 list prices, for an 8,000-token document with ten 800-token chunks: about **$0.03 per document**, or roughly $4 per million document tokens before the Batch discount.
+**Cost control.** Each document is sent once per chunk, so put it first in the prompt with `cache_control`. The first call writes the cache and the later calls read it. Remember the minimum cacheable length: 512 tokens on Haiku 5.5 (4,096 on the previous-generation Haiku 4.5), so documents shorter than that are simply not cached. Run the job through the Message Batches API ([Claude 07](../../anthropic-claude-solution-architect/07-message-batches/README.md)) at half price, and re-run it only for changed documents. A rough estimate at Haiku 5.5 list prices (checked 2026-11-26), for an 8,000-token document with ten 800-token chunks: about **$0.003 per document**, or roughly $0.40 per million document tokens before the Batch discount. On Haiku 4.5 the same job costs 10 times as much.
+
+> **Note: changed since 2026-10-03.** Claude Haiku 5.5 (`claude-haiku-5-5`, 2026-10-07) replaced Haiku 4.5 as the fast model here: $0.10 / $0.50 per million tokens for prompts up to 100K tokens, 1M context, and a 512-token cache minimum. Thinking is on by default, so the contextualizer turns it off (allowed at the default `medium` effort) to keep the 150-token budget for the answer.
 
 ```python
 CONTEXT_PROMPT = ("Here is a chunk from the document above:\n"
@@ -231,7 +233,8 @@ CONTEXT_PROMPT = ("Here is a chunk from the document above:\n"
 
 def contextualize(doc_text: str, chunk: Chunk) -> str:
     r = claude.messages.create(
-        model="claude-haiku-4-5", max_tokens=150,
+        model="claude-haiku-5-5", max_tokens=150,
+        thinking={"type": "disabled"},   # a 1-2 sentence answer needs no thinking
         messages=[{"role": "user", "content": [
             {"type": "text", "text": f"<document>{doc_text}</document>",
              "cache_control": {"type": "ephemeral"}},  # same prefix
@@ -247,8 +250,8 @@ A free first step: prepend the document title and section path (from 6.2) to eve
 
 Retrieval is only half the job. The answer must stay within the retrieved passages and show where each claim came from. Instruct the model to answer only from the sources, to say when they do not contain the answer, and never to fill gaps from general knowledge.
 
-- **Claude:** send each retrieved chunk as a `search_result` block (with `source`, `title` and text `content`, citations enabled), either directly in the user message or inside a `tool_result`. The response's text blocks then carry `search_result_location` citations with `source`, `cited_text` and the block indices ([Claude 12 §12.8](../../anthropic-claude/12-provenance/README.md#128-search_result-blocks-citations-for-your-own-retrieval-expanded-beyond-the-guide)).
-- **OpenAI:** with `file_search` the answer carries `file_citation` annotations. With your own retrieval, number the sources in the input, ask for `[S1]`-style markers, and **check in code** that every marker exists ([OpenAI 04 §4.3](../../openai-codex/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag)).
+- **Claude:** send each retrieved chunk as a `search_result` block (with `source`, `title` and text `content`, citations enabled), either directly in the user message or inside a `tool_result`. The response's text blocks then carry `search_result_location` citations with `source`, `cited_text` and the block indices ([Claude 12 §12.8](../../anthropic-claude-solution-architect/12-provenance/README.md#128-search_result-blocks-citations-for-your-own-retrieval-expanded-beyond-the-guide)).
+- **OpenAI:** with `file_search` the answer carries `file_citation` annotations. With your own retrieval, number the sources in the input, ask for `[S1]`-style markers, and **check in code** that every marker exists ([OpenAI 04 §4.3](../../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag)).
 - **Gate in code:** if the reranker found nothing good enough, return "not covered" without calling the model. If a policy answer comes back without a citation, do not show it.
 
 ```python

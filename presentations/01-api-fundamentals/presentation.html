@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude and OpenAI API Fundamentals</title>
+<title>Call Claude and OpenAI from Python in 15 Minutes (Applied AI Engineer, Lesson 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
 <style>
+  /* =====================================================================
+     DECK ENGINE v2 · Applied AI series
+     Stage 1280x720 (scaled to fit). Recorded at 1080p = 1.5x.
+     ===================================================================== */
   :root {
     --ivory: #ffffff;
+    --paper: #faf9f5;
     --oat: #e8e6dc;
     --cloud: #f5f4ef;
     --slate: #141413;
@@ -17,14 +25,39 @@
     --olive: #788c5d;
     --sky: #6a9bcc;
     --fig: #c46686;
-    --serif: "Tiempos Headline", "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --serif: "Tiempos Headline", "Source Serif 4", "Iowan Old Style", Georgia, serif;
     --sans: "Styrene A", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    /* editor: "Mirage-Video" (Ayu Mirage tuned for YouTube 4:2:0; every token >= 5.8:1) */
+    --ed-bg: #1f2430;
+    --ed-bar: #191e2a;
+    --ed-edge: rgba(255,255,255,.07);
+    --ed-num: #707a8c;
+    --ed-fg: #cccac2;
+    --ed-band: #2a3142;
+    --focus: #ffcc66;
+    --sel: #274364;
+    --term-bg: #151922;
+    --term-fg: #eceae3;
+
+    --sx-kw: #ffa659;    /* keywords */
+    --sx-str: #d5ff80;   /* strings */
+    --sx-num: #dfbfff;   /* numbers, None/True/False */
+    --sx-com: #939fb2;   /* comments (no italics) */
+    --sx-fn: #ffcd66;    /* calls, defs, builtins */
+    --sx-arg: #95e6cb;   /* keyword arguments, f-string braces */
+    --sx-cls: #73d0ff;   /* Classes and types */
+    --sx-pun: #a6aebd;   /* operators, punctuation */
+
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #1b1b1a; overflow: hidden; font-family: var(--sans); }
+  body.hide-cursor, body.hide-cursor * { cursor: none !important; }
 
-  /* ---------- stage: fixed 1280x720, scaled to fit ---------- */
+  /* ---------- stage ---------- */
   #stage {
     position: absolute; left: 50%; top: 50%;
     width: 1280px; height: 720px;
@@ -35,700 +68,1402 @@
   }
   .slide {
     position: absolute; inset: 0;
-    padding: 64px 80px 56px;
+    padding: 60px 80px 60px;
     display: flex; flex-direction: column;
-    opacity: 0; visibility: hidden;
-    transform: translateY(10px);
-    transition: opacity .35s ease, transform .35s ease, visibility 0s .35s;
+    opacity: 0; visibility: hidden; z-index: 1;
+    /* leaving slide stays opaque underneath for .5s, then vanishes: crossfades never dip to the stage colour */
+    transition: opacity 0s .5s, visibility 0s .5s;
     color: var(--slate);
     background: var(--ivory);
   }
-  .slide.active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .45s var(--ease), visibility 0s 0s; }
   .slide.dark { background: var(--slate); color: var(--ivory); }
+  .slide.paper { background: var(--paper); }
   .slide.clay { background: var(--clay); color: var(--ivory); }
+
+  /* entrance: direct children with .rise stagger in (JS sets --i) */
+  .rise { opacity: 0; }
+  .slide.active .rise { animation: rise .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .slide.active .rise.fx-zoom { animation-name: zoomin; }
+  @keyframes zoomin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 
   /* ---------- type ---------- */
   .eyebrow {
     font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--clay-deep); margin-bottom: 18px;
+    color: var(--clay-deep); margin-bottom: 16px;
   }
   .dark .eyebrow { color: var(--clay); }
-  .clay .eyebrow { color: rgba(250,249,245,.85); }
+  .clay .eyebrow { color: rgba(255,255,255,.85); }
   h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
-  h1 { font-size: 84px; }
-  h2 { font-size: 46px; max-width: 1060px; }
-  h2 em, h1 em { font-style: italic; color: var(--clay-deep); }
-  .dark h2 em, .dark h1 em { color: var(--clay); }
+  h1 { font-size: 80px; }
+  h2 { font-size: 46px; max-width: 1100px; }
+  h1 em, h2 em { font-style: italic; color: var(--clay-deep); }
+  .dark h1 em, .dark h2 em { color: var(--clay); }
   h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
   p, li { font-size: 22px; line-height: 1.45; color: var(--slate-2); }
   .dark p, .dark li { color: #c9c8c0; }
-  .lede { font-size: 26px; line-height: 1.4; max-width: 880px; margin-top: 22px; }
+  .lede { font-size: 26px; line-height: 1.4; max-width: 900px; margin-top: 20px; }
   .small { font-size: 17px; line-height: 1.4; }
   .muted { color: var(--gray); }
   strong { color: var(--slate); font-weight: 600; }
   .dark strong { color: var(--ivory); }
-  code, .mono { font-family: var(--mono); font-size: .86em; background: var(--oat); padding: 1px 7px; border-radius: 5px; color: var(--slate); }
-  .dark code { background: #2a2a28; color: var(--ivory); }
+  code.i, .slide p code, .slide li code, .slide td code, .callout code, .card code {
+    font-family: var(--mono); font-size: .84em; background: var(--oat); padding: 1px 7px; border-radius: 5px; color: var(--slate);
+  }
+  .dark p code, .dark li code, .dark td code, .dark .card code { background: #2a2a28; color: var(--ivory); }
 
-  .body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; margin-top: 34px; min-height: 0; }
-  .cols { display: grid; gap: 28px; }
+  .body { flex: 1; display: flex; flex-direction: column; margin-top: 30px; min-height: 0; }
+  .cols { display: grid; gap: 24px; }
   .c2 { grid-template-columns: 1fr 1fr; }
   .c3 { grid-template-columns: repeat(3, 1fr); }
   .c4 { grid-template-columns: repeat(4, 1fr); }
-  .c-wide-left { grid-template-columns: 1.15fr 1fr; }
-
-  .card {
-    background: var(--cloud); border: 1px solid var(--oat); border-radius: 18px;
-    padding: 26px 28px;
-  }
+  .card { background: var(--cloud); border: 1px solid var(--oat); border-radius: 18px; padding: 24px 26px; }
   .card p, .card li { font-size: 19px; }
-  .card h3 { font-size: 25px; }
+  .card.hl { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(217,119,87,.14); }
   .dark .card { background: #1f1f1d; border-color: #33332f; }
-  .card .num { font-family: var(--serif); font-size: 44px; color: var(--clay-deep); line-height: 1; margin-bottom: 12px; display: block; }
+  .card .num { font-family: var(--serif); font-size: 44px; color: var(--clay-deep); line-height: 1; margin-bottom: 10px; display: block; }
   .tag {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-    padding: 4px 11px; border-radius: 999px; background: var(--oat); color: var(--slate-2); margin-bottom: 12px;
+    padding: 4px 11px; border-radius: 999px; background: var(--oat); color: var(--slate-2);
   }
-  .tag.clay { background: var(--clay); color: #fff; }
+  .tag.claude, .tag.clay { background: var(--clay); color: #fff; }
+  .tag.openai, .tag.slate { background: var(--slate); color: var(--ivory); }
+  .dark .tag.openai { background: var(--ivory); color: var(--slate); }
   .tag.olive { background: var(--olive); color: #fff; }
-  .tag.sky { background: var(--sky); color: #fff; }
-  .tag.slate { background: var(--slate); color: var(--ivory); }
-
+  .tag.fig { background: var(--fig); color: #fff; }
   ul.clean { list-style: none; }
-  ul.clean li { padding-left: 24px; position: relative; margin-bottom: 10px; }
-  ul.clean li::before { content: ""; position: absolute; left: 0; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--clay); }
-
-  pre.code {
-    background: var(--slate); color: #ece9df; border-radius: 16px; padding: 24px 28px;
-    font-family: var(--mono); font-size: 18px; line-height: 1.55; overflow: hidden; white-space: pre;
-  }
-  pre.code .k { color: #e8a58b; } pre.code .s { color: #a9c48a; } pre.code .c { color: #8a897f; } pre.code .n { color: #8fb7de; }
-
+  ul.clean li { padding-left: 26px; position: relative; margin-bottom: 10px; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: .58em; width: 10px; height: 10px; border-radius: 50%; background: var(--clay); }
   .callout {
     border-left: 5px solid var(--clay); background: var(--cloud); border-radius: 0 14px 14px 0;
-    padding: 18px 24px; font-size: 21px; line-height: 1.4; color: var(--slate);
+    padding: 16px 22px; font-size: 21px; line-height: 1.4; color: var(--slate);
   }
   .dark .callout { background: #1f1f1d; color: var(--ivory); }
-  .footer-line { margin-top: auto; padding-top: 20px; font-size: 21px; color: var(--slate-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 16px; padding: 5px 11px; border-radius: 8px; background: var(--oat); color: var(--slate); }
+  .chip.hl { background: var(--clay); color: #fff; }
+  .chip.dk { background: var(--slate); color: var(--ivory); }
 
-  /* slide chrome */
-  .chrome { position: absolute; left: 80px; right: 80px; bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); pointer-events: none; }
-  .dark .chrome { color: #6b6a64; } .clay .chrome { color: rgba(250,249,245,.7); }
+  /* ---------- steps (fragments) ---------- */
+  .slide [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .55s var(--ease-out), filter .45s; }
+  .slide [data-step].on { opacity: 1; transform: none; }
+  .slide [data-step].fx-fade { transform: none; }
+  .slide [data-step].fx-zoom { transform: scale(.94); }
+  .slide [data-step].fx-left { transform: translateX(-28px); }
+  .slide [data-step].fx-right { transform: translateX(28px); }
+  .slide [data-step].fx-up { transform: translateY(40px); }
+  .slide [data-step].fx-zoom.on, .slide [data-step].fx-left.on, .slide [data-step].fx-right.on, .slide [data-step].fx-up.on { transform: none; }
+  .slide .gone { display: none !important; }
+  svg [data-step] { transform-box: fill-box; transform-origin: center; }
+  /* elements that should dim (not disappear) after a later step: data-dim="N" */
+  .slide .dimmed-out { opacity: .32 !important; filter: saturate(.4); }
 
-
-  /* ---------- diagram bits ---------- */
-  .flow { display: flex; align-items: stretch; gap: 14px; }
-  .node {
-    flex: 1; background: var(--cloud); border: 1px solid var(--oat); border-radius: 14px;
-    padding: 16px 14px; text-align: center; font-size: 18px; line-height: 1.3; color: var(--slate);
-    display: flex; flex-direction: column; justify-content: center;
+  /* ---------- code editor (Mosh-style: big, few lines, focus line) ---------- */
+  .editor {
+    background: var(--ed-bg); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 2px var(--ed-edge);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
   }
-  .node.hl { background: var(--clay); color: #fff; border-color: var(--clay); }
-  .node.dk { background: var(--slate); color: var(--ivory); border-color: var(--slate); }
-  .node.hl strong, .node.dk strong { color: inherit; }
-  .node small { display: block; font-size: 14px; opacity: .75; margin-top: 4px; }
-  .arrow { align-self: center; font-size: 26px; color: var(--clay-deep); }
+  .editor { transition: transform .75s var(--ease-out); will-change: transform; }
+  .stagebox.zoomed { overflow: hidden; border-radius: 14px; }
+  .editor .bar, .term .bar {
+    height: 40px; flex: none; display: flex; align-items: center; gap: 14px;
+    background: var(--ed-bar); border-bottom: 2px solid rgba(255,255,255,.04); padding: 0 16px;
+    font-family: var(--sans); font-size: 14px; color: #a6aebd;
+  }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; display: block; }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .editor .tab {
+    display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; margin-left: 6px;
+    background: var(--ed-bg); color: #a6aebd; font-family: var(--mono); font-weight: 500; font-size: 16px;
+    border-top: 2px solid #e08a6d;
+  }
+  .editor.openai .tab { border-top-color: #eceae3; }
+  .editor .tab .vd { width: 9px; height: 9px; border-radius: 50%; background: #e08a6d; }
+  .editor.openai .tab .vd { background: #eceae3; }
+  .editor .bar .right { margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: #e08a6d; border: 1.5px solid rgba(224,138,109,.4); border-radius: 999px; padding: 3px 10px; }
+  .editor.openai .bar .right { color: #eceae3; border-color: rgba(236,234,227,.4); }
 
-  .bars .row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .bars .lbl { width: 90px; font-size: 17px; color: var(--slate-2); }
-  .bars .track { flex: 1; display: flex; height: 44px; border-radius: 10px; overflow: hidden; background: var(--cloud); }
-  .seg { display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #fff; }
-  .seg.sys { background: var(--clay); } .seg.hist { background: var(--olive); } .seg.new { background: var(--slate); }
-  .legend { display: flex; gap: 22px; font-size: 16px; color: var(--slate-2); margin-top: 6px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  pre.code {
+    margin: 0; padding: 18px 26px 22px 0; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1.47; color: var(--ed-fg);
+    white-space: pre; tab-size: 4; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  pre.code .ln {
+    display: block; position: relative; padding-left: 72px; min-height: 1.5em;
+    transition: opacity .35s var(--ease), background-color .35s var(--ease), box-shadow .35s var(--ease), max-height .45s var(--ease-out);
+  }
+  pre.code .ln::before {
+    content: attr(data-n); position: absolute; left: 0; width: 50px; text-align: right;
+    color: var(--ed-num); font-weight: 400; font-size: .74em; line-height: inherit; top: .14em;
+  }
+  pre.code.focus .ln { opacity: .38; }
+  pre.code.focus .ln.hl { opacity: 1; }
+  pre.code .ln.hl { background: var(--ed-band); box-shadow: inset 4px 0 0 var(--focus); border-radius: 0 6px 6px 0; }
+  pre.code .ln.hl::before { color: var(--focus); font-weight: 700; }
+  pre.code .ln.later { max-height: 0; min-height: 0; overflow-x: visible; overflow-y: clip; opacity: 0; }
+  pre.code .ln.later.shown { max-height: 2em; min-height: 1.5em; opacity: 1; }
+  pre.code.focus .ln.later.shown { opacity: .38; }
+  pre.code.focus .ln.later.shown.hl { opacity: 1; }
+  pre.code.measuring .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+  .caret { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.16em; background: var(--focus); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-  table.t { width: 100%; border-collapse: collapse; }
-  table.t td { padding: 9px 0; border-bottom: 1px solid var(--oat); font-size: 19px; color: var(--slate-2); vertical-align: top; }
-  table.t td:first-child { width: 210px; padding-right: 20px; font-weight: 600; color: var(--slate); }
-  .dark table.t td { border-color: #33332f; color: #c9c8c0; } .dark table.t td:first-child { color: var(--ivory); }
+  /* syntax */
+  .sx-kw { color: var(--sx-kw); }
+  .sx-str { color: var(--sx-str); }
+  .sx-num, .sx-const { color: var(--sx-num); }
+  .sx-com { color: var(--sx-com); }
+  .sx-fn, .sx-bi { color: var(--sx-fn); }
+  .sx-arg { color: var(--sx-arg); }
+  .sx-cls { color: var(--sx-cls); }
+  .sx-pun { color: var(--sx-pun); }
+  .sx-dec { color: var(--sx-fn); }
+  .sx-int { color: var(--sx-arg); }
+  .slide code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .tok { border-radius: 6px; transition: box-shadow .3s var(--ease), background-color .3s var(--ease); }
+  .tok.tok-on { background: var(--sel); box-shadow: 0 0 0 4px var(--sel), 0 3px 0 4px var(--focus); }
 
+  /* ---------- terminal ---------- */
+  .term {
+    background: var(--term-bg); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.07);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  }
+  .term .bar { height: 34px; background: var(--ed-bar); font-size: 13px; }
+  .term .bar .ttl { font-family: var(--mono); color: #a6aebd; margin-left: 6px; }
+  .term pre.out {
+    margin: 0; padding: 14px 20px 16px; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 22px; line-height: 1.45; color: var(--term-fg);
+    white-space: pre-wrap; word-break: break-word; font-variant-ligatures: none; -webkit-font-smoothing: antialiased;
+  }
+  .term .ps { color: var(--focus); font-weight: 700; }
+  .term .wait { color: #939fb2; }
+  .o-ok { color: #87d96c; } .o-warn { color: #ffcc66; } .o-err { color: #f28779; }
+  .o-dim { color: #939fb2; } .o-key { color: #95e6cb; } .o-hl { color: #ffcc66; font-weight: 700; }
 
-  /* ---------- UI chrome outside stage ---------- */
-  #progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--clay); width: 0; transition: width .3s; z-index: 5; }
+  /* ---------- code-slide layouts ---------- */
+  .slide.code-slide { padding: 28px 40px 62px; background: var(--slate); color: var(--ivory); }
+  .code-slide .hd { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .code-slide .hd .eyebrow { margin: 0; color: var(--focus); background: var(--ed-band); padding: 6px 12px; border-radius: 999px; font-size: 14px; letter-spacing: .12em; }
+  .code-slide .hd h2 { font-family: var(--sans); font-weight: 600; font-size: 32px; letter-spacing: -.01em; color: #eceae3; max-width: none; }
+  .code-slide .hd h2 em { color: var(--focus); font-style: normal; }
+  .code-slide .stagebox { flex: 1; min-height: 0; display: grid; gap: 16px; }
+  .lay-full { grid-template-rows: minmax(0, 1fr); }
+  .lay-stack, .code-slide .stagebox.lay-stack { display: flex; flex-direction: column; gap: 0; }
+  .lay-stack > .editor { flex: 1 1 auto; min-height: 0; }
+  .lay-stack pre.code { font-size: 30px; transition: font-size .55s var(--ease-out); }
+  .lay-stack > .term { flex: none; margin-top: 16px; max-height: var(--th, 400px);
+    transition: max-height .55s var(--ease-out), margin-top .55s var(--ease-out), opacity .45s var(--ease), transform .55s var(--ease-out); }
+  .lay-stack > .term[data-step]:not(.on):not(.fit-open) { max-height: 0; margin-top: 0; border-width: 0; }
+  .lay-split { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
+  .lay-split pre.code { font-size: 26px; }
+  .lay-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lay-duo pre.code { font-size: 26px; }
+  .lay-duo pre.code .ln { padding-left: 56px; } .lay-duo pre.code .ln::before { width: 38px; }
+  .stagebox > .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; }
+  .stagebox > .col > .editor, .stagebox > .col > .term { flex: 1; }
+  .side-note { font-size: 19px; line-height: 1.4; color: #c9c8c0; }
+
+  /* ---------- hook ---------- */
+  .slide.hook { background: #0d0d0c; padding: 40px 56px 54px; }
+  .hook .tagline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #8d8b83; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .hook .tagline b { color: var(--clay); font-weight: 600; }
+  .hook .stagebox { flex: 1; min-height: 0; display: grid; gap: 18px; }
+  .hook .term pre.out { font-size: 22px; }
+  .hook .live { display: inline-flex; align-items: center; gap: 8px; }
+  .hook .live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; animation: blink 1.2s steps(1) infinite; }
+
+  /* ---------- title ---------- */
+  .slide.title { justify-content: space-between; }
+  .title h1 { font-size: 78px; max-width: 1080px; }
+  .kinetic .w { display: inline-block; opacity: 0; transform: translateY(.45em); }
+  .slide.active .kinetic .w { animation: wordup .8s var(--ease-out) forwards; animation-delay: calc(var(--wi) * 70ms + 150ms); }
+  @keyframes wordup { to { opacity: 1; transform: none; } }
+  .title .uline { display: block; height: 6px; width: 0; background: var(--clay); border-radius: 3px; margin-top: 26px; }
+  .title.active .uline { animation: grow 1.1s var(--ease-out) .9s forwards; }
+  @keyframes grow { to { width: 220px; } }
+  .title .who { display: flex; justify-content: space-between; align-items: center; color: #8d8b83; font-size: 17px; }
+  .title .who .cred { color: #c9c8c0; }
+  .title .who .cred b { color: var(--ivory); font-weight: 600; }
+  .title .who .cred { display: inline-flex; align-items: center; gap: 12px; font-size: 19px; }
+  .title .who .cred .sep { color: #6b6a64; }
+  .title .who .cred .co { display: inline-flex; align-items: center; gap: 9px; color: var(--ivory); font-weight: 600; }
+  .title .who .cred .co svg { width: 22px; height: 22px; flex: none; }
+
+  /* ---------- lesson map ---------- */
+  .lessons { position: relative; display: grid; gap: 0; margin-top: 8px; }
+  .lessons .rail { position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: var(--oat); }
+  .lessons .rail i { display: block; height: 100%; width: 0; background: var(--clay); }
+  .slide.active .lessons .rail i { animation: rail 1.4s var(--ease-out) .35s forwards; }
+  @keyframes rail { to { width: var(--to, 30%); } }
+  .lessons .ls { position: relative; text-align: center; padding: 0 6px; }
+  .lessons .dot { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 21px; background: var(--ivory); border: 2px solid var(--oat); color: var(--gray); position: relative; z-index: 1; }
+  .lessons .ls.done .dot { background: var(--slate); border-color: var(--slate); color: var(--ivory); }
+  .lessons .ls.now .dot { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .lessons .ls.now .dot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--clay); animation: ping 1.8s var(--ease) infinite; }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.35); } }
+  .lessons .ls b { display: block; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .lessons .ls span { font-size: 17px; line-height: 1.3; color: var(--slate-2); display: block; }
+  .lessons .ls.now span { color: var(--slate); font-weight: 600; }
+
+  /* ---------- chapter divider ---------- */
+  .slide.chapter { background: var(--clay); color: #fff; justify-content: center; padding: 60px 96px; }
+  .slide.chapter::before { content: ""; position: absolute; inset: 0; background: var(--slate); transform-origin: right center; transform: scaleX(0); }
+  .slide.chapter.active::before { animation: wipe .9s var(--ease-out) both; }
+  @keyframes wipe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .chapter .big { font-family: var(--serif); font-size: 200px; line-height: .9; opacity: .22; position: absolute; right: 80px; bottom: 40px; font-weight: 500; }
+  .chapter .eyebrow { color: rgba(255,255,255,.88); }
+  .chapter h2 { font-size: 74px; color: #fff; max-width: 980px; position: relative; }
+  .chapter p { color: rgba(255,255,255,.9); font-size: 26px; margin-top: 22px; max-width: 860px; position: relative; }
+  .chapter .eyebrow, .chapter h2, .chapter p, .chapter .big { z-index: 1; }
+
+  /* ---------- diagram ---------- */
+  svg.dg { width: 100%; height: 100%; overflow: visible; font-family: var(--sans); }
+  svg.dg .box { fill: var(--cloud); stroke: var(--oat); stroke-width: 1.5; }
+  svg.dg .box.clay { fill: var(--clay); stroke: var(--clay); }
+  svg.dg .box.dk { fill: var(--slate); stroke: var(--slate); }
+  svg.dg .box.ol { fill: var(--olive); stroke: var(--olive); }
+  svg.dg .box.hl { stroke: var(--clay); stroke-width: 2.5; }
+  svg.dg text { fill: var(--slate); font-size: 19px; }
+  svg.dg text.w { fill: #fff; }
+  svg.dg text.sm { font-size: 15px; fill: var(--gray); }
+  svg.dg text.mono { font-family: var(--mono); font-size: 16px; }
+  svg.dg text.lbl { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; fill: var(--clay-deep); }
+  svg.dg .wire { fill: none; stroke: var(--gray); stroke-width: 2.5; stroke-linecap: round; }
+  svg.dg .wire.clay { stroke: var(--clay); }
+  svg.dg .wire.dash { stroke-dasharray: 6 7; }
+  .draw { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); transition: stroke-dashoffset 1s var(--ease-out); }
+  .slide [data-step].draw { transition: opacity .45s var(--ease), stroke-dashoffset 1s var(--ease-out); }
+  .draw.go { stroke-dashoffset: 0; }
+  svg.dg .packet { fill: var(--clay); }
+  svg.dg .packet.dk { fill: var(--slate); }
+  .pop { transform-box: fill-box; transform-origin: center; transform: scale(.6); opacity: 0; transition: transform .55s var(--ease-out), opacity .35s; }
+  .pop.go { transform: none; opacity: 1; }
+  .pulse.go { animation: pulse 1.6s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+  /* ---------- compare ---------- */
+  table.cmp { width: 100%; border-collapse: collapse; }
+  table.cmp th { text-align: left; padding: 0 0 12px; border-bottom: 2px solid var(--oat); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+  table.cmp td { padding: 13px 18px 13px 0; border-bottom: 1px solid var(--oat); font-size: 19px; color: var(--slate-2); vertical-align: top; }
+  table.cmp td:first-child { font-weight: 600; color: var(--slate); width: 250px; }
+  table.cmp td code { font-size: 17px; }
+  table.cmp tr[data-step] { transform: none; }
+
+  /* ---------- stat ---------- */
+  .stat { font-family: var(--serif); font-size: 92px; line-height: 1; color: var(--clay-deep); letter-spacing: -.02em; }
+  .dark .stat { color: var(--clay); }
+  .stat-l { font-size: 19px; line-height: 1.35; color: var(--slate-2); margin-top: 12px; }
+  .dark .stat-l { color: #c9c8c0; }
+
+  /* ---------- rule / mistake ---------- */
+  .slide.rule { justify-content: center; }
+  .rule .big { font-family: var(--serif); font-size: 58px; line-height: 1.12; letter-spacing: -.015em; max-width: 1080px; }
+  .rule .big em { font-style: italic; color: var(--clay-deep); }
+  .dark.rule .big em { color: var(--clay); }
+  .rule .sub { margin-top: 26px; font-size: 23px; max-width: 980px; }
+  .rule .x:not(a) { color: var(--fig); }
+  .rule .badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--fig); padding: 7px 14px; border-radius: 999px; margin-bottom: 26px; align-self: flex-start; }
+  .rule .badge.ok { background: var(--olive); }
+
+  /* ---------- practice ---------- */
+  .slide.practice { background: var(--paper); }
+  .practice .task { font-family: var(--serif); font-size: 36px; line-height: 1.25; max-width: 1080px; }
+  .practice .pause { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+  .practice .ring { width: 38px; height: 38px; }
+  .practice .ring circle { fill: none; stroke-width: 4; }
+  .practice .ring .bg { stroke: var(--oat); }
+  .practice .ring .fg { stroke: var(--clay); stroke-dasharray: 101; stroke-dashoffset: 101; transform: rotate(-90deg); transform-origin: center; }
+  .practice .ring.go .fg { animation: ring 12s linear forwards; }
+  @keyframes ring { to { stroke-dashoffset: 0; } }
+
+  /* ---------- recap ---------- */
+  .recap .one { font-family: var(--serif); font-size: 44px; line-height: 1.18; max-width: 1100px; }
+  .recap .one em { font-style: italic; color: var(--clay); }
+  .next-card { display: flex; align-items: center; gap: 26px; border: 2px solid var(--clay); border-radius: 18px; padding: 20px 26px; background: rgba(217,119,87,.08); }
+  .next-card .n { font-family: var(--serif); font-size: 64px; color: var(--clay); line-height: 1; }
+  .next-card .t { font-size: 25px; color: var(--ivory); font-family: var(--serif); }
+  .next-card .k { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 600; margin-bottom: 6px; }
+  .next-card .arrow { margin-left: auto; font-size: 40px; color: var(--clay); animation: nudge 1.6s var(--ease) infinite; }
+  @keyframes nudge { 50% { transform: translateX(8px); } }
+  .hub { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 17px; color: #c9c8c0; text-decoration: none; }
+  .hub svg { width: 22px; height: 22px; }
+
+  /* ---------- chrome (bottom bar inside stage) ---------- */
+  .chrome { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); pointer-events: none; z-index: 3; }
+  .dark .chrome, .hook .chrome, .code-slide .chrome { color: #6b6a64; } .clay .chrome, .chapter .chrome { color: rgba(255,255,255,.75); }
+  .chrome .chap { display: inline-flex; align-items: center; gap: 10px; }
+  .chrome .chap::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+  .chapter .chrome .chap::before { background: #fff; }
+  .soc { display: inline-flex; align-items: center; gap: 20px; text-transform: none; letter-spacing: .02em; }
+  .soc a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; white-space: nowrap; }
+  .soc svg { width: 18px; height: 18px; flex: none; }
+  .chrome .soc { font-size: 14px; }
+  .title .chrome .soc, .recap .chrome .soc, .hook .chrome .soc { visibility: hidden; }
+  .social .soc { font-size: 19px; gap: 26px; }
+  .social .soc svg { width: 26px; height: 26px; }
+  .soc .x rect { fill: #000; } .soc .x path { fill: #fff; }
+  .dark .soc .x rect, .hook .soc .x rect, .chapter .soc .x rect, .code-slide .soc .x rect { fill: #fff; } .dark .soc .x path, .hook .soc .x path, .chapter .soc .x path, .code-slide .soc .x path { fill: #000; }
+  .code-slide .chrome { bottom: 20px; left: 40px; right: 40px; }
+
+  /* ---------- UI outside the stage ---------- */
+  #progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--clay); width: 0; transition: width .4s var(--ease); z-index: 6; }
   #notes {
-    position: fixed; left: 0; right: 0; bottom: 0; height: 170px; background: #111110; color: #d8d6cc;
-    border-top: 1px solid #333; padding: 14px 28px; display: none; overflow: auto; z-index: 4;
-    font-size: 17px; line-height: 1.5;
+    position: fixed; left: 0; right: 0; bottom: 0; height: 190px; background: #111110; color: #d8d6cc;
+    border-top: 1px solid #333; padding: 14px 28px; display: none; overflow: auto; z-index: 5;
+    font-size: 18px; line-height: 1.55;
   }
   #notes .meta { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); margin-bottom: 8px; }
+  /* teleprompter: one line per step, the current step is bright */
+  #notes .seg { padding: 3px 0 3px 30px; position: relative; color: #8d8b83; transition: color .25s; }
+  #notes .seg .cue { position: absolute; left: 0; top: 3px; font-family: var(--mono); font-size: 13px; color: #5f5d56; }
+  #notes .seg.cur { color: #fbfaf6; }
+  #notes .seg.cur .cue { color: var(--clay); font-weight: 700; }
+  #notes .seg.done { color: #5f5d56; }
+  #notes .face { font: 700 11px/1 var(--sans); letter-spacing: .12em; color: #141413; background: #ffcc66; border-radius: 4px; padding: 2px 6px; margin-right: 6px; vertical-align: 2px; }
   body.notes-on #notes { display: block; }
-  #help {
-    position: fixed; right: 16px; top: 14px; font-size: 12px; color: #77766f; font-family: var(--sans);
-    letter-spacing: .04em; z-index: 5; pointer-events: none;
-  }
+  #hud { position: fixed; left: 14px; top: 12px; z-index: 6; font: 600 13px/1.3 var(--mono); color: #d8d6cc; background: rgba(17,17,16,.85);
+    padding: 7px 11px; border-radius: 8px; display: none; }
+  #hud.late { color: #ff8a80; }
+  body.hud-on #hud { display: block; }
+  #help { position: fixed; right: 16px; top: 12px; font-size: 12px; color: #8d8b83; letter-spacing: .04em; z-index: 6; pointer-events: none;
+    transition: opacity 1s; background: rgba(17,17,16,.7); padding: 6px 10px; border-radius: 8px; }
+  #help.hide { opacity: 0; }
+  #black { position: fixed; inset: 0; background: #000; z-index: 9; display: none; }
+  body.black #black { display: block; }
   .notes-src { display: none; }
 
+  /* screenshot / reduced motion: everything final, no animation */
+  /* autofit() measures with transitions off, so a running max-height / font-size transition never skews the fit */
+  body.fitting *, body.fitting *::before, body.fitting *::after { transition: none !important; }
+  /* before the engine is ready: dark stage (no ivory flash before the dark hook) */
+  body:not(.ready) #stage { background: #0d0d0c; }
+  body.static #help { display: none; }
+  body.static *, body.static *::before, body.static *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  }
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     html, body { overflow: visible; height: auto; background: #fff; }
     #stage { position: static; transform: none !important; width: 1280px; height: auto; box-shadow: none; overflow: visible; }
-    .slide { position: relative; width: 1280px; height: 720px; opacity: 1; visibility: visible; transform: none; page-break-after: always; break-after: page; }
-    #progress, #notes, #help { display: none !important; }
+    .slide { position: relative; width: 1280px; height: 720px; opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+    .slide [data-step], .rise, .pop, .kinetic .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .slide .gone { display: none !important; }
+    pre.code .ln { opacity: 1 !important; } pre.code .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+    .draw { stroke-dashoffset: 0 !important; }
+    #progress, #notes, #help, #hud, #black { display: none !important; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
-
-  /* ---------- level ladder ---------- */
-  .layer { display: flex; align-items: center; gap: 28px; border-radius: 18px; padding: 20px 30px; margin-bottom: 14px; }
-  .layer .lab { width: 250px; flex: none; font-family: var(--serif); font-size: 30px; line-height: 1.15; }
-  .layer .lab small { display: block; font-family: var(--sans); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
-  .layer .items { font-size: 21px; line-height: 1.5; }
-  .layer .items em { font-style: normal; opacity: .75; display: block; font-size: 17px; }
-  .layer.l3 { background: var(--slate); color: var(--ivory); }
-  .layer.l2 { background: var(--clay); color: #fff; }
-  .layer.l1 { background: var(--cloud); border: 1px solid var(--oat); color: var(--slate); }
-
-  .c5 { grid-template-columns: repeat(5, 1fr); }
-  .stat { font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--clay-deep); }
-  .stat-l { font-size: 17px; line-height: 1.35; color: var(--slate-2); margin-top: 8px; }
-  .step-n { font-family: var(--serif); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay-deep); margin-bottom: 8px; display: block; }
-  table.t th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); font-weight: 600; padding: 0 0 8px; border-bottom: 2px solid var(--oat); }
-  table.t.v td { font-size: 18px; padding: 8px 0; }
-  table.t.v td:first-child { width: 230px; }
-  table.t.v td:nth-child(2) { width: 430px; padding-right: 20px; }
-  .card table.t td { font-size: 17px; padding: 7px 0; }
-  .card table.t td:first-child { width: 110px; padding-right: 12px; }
-  .chrome { align-items: center; }
-  .soc { display: inline-flex; align-items: center; gap: 20px; text-transform: none; letter-spacing: .02em; }
-  .soc a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; }
-  .soc a { white-space: nowrap; }
-  .soc svg { width: 18px; height: 18px; flex: none; }
-  .chrome .soc { font-size: 14px; }
-  .hero .chrome .soc { visibility: hidden; }
-  .social .soc { font-size: 19px; gap: 26px; }
-  .social .soc svg { width: 26px; height: 26px; }
-  .social .soc a { color: inherit; }
-  .soc .x rect { fill: #000; } .soc .x path { fill: #fff; }
-  .dark .soc .x rect { fill: #fff; } .dark .soc .x path { fill: #000; }
-
-  /* ---------- chapter 1 additions ---------- */
-  pre.code.sm { font-size: 15px; line-height: 1.5; padding: 18px 22px; }
-  .vhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .vhead .tag { margin-bottom: 0; }
-  .vhead span.muted { font-size: 15px; }
-  table.t.sr td { font-size: 17px; padding: 8px 0; }
-  table.t.sr td:first-child { width: 330px; padding-right: 16px; }
-  table.t.sr td:nth-child(2) { width: 300px; padding-right: 16px; }
-  table.t.map td { font-size: 17px; padding: 8px 0; }
-  table.t.map td:first-child { width: 200px; }
-  table.t.map td:nth-child(2) { width: 430px; padding-right: 20px; }
-  table.t.lv td { font-size: 17px; padding: 8px 0; }
-  table.t.lv td:first-child { width: 120px; padding-right: 14px; }
-  table.t.lv td:nth-child(2) { padding-right: 16px; }
-  .seg.both { background: var(--olive); }
-  .seg-out { display: flex; align-items: center; padding-left: 12px; font-size: 16px; font-weight: 600; color: var(--slate-2); }
-  .bars .price { width: 120px; font-size: 15px; color: var(--gray); text-align: right; }
-  .steps { display: flex; flex-direction: column; gap: 10px; }
-  .steps .st { display: flex; gap: 14px; align-items: flex-start; background: var(--cloud); border: 1px solid var(--oat); border-radius: 14px; padding: 12px 16px; }
-  .steps .st b { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1; color: var(--clay-deep); width: 22px; flex: none; }
-  .steps .st p { font-size: 17px; line-height: 1.35; }
-  .steps .st.hl { border-color: var(--clay); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .chip { font-family: var(--mono); font-size: 15px; padding: 5px 11px; border-radius: 8px; background: var(--oat); color: var(--slate); }
-  .chip.hl { background: var(--clay); color: #fff; }
-  .chip.dk { background: var(--slate); color: var(--ivory); }
-  .chip.ol { background: var(--olive); color: #fff; }
-  .lbl-row { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); font-weight: 600; margin-top: 14px; }
-  .lbl-row:first-child { margin-top: 0; }
-  .dark .card .num { color: var(--clay); }
 </style>
 </head>
 <body>
 <div id="progress"></div>
-<div id="help">← → navigate · N notes · F fullscreen</div>
+<div id="help">← → step · N notes (teleprompter) · T timer · F fullscreen · B black</div>
+<div id="hud"></div>
+<div id="black"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#87867f"/></marker>
+<marker id="ah-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d97757"/></marker>
+</defs></svg>
 
-<div id="stage">
+<!-- The social block the engine copies into every slide's chrome. Keep exactly one. -->
+<template id="soc-tpl"><span class="soc"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></template>
 
-<!-- 1 · TITLE -->
-<section class="slide dark hero" data-min="0.5">
-  <div class="eyebrow">Chapter 1 · Claude and OpenAI API fundamentals</div>
-  <div style="margin-top:auto">
-    <h1>One HTTP call<br>under <em>everything</em></h1>
-    <p class="lede" style="color:#c9c8c0">The Claude Messages API and the OpenAI Responses API: what you send, what comes back, and the decisions you own at this layer.</p>
+<div id="stage" data-deck="Lesson 2">
+
+<section class="slide hook" data-min="0.42" data-chapter="Map one model call">
+  <div class="tagline rise"><span class="live">Live result</span><span><b>Lesson 2</b> · what you will build</span></div>
+  <div class="stagebox" style="align-content:center">
+    <div class="term rise"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">both.py</span></div>
+<pre class="out" data-cmd="python both.py" data-wait="400" style="font-size:23px;padding:20px 24px 22px"><span class="o-key">Claude:</span> At 1,200 req/min over 30 days you'll serve 51,840,000 requests, which at
+$0.0004 each comes to about <span class="o-hl">$20,736</span>.
+  <span class="o-hl">stop=end_turn</span>  in=54  out=117  <span class="o-hl">$0.001278</span>
+<span class="o-key">OpenAI:</span> At 1,200 requests per minute for 30 days, the bill would be <span class="o-hl">$20,736</span>.
+  <span class="o-hl">stop=completed</span>  in=43  out=76  <span class="o-hl">$0.000042</span></pre></div>
+    <p class="rise" style="animation-delay:3.6s;margin-top:10px;font-size:22px;color:#c9c8c0;text-align:center">Answer <span style="color:#87867f">+</span> why it stopped <span style="color:#87867f">+</span> tokens <span style="color:#87867f">+</span> cost, <b style="color:#ffcc66;font-weight:600">in one script.</b></p>
   </div>
-  <div style="margin-top:56px; display:flex; justify-content:space-between; align-items:center; color:#87867f; font-size:17px;">
-    <span style="display:flex; gap:14px; align-items:center; white-space:nowrap"><span style="width:12px;height:12px;border-radius:50%;background:var(--clay);display:inline-block"></span>20 minutes · Claude + OpenAI</span>
-    <span class="social"><span class="soc"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></span>
-  </div>
-  <div class="notes-src">Everything later in this course (tool use, agents, MCP, Claude Code, Codex) sits on one HTTP call. On Claude that is POST /v1/messages, on OpenAI POST /v1/responses. In twenty minutes we take both apart side by side: the request, the response, how to tell why generation stopped, who owns conversation state, and how tokens, models and effort drive cost.</div>
+  <div class="notes-src">One script. Two models. The same question. I'm Eldan: I built search ranking at Bing and AI features at Apple. Claude and OpenAI both priced a thirty-day API bill: twenty thousand, seven hundred thirty-six dollars. And under each answer, the script prints why the model stopped, how many tokens it used, and what that exact call cost.</div>
 </section>
 
-<!-- 2 · WHY -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Why this matters</div>
-  <h2>Most production incidents start at <em>this layer</em></h2>
-  <div class="body">
-    <div class="cols c3" style="gap:20px">
-      <div class="card"><span class="tag">Symptom</span><h3>“The bot forgot”</h3><p class="small">The app didn’t resend history, or chained from the wrong state.</p><p class="small" style="margin-top:12px"><strong>Layer:</strong> conversation state</p></div>
-      <div class="card"><span class="tag">Symptom</span><h3>“The agent never stopped”</h3><p class="small">The loop parsed the model’s prose instead of the stop signal.</p><p class="small" style="margin-top:12px"><strong>Layer:</strong> <code>stop_reason</code> / <code>status</code></p></div>
-      <div class="card" style="border-color:var(--clay)"><span class="tag clay">Symptom</span><h3>“The bill doubled”</h3><p class="small">Growing history, hidden thinking tokens, the wrong model tier.</p><p class="small" style="margin-top:12px"><strong>Layer:</strong> tokens, model, effort</p></div>
+<section class="slide dark title" data-min="0.22" data-chapter="Map one model call">
+  <div class="eyebrow rise">Applied AI series · Lesson 2</div>
+  <div>
+    <h1 class="kinetic" style="text-wrap:balance">Call <em>Claude and OpenAI</em> from Python</h1>
+    <span class="uline"></span>
+    <p class="lede rise" style="color:#c9c8c0">One call, five fundamentals, real output on both vendors.</p>
+  </div>
+  <div class="who rise"><span class="cred">Eldan<span class="sep">·</span><span class="co"><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>Microsoft</span><span class="sep">·</span><span class="co"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5f5f7" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</span></span><span>15 min · Claude + OpenAI</span></div>
+  <div class="notes-src">This is Lesson 2: call Claude and OpenAI from Python. In fifteen minutes you'll make the call, read the reply safely, catch a cut-off answer, keep a conversation going, and price every request.</div>
+</section>
+
+<section class="slide " data-min="0.44" data-chapter="Map one model call">
+  <div class="eyebrow rise">Where this fits</div>
+  <h2 class="rise">Lesson 2 of the <em>Applied AI series</em></h2>
+  <div class="body" style="margin-top:0;justify-content:center">
+    <div class="lessons rise" style="grid-template-columns:repeat(5,1fr); --to:0%"><div class="rail"><i></i><svg width="1120" height="3" viewBox="0 0 1120 3" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"><g data-step="1" class="fx-fade"><path class="draw" d="M0 1.5 H336" stroke="#d97757" stroke-width="3" fill="none"/></g></svg></div>
+      <div class="ls done"><div class="dot">1</div><b>Lesson 1</b><span style="font-size:19px">AI Architect intro</span></div>
+      <div class="ls now"><div class="dot">2</div><b>Lesson 2</b><span style="font-size:19px">API calls</span></div>
+      <div class="ls"><div class="dot">3</div><b>Lesson 3</b><span style="font-size:19px">Tool use</span></div>
+      <div class="ls"><div class="dot">4</div><b>Lesson 4</b><span style="font-size:19px">Agent SDKs</span></div>
+      <div class="ls"><div class="dot">5</div><b>Lesson 5</b><span style="font-size:19px">MCP</span></div>
     </div>
-    <div class="callout" style="margin-top:28px">Tools, agents, MCP and coding agents are all built on this one call. <strong>Get the contract right first.</strong></div>
-  </div>
-  <div class="notes-src">Three incidents you will see in real projects, and each one traces back to a wrong assumption at the API layer, not to the model. The bot forgets because the app did not resend history. The agent loops forever because the code checked whether the reply had text instead of reading the stop signal. The bill doubles because history grows every turn and thinking tokens are billed as output. Everything in the next twenty minutes is about avoiding these three.</div>
-</section>
-
-<!-- 3 · ROADMAP -->
-<section class="slide" data-min="0.5">
-  <div class="eyebrow">Roadmap</div>
-  <h2>Five parts, both vendors <em>side by side</em></h2>
-  <div class="body">
-    <div class="cols c5" style="gap:16px">
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:38px">1</span><h3 style="font-size:22px">Request &amp; response</h3><p class="small">Fields, roles, typed output</p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:38px">2</span><h3 style="font-size:22px">Why it stopped</h3><p class="small"><code>stop_reason</code> vs <code>status</code></p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:38px">3</span><h3 style="font-size:22px">Conversation state</h3><p class="small">Stateless vs server-side</p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:38px">4</span><h3 style="font-size:22px">Tokens &amp; models</h3><p class="small">Window, cost, effort</p></div>
-      <div class="card" style="padding:22px 20px; border-color:var(--clay)"><span class="num" style="font-size:38px">5</span><h3 style="font-size:22px">Production</h3><p class="small">Variance, streaming, platforms</p></div>
-    </div>
-    <div class="callout" style="margin-top:28px"><span class="tag clay" style="margin:0 8px 0 0; vertical-align:2px">Claude</span> on the left, <span class="tag slate" style="margin:0 8px 0 4px; vertical-align:2px">OpenAI</span> on the right. Same concepts, different names.</div>
-  </div>
-  <div class="notes-src">Five parts. The request and the response, how to know why generation stopped, who owns the conversation, tokens and model choice, and what changes when you run it in production. On every comparison slide Claude is on the left with a clay tag and OpenAI on the right with a dark tag.</div>
-</section>
-
-<!-- 4 · ANATOMY -->
-<section class="slide" data-min="1.5">
-  <div class="eyebrow">Part 1 · The request</div>
-  <h2>One endpoint. Features are <em>parameters</em>.</h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c2" style="gap:20px">
-      <div>
-        <div class="vhead"><span class="tag clay">Claude</span><span class="muted">Messages API</span></div>
-        <pre class="code sm">client.messages.create(
-    model=<span class="s">"claude-sonnet-5-5"</span>,
-    max_tokens=<span class="n">16000</span>,      <span class="c"># required</span>
-    system=<span class="s">"You are concise."</span>,
-    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>,
-               <span class="s">"content"</span>: <span class="s">"What is an API gateway?"</span>}],
-    output_config={<span class="s">"effort"</span>: <span class="s">"low"</span>},
-)</pre>
-      </div>
-      <div>
-        <div class="vhead"><span class="tag slate">OpenAI</span><span class="muted">Responses API</span></div>
-        <pre class="code sm">client.responses.create(
-    model=<span class="s">"gpt-6-luna"</span>,
-    max_output_tokens=<span class="n">2000</span>,  <span class="c"># optional</span>
-    instructions=<span class="s">"You are concise."</span>,
-    input=<span class="s">"What is an API gateway?"</span>,
-    reasoning={<span class="s">"effort"</span>: <span class="s">"low"</span>},
-    store=<span class="k">False</span>,              <span class="c"># default: True</span>
-)</pre>
+    <div class="card hl" data-step="2" style="margin-top:48px;padding:26px 30px 30px">
+      <span class="tag claude">Today you build</span>
+      <div class="cols c3" style="margin-top:22px;gap:34px">
+        <div data-step="2" style="transition-delay:0ms;display:flex;gap:16px;align-items:flex-start"><span style="font-family:var(--serif);font-size:44px;line-height:.9;color:var(--clay-deep)">1</span><p style="font-size:21px;line-height:1.35;color:var(--slate)">The same call on <strong>Claude and OpenAI</strong>.</p></div>
+        <div data-step="2" style="transition-delay:60ms;display:flex;gap:16px;align-items:flex-start"><span style="font-family:var(--serif);font-size:44px;line-height:.9;color:var(--clay-deep)">2</span><p style="font-size:21px;line-height:1.35;color:var(--slate)">A guard that knows when an answer was <strong>cut off</strong>.</p></div>
+        <div data-step="2" style="transition-delay:120ms;display:flex;gap:16px;align-items:flex-start"><span style="font-family:var(--serif);font-size:44px;line-height:.9;color:var(--clay-deep)">3</span><p style="font-size:21px;line-height:1.35;color:var(--slate)">A two-turn chat with its <strong>real token bill</strong>.</p></div>
       </div>
     </div>
-    <div class="callout" style="margin-top:24px; font-size:20px">Both output ceilings <strong>include thinking / reasoning tokens</strong>. Set one too low and the model can spend it all thinking, then return no visible text.</div>
   </div>
-  <div class="notes-src">Same shape on both sides: one endpoint, and tools, structured output and effort are just parameters on it. Three differences to call out. Claude requires max_tokens; OpenAI's max_output_tokens is optional. Claude's operator instructions go in the top-level system field; OpenAI uses instructions or a developer message. And OpenAI stores responses by default for 30 days, so store=False is a deliberate choice for sensitive workloads. On both, the ceiling includes thinking, so keep it generous: around 16K on Claude non-streaming, and OpenAI suggests reserving at least 25K tokens when you start with reasoning models.</div>
+  <div class="notes-src">Lesson 1 mapped the architect role. This lesson is the floor everything else stands on.
+[→] Tool use in Lesson 3, agent SDKs in Lesson 4, MCP after that: all of it runs on this one call.
+[→] Today you build three things. The same call on both vendors. A guard that catches cut-off answers. And a two-turn chat with its real bill.</div>
 </section>
 
-<!-- 5 · RESPONSE SHAPE -->
-<section class="slide" data-min="1.25">
-  <div class="eyebrow">Part 1 · The response</div>
-  <h2>The reply is a <em>typed list</em>, not a string</h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c2" style="gap:20px">
-      <div class="card" style="padding:22px 24px">
-        <div class="vhead"><span class="tag clay">Claude</span><code>response.content</code></div>
-        <div class="chips"><span class="chip">thinking</span><span class="chip hl">text</span><span class="chip dk">tool_use</span></div>
-        <pre class="code sm" style="margin-top:16px">text = <span class="s">""</span>.join(b.text <span class="k">for</span> b <span class="k">in</span> resp.content
-               <span class="k">if</span> b.type == <span class="s">"text"</span>)</pre>
-      </div>
-      <div class="card" style="padding:22px 24px">
-        <div class="vhead"><span class="tag slate">OpenAI</span><code>response.output</code></div>
-        <div class="chips"><span class="chip">reasoning</span><span class="chip hl">message</span><span class="chip dk">function_call</span></div>
-        <pre class="code sm" style="margin-top:16px">text = resp.output_text  <span class="c"># joins output_text</span>
-<span class="c"># tools, refusals: iterate resp.output by type</span></pre>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:24px; font-size:20px"><code>content[0].text</code> and <code>output[0].content[0].text</code> break the moment thinking, reasoning or a tool call comes first. <strong>Filter by type.</strong></div>
-    <div class="footer-line small muted" style="margin-top:22px">HTTP errors are not stop signals: catch typed exceptions. Both SDKs retry 408, 409, 429 and 5xx twice with backoff.</div>
-  </div>
-  <div class="notes-src">The single most common bug in first integrations. On current models thinking is on by default, so Claude's first block is often a thinking block with no text attribute; on OpenAI the first output item is usually a reasoning item. output_text is fine for "just give me the answer" code, but wrong for anything that must react to tool calls, refusals or truncation. Errors are separate: a failed request is an HTTP error and a typed exception such as RateLimitError; a successful one is HTTP 200 with a stop signal. Note: a 429 from a spend or quota limit will not go away by retrying.</div>
-</section>
-
-<!-- 6 · ROLES -->
-<section class="slide" data-min="1.25">
-  <div class="eyebrow">Part 1 · Roles and instructions</div>
-  <h2>Where operator instructions <em>live</em></h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c2" style="gap:20px">
-      <div class="card" style="padding:22px 26px">
-        <span class="tag clay">Claude</span>
-        <ul class="clean small">
-          <li><code>system</code> is a top-level field. Resend it on every call.</li>
-          <li><code>messages</code> alternate <code>user</code> / <code>assistant</code>. Tool results ride in a <code>user</code> turn.</li>
-          <li>Mid-conversation <code>system</code> messages: newest models only.</li>
-          <li>Prefill (ending on an assistant turn) returns <strong>400</strong> on 4.6+ models.</li>
-        </ul>
-      </div>
-      <div class="card" style="padding:22px 26px">
-        <span class="tag slate">OpenAI</span>
-        <ul class="clean small">
-          <li><code>input</code> is a list of items: messages, reasoning, function calls.</li>
-          <li><code>developer</code> / <code>system</code> roles outrank <code>user</code>.</li>
-          <li><code>instructions</code> apply to <strong>this request only</strong>.</li>
-          <li>Not carried by <code>previous_response_id</code>. Resend every turn.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:24px; font-size:20px"><strong>Scope every rule.</strong> “Always verify the customer” makes an agent call the lookup tool on every turn, opening-hours questions included.</div>
-  </div>
-  <div class="notes-src">Both vendors separate operator authority from user input, but the mechanics differ. Claude: the system field is persistent only because your code resends it. Mid-conversation system messages exist on Opus 5.5, Sonnet 5.5 and Fable models but are rejected by Haiku 4.5 and older; never put untrusted text there. Prefill is gone on current models: use structured outputs. OpenAI: classic trap, the team switches to previous_response_id and the tone rules stop working from turn 2, because instructions are not carried over. Last point applies to both: absolute, keyword-style rules create unintended tool associations. If a tool is over-used despite a clear description, check the system prompt wording first.</div>
-</section>
-
-<!-- 7 · CLAUDE STOP_REASON -->
-<section class="slide" data-min="1.5">
-  <div class="eyebrow">Part 2 · Why it stopped · Claude</div>
-  <h2>Claude: one field, <em>seven</em> answers</h2>
-  <div class="body" style="margin-top:24px">
-    <table class="t sr">
-      <tr><th>Value</th><th>Meaning</th><th>Your code</th></tr>
-      <tr><td><code>end_turn</code></td><td>Finished naturally</td><td>Return the answer</td></tr>
-      <tr><td><code>tool_use</code></td><td>Wants your tools</td><td>Run every call, send all results in one <code>user</code> turn, call again</td></tr>
-      <tr><td><code>max_tokens</code></td><td>Output budget hit, truncated</td><td>Raise the limit or stream. Never run a half-written tool call</td></tr>
-      <tr><td><code>model_context_window_exceeded</code></td><td>Whole window is full</td><td>Shrink the input. A bigger <code>max_tokens</code> does nothing</td></tr>
-      <tr><td><code>pause_turn</code></td><td>Server tool loop paused</td><td>Send the assistant turn back unchanged</td></tr>
-      <tr><td><code>stop_sequence</code></td><td>Your custom stop string</td><td>App logic; read <code>resp.stop_sequence</code></td></tr>
-      <tr><td><code>refusal</code></td><td>Model or classifier declined</td><td>Check before reading content; explain or fall back</td></tr>
-    </table>
-    <div class="callout" style="margin-top:24px; font-size:20px">Agent loop: <strong>continue while <code>tool_use</code>, stop on <code>end_turn</code>.</strong> Never search the prose for “done”.</div>
-  </div>
-  <div class="notes-src">stop_reason is the only reliable control signal. The guide lists four values; the current API has seven. The pair to remember: max_tokens and model_context_window_exceeded both mean truncated output, but the fixes are opposite. The first means too few output tokens; the second means the whole context is full, so you remove input. Refusal arrives with HTTP 200 and possibly empty content, so check it before reading content; stop_details explains the category. A fixed iteration cap is a good safety net, never the primary stopping rule.</div>
-</section>
-
-<!-- 8 · OPENAI STATUS -->
-<section class="slide" data-min="1.25">
-  <div class="eyebrow">Part 2 · Why it stopped · OpenAI</div>
-  <h2>OpenAI: <em>three places</em> to look</h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c3" style="gap:18px">
-      <div class="card" style="padding:20px 22px"><span class="num" style="font-size:34px">1</span><h3 style="font-size:22px"><code>status</code></h3><p class="small">completed · incomplete · failed · cancelled · queued / in_progress</p></div>
-      <div class="card" style="padding:20px 22px"><span class="num" style="font-size:34px">2</span><h3 style="font-size:22px"><code>incomplete_details</code></h3><p class="small"><code>.reason</code>: <code>max_output_tokens</code> or <code>content_filter</code></p></div>
-      <div class="card" style="padding:20px 22px"><span class="num" style="font-size:34px">3</span><h3 style="font-size:22px">Output item types</h3><p class="small"><code>function_call</code> → run tools · refusal part → fall back · text → answer</p></div>
-    </div>
-    <div class="callout" style="margin-top:22px; font-size:20px"><strong>HTTP 200, empty answer?</strong> <code>incomplete</code> + <code>max_output_tokens</code> + no text = the budget went to reasoning. You paid and got nothing. Raise the budget or lower effort; don’t rewrite the prompt.</div>
-    <div class="footer-line" style="margin-top:22px">Agent loop: <strong>continue while the response has <code>function_call</code> items.</strong> Text can arrive alongside a tool call.</div>
-  </div>
-  <div class="notes-src">OpenAI has no single stop_reason. A tool request is a completed response that contains function_call items, a refusal is a content part inside a message, and truncation is status incomplete with a reason. The empty-answer trap is the classic exam and production question: the request succeeded, output_text is empty, and the cause is a max_output_tokens budget consumed by reasoning. For loops, checking whether output_text is non-empty is wrong, because the model can write a preamble and call a tool in the same response.</div>
-</section>
-
-<!-- 9 · CLAUDE STATE -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Part 3 · Conversation state · Claude</div>
-  <h2>Claude is <em>stateless</em>. Your app owns the history.</h2>
-  <div class="body">
-    <div class="cols c-wide-left" style="align-items:start; gap:36px">
-      <div class="bars">
-        <div class="row"><span class="lbl">Turn 1</span><div class="track"><div class="seg sys" style="width:18%">system</div><div class="seg new" style="width:10%">new</div></div></div>
-        <div class="row"><span class="lbl">Turn 2</span><div class="track"><div class="seg sys" style="width:18%">system</div><div class="seg hist" style="width:22%">history</div><div class="seg new" style="width:10%">new</div></div></div>
-        <div class="row"><span class="lbl">Turn 3</span><div class="track"><div class="seg sys" style="width:18%">system</div><div class="seg hist" style="width:46%">history</div><div class="seg new" style="width:10%">new</div></div></div>
-        <div class="row"><span class="lbl">Turn 4</span><div class="track"><div class="seg sys" style="width:18%">system</div><div class="seg hist" style="width:68%">history</div><div class="seg new" style="width:10%">new</div></div></div>
-        <div class="legend"><span><i style="background:var(--clay)"></i>system + tools</span><span><i style="background:var(--olive)"></i>resent history</span><span><i style="background:var(--slate)"></i>this turn</span></div>
-        <p class="small muted" style="margin-top:14px">Input tokens, cost and latency grow every turn.</p>
-      </div>
-      <pre class="code sm">history.append({<span class="s">"role"</span>: <span class="s">"user"</span>,
-                <span class="s">"content"</span>: text})
-resp = client.messages.create(
-    model=MODEL, max_tokens=<span class="n">16000</span>,
-    system=SYSTEM, messages=history)
-<span class="c"># keep full blocks, not just text</span>
-history.append({<span class="s">"role"</span>: <span class="s">"assistant"</span>,
-                <span class="s">"content"</span>: resp.content})</pre>
-    </div>
-    <div class="callout" style="margin-top:26px; font-size:20px">“It forgot what I said two turns ago” = the app didn’t resend history. Not a window problem. <strong>There is no <code>session_id</code>.</strong></div>
-  </div>
-  <div class="notes-src">The Messages API keeps nothing between calls: no session, no server-side history. Every turn you resend the system prompt, tools and the whole conversation. Append resp.content, not just the text, so thinking and tool_use blocks survive. Two turns of chat cannot overflow a 1M window, so a forgetful bot is almost always a missing-history bug. To keep long chats affordable: prompt caching for the stable prefix, and a hybrid history of structured facts, a summary of old turns and recent turns verbatim.</div>
-</section>
-
-<!-- 10 · OPENAI STATE -->
-<section class="slide" data-min="1.5">
-  <div class="eyebrow">Part 3 · Conversation state · OpenAI</div>
-  <h2>OpenAI: decide <em>who owns</em> the state</h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c3" style="gap:18px">
-      <div class="card" style="padding:20px 24px"><span class="tag olive">Your app</span><h3 style="font-size:24px">Stateless</h3><p class="small"><code>store=False</code>, replay every output item yourself.</p><p class="small" style="margin-top:10px"><strong>Stored:</strong> nothing<br><strong>Fits:</strong> ZDR, compliance, portability</p></div>
-      <div class="card" style="padding:20px 24px"><span class="tag sky">OpenAI · 30 days</span><h3 style="font-size:24px">Chained</h3><p class="small">Send <code>previous_response_id</code> + the new input.</p><p class="small" style="margin-top:10px"><strong>Stored:</strong> each response<br><strong>Fits:</strong> short sessions, least code</p></div>
-      <div class="card" style="padding:20px 24px; border-color:var(--clay)"><span class="tag clay">OpenAI · until deleted</span><h3 style="font-size:24px">Durable</h3><p class="small">Conversations API, <code>conversation=conv.id</code>.</p><p class="small" style="margin-top:10px"><strong>Stored:</strong> conversation + items<br><strong>Fits:</strong> threads across devices, jobs</p></div>
-    </div>
-    <div class="callout" style="margin-top:22px; font-size:20px">Server-side state is <strong>not cheaper</strong>: the whole chain is billed as input every turn. It is a <strong>data-retention decision</strong>, and <code>store</code> defaults to <code>true</code>.</div>
-  </div>
-  <div class="notes-src">This is the biggest architectural difference from Claude. Rules worth memorizing: previous_response_id and conversation cannot be combined. Over HTTP, chaining needs a stored response, so store=False plus previous_response_id is unsupported; replay history instead. Deleting a conversation does not delete its items; delete the items first. With Zero Data Retention, store is always false and the Conversations API is not eligible, so a ZDR design is stateless with compaction. And switching to previous_response_id is not just a refactor: it moves conversation data into OpenAI storage for 30 days. Check with whoever owns retention.</div>
-</section>
-
-<!-- 11 · CONTEXT WINDOW -->
-<section class="slide" data-min="1.25">
-  <div class="eyebrow">Part 4 · Context window</div>
-  <h2>Bigger window, same rule: <em>curate</em></h2>
-  <div class="body">
-    <div class="cols c-wide-left" style="align-items:start; gap:32px">
-      <div>
-        <div class="bars"><div class="row"><div class="track" style="height:48px"><div class="seg sys" style="width:16%">system</div><div class="seg sys" style="width:14%; background:var(--clay-deep)">tools</div><div class="seg hist" style="width:40%">history + tool results</div><div class="seg new" style="width:30%">output + thinking</div></div></div></div>
-        <table class="t" style="margin-top:12px">
-          <tr><th>Model</th><th>Window</th><th>Output</th></tr>
-          <tr><td style="width:320px">Fable 5.1 · Opus 5.5 · Sonnet 5.5</td><td>1M</td><td>128K</td></tr>
-          <tr><td>Haiku 4.5</td><td>200K</td><td>64K</td></tr>
-          <tr><td>GPT-6 Astra · 6.1 Sol · Luna</td><td>1.05M <span class="small muted">(922K in)</span></td><td>128K</td></tr>
-        </table>
-      </div>
-      <div class="steps">
-        <div class="st"><b>1</b><p><strong>Lost in the middle.</strong> Key facts at the edges: documents first, question last.</p></div>
-        <div class="st"><b>2</b><p><strong>Tool-result bloat.</strong> A tool returns 40 fields, you need 5. Trim before you append.</p></div>
-        <div class="st hl"><b>3</b><p><strong>Lossy summaries.</strong> Amounts, dates and IDs go vague. Keep a never-summarized “case facts” block.</p></div>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:26px; font-size:20px">“Switch to a bigger window” is usually the <strong>wrong fix</strong>. Accuracy degrades as context grows.</div>
-  </div>
-  <div class="notes-src">Everything counts toward the window: system prompt, tool definitions, every message and tool result, and this turn's output including thinking. On current Claude models, earlier thinking blocks are kept and count as input. Both vendors now offer around a million tokens, which tempts people to dump everything in. Anthropic calls the degradation context rot. The three failure patterns apply to both vendors unchanged. Overflow behaviour: Claude returns 400 if the input alone is too long, and model_context_window_exceeded if generation fills it. OpenAI returns 400 by default; truncation auto silently drops the oldest items, which often hold the critical facts.</div>
-</section>
-
-<!-- 12 · TOKENS -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Part 4 · Tokens</div>
-  <h2>Count <em>before</em>, measure <em>after</em></h2>
-  <div class="body" style="margin-top:26px">
-    <div class="cols c2" style="gap:20px">
-      <div>
-        <div class="vhead"><span class="tag clay">Claude</span><span class="muted">counting is free</span></div>
-        <pre class="code sm"><span class="c"># before</span>
-client.messages.count_tokens(
-    model=MODEL, system=SYSTEM, messages=msgs)
-<span class="c"># after</span>
-resp.usage.input_tokens, resp.usage.output_tokens
-resp.usage.cache_read_input_tokens</pre>
-      </div>
-      <div>
-        <div class="vhead"><span class="tag slate">OpenAI</span><span class="muted">counts formatting tokens too</span></div>
-        <pre class="code sm"><span class="c"># before</span>
-client.responses.input_tokens.count(
-    model=MODEL, instructions=RULES, input=items)
-<span class="c"># after</span>
-resp.usage.output_tokens_details.reasoning_tokens
-resp.usage.input_tokens_details.cached_tokens</pre>
-      </div>
-    </div>
-    <div class="cols c3" style="margin-top:20px; gap:18px">
-      <div class="card" style="padding:16px 20px"><p class="small"><strong>Thinking is billed as output</strong> on both, and counts against the output ceiling.</p></div>
-      <div class="card" style="padding:16px 20px"><p class="small"><strong>Tokenizers differ.</strong> Claude 4.7+ models produce ~30% more tokens. No <code>tiktoken</code>, no chars ÷ 4.</p></div>
-      <div class="card" style="padding:16px 20px"><p class="small"><strong>GPT-6 over 272K input:</strong> 2× input, 1.5× output, for the whole request.</p></div>
-    </div>
-  </div>
-  <div class="notes-src">Use the provider's counting endpoint with the model you will actually call; counts are model-specific. Claude's count_tokens is free with its own rate limit; it rejects server tools and URL-sourced files, so read usage after the call for those. OpenAI's input_tokens.count accepts the same input as create, but not generation options like max_output_tokens or store. A 1M window is available on GPT-6, but filling it past 272K is a pricing decision. Caching: Claude cache reads cost 10% of input on most models; OpenAI caching is automatic from 1,024 tokens and up to 95% cheaper. Neither lowers the size of the context.</div>
-</section>
-
-<!-- 13 · COST -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Part 4 · Cost</div>
-  <h2>Same workload, a <em>100×</em> price spread</h2>
+<section class="slide " data-min="1.23" data-chapter="Map one model call">
+  <div class="eyebrow rise">The concept</div>
+  <h2 class="rise">One stateless call, <em>five fundamentals</em></h2>
   <div class="body" style="margin-top:22px">
-    <p class="small muted" style="margin-bottom:18px">1,000 requests × (2,000 input + 500 output tokens) · list price per million tokens · checked 2026-10-03</p>
-    <div class="bars">
-      <div class="row"><span class="lbl" style="width:250px">Fable 5.1 · GPT-6 Astra</span><span class="price">$10 / $50</span><div class="track"><div class="seg both" style="width:100%;font-size:17px">$45.00</div></div></div>
-      <div class="row"><span class="lbl" style="width:250px">Opus 5.5</span><span class="price">$4 / $20</span><div class="track"><div class="seg sys" style="width:40%;font-size:17px">$18.00</div></div></div>
-      <div class="row"><span class="lbl" style="width:250px">Sonnet 5.5 · GPT-6.1 Sol</span><span class="price">$2 / $10</span><div class="track"><div class="seg both" style="width:20%;font-size:17px">$9.00</div></div></div>
-      <div class="row"><span class="lbl" style="width:250px">Haiku 4.5</span><span class="price">$1 / $5</span><div class="track"><div class="seg sys" style="width:10%;font-size:17px">$4.50</div></div></div>
-      <div class="row"><span class="lbl" style="width:250px">GPT-6 Luna</span><span class="price">$0.10 / $0.50</span><div class="track"><div class="seg new" style="width:1.2%"></div><span class="seg-out">$0.45</span></div></div>
-      <div class="legend" style="margin-left:402px"><span><i style="background:var(--clay)"></i>Claude</span><span><i style="background:var(--slate)"></i>OpenAI</span><span><i style="background:var(--olive)"></i>same price on both</span></div>
-    </div>
-    <div class="callout" style="margin-top:22px; font-size:20px">Excludes thinking tokens and tokenizer differences. Decide on <strong>cost per successful task</strong> at your quality bar, not list price.</div>
+    <svg class="dg" viewBox="0 0 1120 436" style="flex:1;min-height:0" aria-label="One model call: request, typed reply, stop signal, memory loop, usage">
+      <defs>
+        <filter id="dgSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#141413" flood-opacity=".14"/></filter>
+        <mask id="dgLoopMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1170" height="436"><g data-step="4" class="fx-fade"><path class="draw" d="M1122 58 H1128 Q1144 58 1144 74 V398 Q1144 414 1128 414 H136 Q120 414 120 398 V262" fill="none" stroke="#fff" stroke-width="28"/></g></mask>
+      </defs>
+      <!-- A: your app (on entry) -->
+      <g class="pop">
+        <rect x="0" y="123" width="240" height="130" rx="18" fill="#141413" filter="url(#dgSh)"/>
+        <circle cx="22" cy="143" r="5" fill="#ff5f57"/><circle cx="38" cy="143" r="5" fill="#febc2e"/><circle cx="54" cy="143" r="5" fill="#28c840"/>
+        <text class="w" x="120" y="195" text-anchor="middle" style="font-size:22px;font-weight:600">Your Python app</text>
+        <text class="mono" x="120" y="227" text-anchor="middle" style="fill:#c9c8c0">history = [ … ]</text>
+      </g>
+      <!-- 1: one request -->
+      <g data-step="1" class="fx-fade">
+        <circle cx="262" cy="155" r="13" fill="#d97757"/><text x="262" y="160" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">1</text>
+        <text class="lbl" x="283" y="161" style="font-size:15px">One request</text>
+        <rect x="292" y="203" width="104" height="24" rx="12" fill="#faf9f5" stroke="#e8e6dc"/><text x="344" y="220" text-anchor="middle" style="font-size:17px;fill:#3d3d3a">model</text><rect x="292" y="231" width="104" height="24" rx="12" fill="#faf9f5" stroke="#e8e6dc"/><text x="344" y="248" text-anchor="middle" style="font-size:17px;fill:#3d3d3a">budget</text><rect x="292" y="259" width="104" height="24" rx="12" fill="#faf9f5" stroke="#e8e6dc"/><text x="344" y="276" text-anchor="middle" style="font-size:17px;fill:#3d3d3a">messages</text>
+      </g>
+      <g data-step="1" class="fx-fade"><path id="dgReq" class="wire clay draw" d="M244 188 H444" marker-end="url(#ah-clay)"/></g>
+      <g data-step="1" class="fx-fade"><g class="pop">
+        <rect x="450" y="113" width="290" height="150" rx="18" fill="#c6613f" filter="url(#dgSh)"/>
+        <text class="w" x="595" y="157" text-anchor="middle" style="font-size:24px;font-weight:600">Model API</text>
+        <rect x="472" y="181" width="74" height="24" rx="12" fill="#fff"/><text x="509" y="198" text-anchor="middle" style="font-size:13px;font-weight:700;letter-spacing:.1em;fill:#c6613f">CLAUDE</text>
+        <text class="mono" x="558" y="199" style="fill:#fff;font-size:15px">POST /v1/messages</text>
+        <rect x="472" y="217" width="74" height="24" rx="12" fill="#141413"/><text x="509" y="234" text-anchor="middle" style="font-size:13px;font-weight:700;letter-spacing:.1em;fill:#fff">OPENAI</text>
+        <text class="mono" x="558" y="235" style="fill:#fff;font-size:15px">POST /v1/responses</text>
+      </g></g>
+      <circle class="packet fx-fade" r="7" data-step="1"><animateMotion dur="1.4s" repeatCount="indefinite" begin="indefinite"><mpath href="#dgReq"/></animateMotion></circle>
+      <!-- 2: typed reply -->
+      <g data-step="2" class="fx-fade"><path class="wire draw" d="M744 173 C800 173 800 58 844 58" marker-end="url(#ah)"/></g>
+      <g data-step="2" class="fx-fade"><g class="pop"><rect class="box" x="850" y="0" width="270" height="116" rx="16" filter="url(#dgSh)"/><circle cx="880" cy="31" r="13" fill="#788c5d"/><text x="880" y="36" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">2</text><text x="902" y="38" style="font-size:20px;font-weight:600">Typed reply</text><rect x="868" y="52" width="99" height="27" rx="13.5" fill="#d97757"/><text class="mono" x="917.5" y="71" text-anchor="middle" style="fill:#fff;font-size:16px">thinking</text><rect x="973" y="52" width="60" height="27" rx="13.5" fill="#d97757"/><text class="mono" x="1003" y="71" text-anchor="middle" style="fill:#fff;font-size:16px">text</text><rect x="868" y="84" width="108" height="27" rx="13.5" fill="#141413"/><text class="mono" x="922" y="103" text-anchor="middle" style="fill:#fff;font-size:16px">reasoning</text><rect x="982" y="84" width="89" height="27" rx="13.5" fill="#141413"/><text class="mono" x="1026.5" y="103" text-anchor="middle" style="fill:#fff;font-size:16px">message</text></g></g>
+      <!-- 3: stop signal -->
+      <g data-step="3" class="fx-fade"><path class="wire draw" d="M744 188 H844" marker-end="url(#ah)"/></g>
+      <text class="mono fx-fade" data-step="3" x="800" y="180" text-anchor="middle" style="font-size:15px;fill:#3d3d3a">HTTP 200</text>
+      <g data-step="3" class="fx-fade"><g class="pop"><rect class="box hl" x="850" y="130" width="270" height="116" rx="16" filter="url(#dgSh)"/><circle cx="880" cy="161" r="13" fill="#788c5d"/><text x="880" y="166" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">3</text><text x="902" y="168" style="font-size:20px;font-weight:600">Stop signal</text><rect x="868" y="192" width="128" height="27" rx="13.5" fill="#d97757"/><text class="mono" x="932" y="211" text-anchor="middle" style="fill:#fff;font-size:16px">stop_reason</text><rect x="1002" y="192" width="80" height="27" rx="13.5" fill="#141413"/><text class="mono" x="1042" y="211" text-anchor="middle" style="fill:#fff;font-size:16px">status</text></g></g>
+      <!-- 4: memory loop -->
+      <path id="dgLoop" class="wire clay dash fx-fade" data-step="4" d="M1122 58 H1128 Q1144 58 1144 74 V398 Q1144 414 1128 414 H136 Q120 414 120 398 V262" mask="url(#dgLoopMask)" marker-end="url(#ah-clay)"/>
+      <circle class="packet fx-fade" r="7" data-step="4"><animateMotion dur="2s" repeatCount="indefinite" begin="indefinite"><mpath href="#dgLoop"/></animateMotion></circle>
+      <g data-step="4" class="fx-fade">
+        <rect x="236" y="400" width="556" height="28" rx="14" fill="#fff"/>
+        <circle cx="256" cy="414" r="13" fill="#d97757"/><text x="256" y="419" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">4</text>
+        <text x="278" y="420" style="font-size:17px;fill:#3d3d3a"><tspan style="font-weight:600;fill:#141413">stateless:</tspan> you append the reply and resend the whole history</text>
+      </g>
+      <!-- 5: usage -->
+      <g data-step="5" class="fx-fade"><path class="wire draw" d="M744 203 C800 203 800 318 844 318" marker-end="url(#ah)"/></g>
+      <g data-step="5" class="fx-fade"><g class="pop"><rect class="box" x="850" y="260" width="270" height="116" rx="16" filter="url(#dgSh)"/><circle cx="880" cy="291" r="13" fill="#788c5d"/><text x="880" y="296" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">5</text><text x="902" y="298" style="font-size:20px;font-weight:600">Usage = the bill</text><text class="mono" x="868" y="342" style="font-size:17px;fill:#3d3d3a">tokens in + out × price</text><circle cx="1092" cy="290" r="16" fill="#d97757"/><text x="1092" y="297" text-anchor="middle" style="fill:#fff;font-size:19px;font-weight:700">$</text></g></g>
+    </svg>
+    <div data-step="6" class="fx-fade" style="display:flex;justify-content:center;align-items:center;margin-top:14px;font-size:21px;color:var(--slate)"><b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d97757;color:#fff;font-size:14px;font-weight:700;margin-right:8px">1</b>Call<span style="color:#c9c8c0;margin:0 14px">·</span><b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#788c5d;color:#fff;font-size:14px;font-weight:700;margin-right:8px">2</b>typed reply<span style="color:#c9c8c0;margin:0 14px">·</span><b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#788c5d;color:#fff;font-size:14px;font-weight:700;margin-right:8px">3</b>stop signal<span style="color:#c9c8c0;margin:0 14px">·</span><b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d97757;color:#fff;font-size:14px;font-weight:700;margin-right:8px">4</b>memory<span style="color:#c9c8c0;margin:0 14px">·</span><b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#788c5d;color:#fff;font-size:14px;font-weight:700;margin-right:8px">5</b>bill</div>
   </div>
-  <div class="notes-src">Do the arithmetic once out loud: Sonnet 5.5 is 2M input tokens times $2 plus 0.5M output times $10, so $4 plus $5 equals $9. Output is half the bill from a fifth of the tokens. The cheapest list price is not automatically the cheapest system: a model that needs retries or extra turns costs more per completed task. Batch processing halves all of these on both vendors. Re-check pricing pages before any real estimate. Also note Haiku 4.5's retirement commitment is only "not sooner than October 15, 2026"; check the deprecations page before building on it.</div>
+  <div class="notes-src">One idea runs this whole lesson.
+[→] A model call is one stateless HTTP request. One POST: v1/messages on Claude, v1/responses on OpenAI. Inside: a model, a token budget, your messages. Tools, structured output, effort: later, they're just more fields on this same request.
+[→] The reply is not a string. It's a typed list: thinking and text blocks on Claude, reasoning and message items on OpenAI. Read it by type, never by position.
+[→] Next to it, the stop signal. HTTP 200 means the request worked. It does not mean the answer is complete. Real failures, a 429 or a 500, get two automatic retries from both SDKs, then raise.
+[→] The API remembers nothing. For turn two, you append the reply and resend the whole history. You own the memory.
+[→] And usage is the bill: tokens in plus tokens out, times the price. Every call. Resent history included.
+[→] Call, typed reply, stop signal, memory, bill. Draw this for a customer, and you can debug almost any LLM integration they show you.</div>
 </section>
 
-<!-- 14 · MODEL + EFFORT -->
-<section class="slide" data-min="1.5">
-  <div class="eyebrow">Part 4 · Model and effort</div>
-  <h2>Pick the <em>cheapest config</em> that passes your eval</h2>
+<section class="slide " data-min="0.9" data-chapter="Map one model call">
+  <div class="eyebrow rise">Claude vs OpenAI</div>
+  <h2 class="rise">Same call, <em>two vendors</em></h2>
   <div class="body" style="margin-top:26px">
-    <div class="cols c-wide-left" style="align-items:start; gap:32px">
-      <table class="t lv">
-        <tr><th>Lever</th><th>Claude</th><th>OpenAI</th></tr>
-        <tr><td>Tier</td><td>Fable 5.1 · Opus 5.5 · Sonnet 5.5 · Haiku 4.5</td><td>Astra · 6.1 Sol · Luna</td></tr>
-        <tr><td>Effort</td><td><code>output_config.effort</code><br>low → max</td><td><code>reasoning.effort</code><br>none → max, subset per model</td></tr>
-        <tr><td>Default</td><td>Sonnet, Fable: high<br>Opus: medium</td><td>Sol, Luna: medium<br>Astra: set it explicitly</td></tr>
-        <tr><td>Length</td><td>Prompt + <code>max_tokens</code></td><td><code>text.verbosity</code></td></tr>
-      </table>
-      <div class="steps">
-        <div class="st"><b>1</b><p><strong>Eval set:</strong> 20–100 real examples and a pass criterion.</p></div>
-        <div class="st"><b>2</b><p><strong>Start capable</strong> to set the quality bar.</p></div>
-        <div class="st hl"><b>3</b><p><strong>Step down</strong>: lower effort, then a cheaper model, while the eval passes.</p></div>
-        <div class="st"><b>4</b><p><strong>Compare cost per completed task</strong>, retries included.</p></div>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:26px; font-size:20px">A stronger model at lower effort can beat a weaker one at high effort. <strong>Measure both.</strong></div>
-  </div>
-  <div class="notes-src">Three levers interact: model tier, effort, and architecture, such as a cheap model for routing and a strong one for synthesis. On OpenAI each model accepts only a subset of effort values, and an unsupported one returns 400: Astra has no none, 6.1 Sol starts at low, Luna supports none for latency-critical work. Haiku 4.5 does not support effort at all. OpenAI's fast-front pattern: a cheap model chats with the user and delegates heavy tasks to Astra, so you pay flagship prices only where it pays off. Wrong answers on the exam: "use the biggest model to be safe" and "pick the largest context window".</div>
-</section>
-
-<!-- 15 · NON-DETERMINISM -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Part 5 · Non-determinism</div>
-  <h2>Same request, different answer. <em>Design for it.</em></h2>
-  <div class="body">
-    <div class="cols c2" style="align-items:start; gap:28px">
-      <div class="card" style="border-color:var(--clay)">
-        <span class="tag clay">Wrong twice</span>
-        <h3><code>temperature=0</code> for stable tests</h3>
-        <p class="small" style="margin-top:8px"><strong>Claude:</strong> non-default <code>temperature</code>, <code>top_p</code>, <code>top_k</code> return 400 on models after Opus 4.6.</p>
-        <p class="small" style="margin-top:8px"><strong>OpenAI:</strong> remove <code>temperature</code> and <code>top_p</code> on GPT-6 unless effort is <code>none</code>.</p>
-        <p class="small" style="margin-top:8px">And it never guaranteed identical output anyway.</p>
-      </div>
-      <ul class="clean">
-        <li><strong>Test properties:</strong> parses, matches schema, right label, has the facts.</li>
-        <li><strong>3–5 runs per example.</strong> Report a pass rate, not one demo.</li>
-        <li><strong>Structured outputs</strong> fix the shape. Validators check the content.</li>
-        <li><strong>Pin and log</strong> model ID, prompt version, effort, tools, request ID.</li>
-        <li><strong>Same answer every time?</strong> Store it in your app.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="notes-src">Each token is sampled, and with adaptive thinking the model also chooses how much to reason, so identical requests can produce different text, different tool calls or occasionally a different label. Prompt caching does not change this; it reuses the processed prefix, not the answer. On OpenAI the Playground is the place to explore, but a prompt that looked right on three inputs is not evidence: move it into a versioned prompt builder in your repo with an eval set. Saved prompt objects (v1/prompts) shut down on 2026-11-30.</div>
-</section>
-
-<!-- 16 · PRODUCTION ACCESS -->
-<section class="slide" data-min="1.5">
-  <div class="eyebrow">Part 5 · Production access</div>
-  <h2>Getting the call into <em>production</em></h2>
-  <div class="body" style="margin-top:28px">
-    <div class="cols c2" style="gap:20px">
-      <div class="card" style="padding:22px 26px">
-        <span class="tag clay">Claude</span>
-        <ul class="clean small">
-          <li><strong>SDK over raw REST:</strong> auth, retries, typed errors, request IDs.</li>
-          <li><strong><code>AsyncAnthropic</code></strong> + a semaphore for fan-out under rate limits.</li>
-          <li><strong>Bedrock, Google Cloud, Foundry:</strong> new client class and model-ID map, same body.</li>
-          <li>Batches and Models API: <strong>Claude API only</strong>.</li>
-        </ul>
-      </div>
-      <div class="card" style="padding:22px 26px">
-        <span class="tag slate">OpenAI</span>
-        <ul class="clean small">
-          <li><strong><code>stream=True</code>:</strong> typed events such as <code>response.output_text.delta</code>.</li>
-          <li><strong><code>background=True</code></strong> + polling or webhooks for multi-minute jobs.</li>
-          <li><strong>WebSocket mode:</strong> up to ~40% faster with 20+ tool calls.</li>
-          <li>Chat Completions is legacy. <strong>Assistants API retired</strong> 2026-08-26.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:24px; font-size:20px"><strong>Never blind-retry a timed-out long job:</strong> each retry starts and bills a new run. Stream long output; use background mode or batches instead.</div>
-  </div>
-  <div class="notes-src">Claude: the SDK is a typed wrapper over one POST with three headers, so raw HTTP is only for languages without an SDK or for debugging. Async does not make one call faster; it keeps more in flight. On cloud platforms the request body stays the same, but the client class, model ID and credentials change: Bedrock adds the anthropic. prefix, Foundry uses your deployment name. Features differ too, so check parity before you design. OpenAI: background mode exists for reasoning that can take minutes behind proxies with short timeouts. Chat Completions is still supported, but GPT-6 Astra and 6.1 Sol need the Responses API for tool calling.</div>
-</section>
-
-<!-- 17 · VENDOR MAP -->
-<section class="slide" data-min="1">
-  <div class="eyebrow">Recap · Claude and OpenAI</div>
-  <h2>Learn the concept once, <em>map the names</em></h2>
-  <div class="body" style="margin-top:24px">
-    <table class="t map">
-      <tr><th>Concept</th><th>Claude · Messages API</th><th>OpenAI · Responses API</th></tr>
-      <tr><td>Output ceiling</td><td><code>max_tokens</code> (required)</td><td><code>max_output_tokens</code> (optional)</td></tr>
-      <tr><td>Operator rules</td><td>Top-level <code>system</code></td><td><code>instructions</code> (per request) or <code>developer</code> item</td></tr>
-      <tr><td>Reply</td><td><code>content</code> blocks</td><td><code>output</code> items + <code>output_text</code></td></tr>
-      <tr><td>Why it stopped</td><td><code>stop_reason</code> (7 values)</td><td><code>status</code> + <code>incomplete_details</code> + item types</td></tr>
-      <tr><td>State</td><td>Stateless only</td><td>Stateless · chained · Conversations</td></tr>
-      <tr><td>Effort</td><td><code>output_config.effort</code></td><td><code>reasoning.effort</code> + <code>text.verbosity</code></td></tr>
-      <tr><td>Count tokens</td><td><code>messages.count_tokens</code></td><td><code>responses.input_tokens.count</code></td></tr>
-      <tr><td>Long jobs</td><td>Streaming, Message Batches</td><td>Streaming, background mode, Batch API</td></tr>
+    <table class="cmp rise" style="border-collapse:separate;border-spacing:0">
+      <tr><th style="width:160px">Concept</th><th style="width:490px"><span class="tag claude">Claude</span></th><th><span class="tag openai">OpenAI</span></th></tr>
+      <tr data-step="1"><td style="width:160px">The call</td><td><code>messages.create(model, max_tokens, messages)</code></td><td><code>responses.create(model, input)</code></td></tr>
+      <tr data-step="2"><td style="width:160px">Your rules</td><td><code>system=</code> (top-level field)</td><td><code>instructions=</code> (this request only)</td></tr>
+      <tr data-step="3"><td style="width:160px">The reply</td><td><code>content</code>: list of blocks</td><td><code>output</code>: list of items + <code>output_text</code></td></tr>
+      <tr data-step="4"><td style="width:160px">Why it stopped</td><td><code>stop_reason</code></td><td><code>status</code>, then <code>incomplete_details.reason</code></td></tr>
+      <tr data-step="5"><td style="width:160px">Memory</td><td>you resend the history</td><td>you, or <code>previous_response_id</code> (stored 30 days)</td></tr>
+      <tr data-step="6"><td style="width:160px">The bill</td><td><code>usage</code>: thinking counts as output</td><td><code>usage</code>: reasoning is inside <code>output_tokens</code></td></tr>
     </table>
   </div>
-  <div class="notes-src">Pause here for questions. This table is the whole chapter in one view. When you talk to a customer, talk in the concept column; the vendor choice comes after the design. If you learned Claude first, the OpenAI chapter is mostly "same as Claude, except" these rows.</div>
+  <div class="notes-src">Same call, two vendors. Screenshot this table: learn one vendor, and the other becomes a lookup.
+[→] The call. Claude's messages.create requires model, max_tokens and messages. OpenAI's responses.create needs only model and input.
+[→] Your rules. Claude takes a top-level system field. OpenAI takes instructions, for this request only.
+[→] The reply. Claude returns content, a list of blocks. OpenAI returns output, a list of items, plus output_text, which joins the text for you.
+[→] Why it stopped. stop_reason on Claude. On OpenAI: status first, then incomplete_details.reason.
+[→] Memory. On Claude, you always resend. On OpenAI, resend, or chain with previous_response_id, because OpenAI stores responses for thirty days by default.
+[→] The bill. Both return usage, and hidden thinking is billed as output on both.</div>
 </section>
 
-<!-- 18 · CLOSE -->
-<section class="slide dark hero" data-min="0.5">
-  <div class="eyebrow">Takeaways</div>
-  <h2>Five rules for <em>this layer</em></h2>
-  <div class="body">
-    <div class="cols c5" style="gap:16px">
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:36px">1</span><p class="small">Filter output <strong>by type</strong>, never by position.</p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:36px">2</span><p class="small">Branch on the <strong>stop signal</strong>, never on prose.</p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:36px">3</span><p class="small">Know <strong>who owns state</strong> and what it stores.</p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:36px">4</span><p class="small">Count tokens. <strong>Budget for thinking.</strong></p></div>
-      <div class="card" style="padding:22px 20px"><span class="num" style="font-size:36px">5</span><p class="small">Choose model and effort <strong>with an eval</strong>.</p></div>
-    </div>
-    <div class="callout" style="margin-top:28px"><strong>Next:</strong> tool use and function calling, the loop that starts when the model asks for a tool. Practice with <code>01_practice.ipynb</code>; test yourself with <code>02_homework.ipynb</code>.</div>
-    <div class="social" style="margin-top:26px; display:flex; align-items:center; gap:26px; color:#c9c8c0"><span style="font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--clay); font-weight:600">Follow the journey</span><span class="soc"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></div>
+<section class="slide chapter" data-min="0.1" data-chapter="Call Claude and OpenAI from Python">
+  <div class="eyebrow rise" style="animation-delay:.35s">Chapter 01</div>
+  <h2 class="rise" style="animation-delay:.45s;text-wrap:balance">Call Claude and OpenAI from Python</h2>
+  <p class="rise" style="animation-delay:.6s">Three required fields, one typed reply, two vendors.</p>
+  <div class="big">01</div>
+  <div class="notes-src">Chapter one: make the call, on both vendors.</div>
+</section>
+
+<section class="slide code-slide" data-min="1.06" data-chapter="Call Claude and OpenAI from Python">
+  <div class="hd rise"><span class="eyebrow">Claude · first call</span><h2>Your first <em>Claude</em> call</h2><span class="fx-fade" data-step="7" style="margin-left:auto;font-family:var(--mono);font-size:19px;color:#eceae3;background:#2a3142;border:1.5px solid rgba(255,204,102,.55);border-radius:10px;padding:6px 14px">no <span style="color:#ffcc66">temperature=</span> · removed in SDK 1.x</span></div>
+  <div class="stagebox lay-full rise fx-zoom">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="1" data-add="3:7-8,12 4:9 5:10 6:11" data-hl="1:1,6 2:3-4 3:7-8,12 4:9 5:10 6:11 7:all" data-tok="4:max_tokens"><code>from anthropic import Anthropic
+
+SYS = "You are a cloud architect. One sentence, no markdown."
+Q = "We get 1,200 req/min at $0.0004 each. 30-day bill?"
+
+client = Anthropic()
+resp = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=2048,
+    system=SYS,
+    messages=[{"role": "user", "content": Q}],
+)</code></pre></div>
   </div>
-  <div class="notes-src">Five rules that prevent most incidents at this layer. Each chapter folder has a practice notebook with a ChatSession mini-project that handles every stop signal and reports cost, and a homework notebook with a scenario quiz. Chapter 2 builds the tool loop on top of everything we covered: Claude's tool_use and tool_result, OpenAI's function_call and function_call_output.</div>
+  <div class="notes-src">Here's the Claude file.
+[→] Import Anthropic, create a client. No arguments: it reads ANTHROPIC_API_KEY from your environment. Keys never live in code.
+[→] Two constants. A system prompt: you're a cloud architect, one sentence. And the question: twelve hundred requests a minute, four hundredths of a cent each. What's the thirty-day bill?
+[→] The call: messages.create, with the model ID as a plain string. In production, keep it in config, so a model swap isn't a deploy.
+[→] max_tokens is required. It's a hard cap on everything the model generates, hidden thinking included. Remember that for chapter two.
+[→] system is its own top-level field, not a message.
+[→] messages: a list of turns, each with a role and content.
+[→] Three required fields plus a system prompt. And no temperature: SDK 1.x removed it, and GPT-6 rejects it while it reasons. Porting old code? Delete it.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.73" data-chapter="Call Claude and OpenAI from Python">
+  <div class="hd rise"><span class="eyebrow">Claude · read by type</span><h2>Read the reply <em>by type</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="13" data-hl="1:13 2:all 3:15-18 4:20 5:all" data-tok="3:text"><code>print([b.type for b in resp.content])
+
+def text_of(resp):
+    return "".join(
+        b.text for b in resp.content if b.type == "text"
+    )
+
+print(text_of(resp))</code></pre></div>
+    <div class="term fx-up" data-step="2"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python claude_api_fundamentals.py" data-wait="900"><span class="o-hl">['thinking', 'text']</span>
+At 1,200 req/min you'll serve about 51.84 million requests over 30 days (1,200 ×
+43,200 minutes), which at $0.0004 each comes to roughly <span class="o-ok">$20,736</span>.</pre></div>
+  </div>
+  <div class="notes-src">What came back?
+[→] Print the type of every block in resp.content.
+[→] Run it. Thinking first, then text. A thinking block has no text attribute, so content[0].text would crash right here with an AttributeError. Ask something easy and you may get text only. Position is a trap.
+[→] So read by type. text_of joins every block whose type is text, and ignores the rest.
+[→] There's the answer: fifty-one point eight four million requests, about twenty thousand seven hundred thirty-six dollars. Correct.
+[→] This function is the first thing I add to every Claude codebase.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.9" data-chapter="Call Claude and OpenAI from Python">
+  <div class="hd rise"><span class="eyebrow">OpenAI · first call</span><h2>The same call on <em>OpenAI</em></h2><span style="margin-left:auto;font-family:var(--mono);font-size:17px;color:#cccac2;background:#1f2430;border:1.5px dashed rgba(255,255,255,.22);border-radius:10px;padding:5px 12px"><span style="color:#707a8c">lines 1–5:</span> <span style="color:#ffa659">from</span> openai <span style="color:#ffa659">import</span> <span style="color:#73d0ff">OpenAI</span> <span style="color:#707a8c">·</span> SYS, Q</span></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_api_fundamentals.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="6" data-add="5:13-14" data-hl="1:6 2:7-8 3:9-10 4:11 5:13-14 6:all" data-tok="4:max_output_tokens"><code>client = OpenAI()
+resp = client.responses.create(
+    model="gpt-6-luna",
+    instructions=SYS,
+    input=Q,
+    max_output_tokens=1000,
+)
+print([i.type for i in resp.output])
+print(resp.output_text)</code></pre></div>
+    <div class="term fx-up" data-step="6"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python openai_api_fundamentals.py" data-wait="700"><span class="o-hl">['reasoning', 'message']</span>
+At 1,200 requests per minute for 30 days, the bill is <span class="o-ok">$20,736</span>.</pre></div>
+  </div>
+  <div class="notes-src">Same question on OpenAI. The top of the file is identical: same SYS, same Q.
+[→] An OpenAI client. It reads OPENAI_API_KEY.
+[→] responses.create: OpenAI's recommended API for new projects. You'll still meet Chat Completions in older customer code.
+[→] instructions is your system prompt. input is a plain string, meaning one user message, or a list when you need history.
+[→] max_output_tokens is optional here, but it caps the same thing: reasoning plus answer. And store, which you don't see, defaults to true. OpenAI keeps this response for thirty days. Chapter three uses that.
+[→] Print the item types and output_text.
+[→] Run it. Reasoning, then message: the same shape as Claude. And output_text is OpenAI's built-in text_of.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Check why the model stopped">
+  <div class="eyebrow rise" style="animation-delay:.35s">Chapter 02</div>
+  <h2 class="rise" style="animation-delay:.45s">Check why the model stopped</h2>
+  <p class="rise" style="animation-delay:.6s">HTTP 200 is not done. The stop signal is.</p>
+  <div class="big">02</div>
+  <div class="notes-src">Chapter two: check why the model stopped. A 200 is not done.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.93" data-chapter="Check why the model stopped">
+  <div class="hd rise"><span class="eyebrow">Claude · stop signal</span><h2>A <em>200</em> that isn’t done</h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="22" data-hl="1:24 2:28-29 3:all 4:28 5:all" data-tok="1:max_tokens" data-zoom="4:28@1.15 5:none"><code>cut = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=20,
+    system=SYS,
+    messages=[{"role": "user", "content": Q}],
+)
+print(cut.stop_reason)
+print(repr(text_of(cut)), cut.usage.output_tokens)</code><span class="fx-fade" data-step="1" data-until="2" style="position:absolute;left:calc(72px + 20ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← far too small, on purpose</span></span><span class="fx-fade" data-step="3" data-until="4" style="position:absolute;left:calc(72px + 20ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← far too small, on purpose</span></span><span class="fx-fade" data-step="5" style="position:absolute;left:calc(72px + 20ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← far too small, on purpose</span></span></pre></div>
+    <div class="term fx-up" data-step="3"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python claude_api_fundamentals.py" data-wait="800"><span class="o-dim">…</span>
+<span class="o-warn">max_tokens</span>
+<span class="o-err">''</span> 20</pre></div>
+  </div>
+  <div class="notes-src">This bug ships empty answers to production.
+[→] Same request. max_tokens: twenty. Far too small, on purpose.
+[→] Print stop_reason, then the text and the output tokens.
+[→] Run it. stop_reason: max_tokens. Text: empty. Billed: twenty tokens. Claude spent the whole budget thinking and never reached the answer. No exception, HTTP 200. Without this check, your app shows a blank reply. On an easier question you'd get half a sentence, which is worse, because it looks real.
+[→] Claude has seven stop reasons. Today you need three. end_turn: finished. max_tokens: cut off. tool_use: the model wants your code. That's Lesson 3.
+[→] Branch on stop_reason in code, never on the prose. And fix max_tokens with a bigger budget or lower effort, not a reworded prompt.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.73" data-chapter="Check why the model stopped">
+  <div class="hd rise"><span class="eyebrow">OpenAI · stop signal</span><h2>Incomplete, empty, and <em>still billed</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_api_fundamentals.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="16" data-hl="1:20 2:22 3:23 4:all" data-tok="1:max_output_tokens"><code>cut = client.responses.create(
+    model="gpt-6-luna",
+    instructions=SYS,
+    input=Q,
+    max_output_tokens=32,
+)
+print(cut.status, cut.incomplete_details.reason)
+print(repr(cut.output_text), cut.usage.output_tokens)</code><span class="fx-fade" data-step="1" data-until="2" style="position:absolute;left:calc(72px + 27ch);top:calc(58px + 6em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← the API minimum is 16</span></span><span class="fx-fade" data-step="4" style="position:absolute;left:calc(72px + 27ch);top:calc(58px + 6em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← the API minimum is 16</span></span></pre></div>
+    <div class="term fx-up" data-step="4"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python openai_api_fundamentals.py" data-wait="800"><span class="o-dim">…</span>
+<span class="o-warn">incomplete</span> max_output_tokens
+<span class="o-err">''</span> 32</pre></div>
+  </div>
+  <div class="notes-src">OpenAI. Same experiment.
+[→] max_output_tokens: thirty-two. The API minimum is sixteen, so this is as tight as it gets.
+[→] No stop_reason here. Check status. If it's incomplete, incomplete_details.reason tells you why. On a completed response that field is None, so status always comes first.
+[→] Then the text and the output tokens.
+[→] Run it. Incomplete, max_output_tokens. Empty text. Thirty-two tokens billed, all reasoning. Same lesson on both vendors: the budget includes thinking, and a tight budget can buy you nothing. On a customer project, this is the ticket that says the bot sometimes answers with nothing.</div>
+</section>
+
+<section class="slide practice" data-min="0.77" data-chapter="Check why the model stopped">
+  <div class="rise" style="display:flex;align-items:center;gap:20px;min-height:40px;margin-bottom:14px">
+    <div class="eyebrow" style="margin:0;white-space:nowrap">Your turn · a guarded call</div>
+    <span class="pause" data-until="1" style="margin-left:auto;white-space:nowrap"><svg class="ring" viewBox="0 0 38 38"><circle class="bg" cx="19" cy="19" r="16"/><circle class="fg" cx="19" cy="19" r="16"/></svg>Pause the video and try it</span>
+  </div>
+  <div class="stagebox lay-split rise fx-zoom" style="flex:1;min-height:0;display:grid;gap:30px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Solution</span></div>
+<pre class="code" data-start="31" data-add="1:32-40 4:42" data-hl="2:38-39 3:40 4:42 5:all"><code>def ask(messages, max_tokens=2048):
+    r = client.messages.create(
+        model="claude-sonnet-5-5",
+        max_tokens=max_tokens,
+        system=SYS,
+        messages=messages,
+    )
+    if r.stop_reason != "end_turn":
+        raise RuntimeError(r.stop_reason)
+    return r
+
+ask([{"role": "user", "content": Q}], 20)</code></pre></div>
+    <div class="col" style="gap:24px">
+      <div class="task" style="font-size:28px">Wrap the Claude call in <code class="i" style="font-variant-ligatures:none">ask(messages)</code>. Return the response only when Claude finished; otherwise raise with the stop reason.</div>
+      <div class="term fx-right" data-step="5" style="flex:none"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python claude_api_fundamentals.py" data-wait="900" style="font-size:20px"><span class="o-dim">…</span>
+<span class="o-err">RuntimeError: max_tokens</span></pre></div>
+    </div>
+  </div>
+  <div class="notes-src">Your turn. Wrap the call in a function, ask, that takes messages. Return the response only when Claude finished. Otherwise, raise with the stop reason. Pause the video and write it.
+[→] Here's mine. The same create call: messages passed in, max_tokens optional.
+[→] One check. stop_reason isn't end_turn? Raise, with the reason.
+[→] Otherwise return the whole response, not just the text. We still need its usage.
+[→] Test it with a budget of twenty.
+[→] Run it. RuntimeError: max_tokens. A loud failure instead of a silent empty answer. Delete the test line: ask runs the rest of this lesson.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Keep a conversation going">
+  <div class="eyebrow rise" style="animation-delay:.35s">Chapter 03</div>
+  <h2 class="rise" style="animation-delay:.45s">Keep a conversation going</h2>
+  <p class="rise" style="animation-delay:.6s">The API forgets everything. You resend what it must remember.</p>
+  <div class="big">03</div>
+  <div class="notes-src">Chapter three: keep a conversation going. The API remembers nothing.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.86" data-chapter="Keep a conversation going">
+  <div class="hd rise"><span class="eyebrow">Claude · memory</span><h2>Claude remembers <em>nothing</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="42" data-add="2:43-45 4:46-48" data-hl="1:42 2:43-45 3:44 4:46-48 5:all" data-tok="3:assistant"><code>F = "Does that fit a $25,000 budget?"
+history = [{"role": "user", "content": Q},
+           {"role": "assistant", "content": resp.content},
+           {"role": "user", "content": F}]
+for msgs in ([history[-1]], history):
+    r = ask(msgs)
+    print(r.usage.input_tokens, text_of(r))</code></pre></div>
+    <div class="term fx-up" data-step="5"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python claude_api_fundamentals.py" data-wait="900"><span class="o-dim">…</span>
+<span class="o-warn">42</span> I can't say yet because I don't see what <span class="o-hl">"that"</span> refers to, so please share …
+<span class="o-ok">205</span> Yes, the $20,736 estimate leaves about $4,264 of headroom, so traffic could
+grow roughly 20% (to about 1,447 req/min) before you'd exceed $25,000.</pre></div>
+  </div>
+  <div class="notes-src">Turn two.
+[→] The follow-up: does that fit a twenty-five-thousand-dollar budget? "That" only means something if the model remembers turn one.
+[→] Claude has no session. So we build the history: the question, Claude's reply, the follow-up.
+[→] Append resp.content: the whole list of blocks, thinking included. Not just the text you printed.
+[→] Now ask twice: the new message alone, then the full history. Print input tokens and the answer.
+[→] Run it. Alone: forty-two tokens, and Claude asks what "that" means. With history: two hundred five tokens, and a real answer, about forty-two hundred dollars of headroom. Memory works. And you pay for it on every turn: each turn resends every earlier token.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.93" data-chapter="Keep a conversation going">
+  <div class="hd rise"><span class="eyebrow">OpenAI · memory</span><h2>Let OpenAI <em>keep the history</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_api_fundamentals.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="25" data-add="5:32" data-hl="1:29 2:27 3:28 4:all 5:32 6:all" data-tok="1:previous_response_id"><code>r2 = client.responses.create(
+    model="gpt-6-luna",
+    instructions=SYS,
+    input="Does that fit a $25,000 budget?",
+    previous_response_id=resp.id,
+)
+print(r2.usage.input_tokens, r2.output_text)
+for x in (resp, cut, r2): client.responses.delete(x.id)</code><span class="fx-fade" data-step="2" data-until="3" style="position:absolute;left:calc(72px + 23ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← not carried over: resend</span></span><span class="fx-fade" data-step="4" data-until="5" style="position:absolute;left:calc(72px + 23ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← not carried over: resend</span></span><span class="fx-fade" data-step="6" style="position:absolute;left:calc(72px + 23ch);top:calc(58px + 3em);height:1.5em;display:flex;align-items:center;pointer-events:none"><span style="font:600 19px/1.2 var(--sans);color:#1f2430;background:#ffcc66;border-radius:8px;padding:6px 13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">← not carried over: resend</span></span></pre></div>
+    <div class="term fx-up" data-step="4"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python openai_api_fundamentals.py" data-wait="800"><span class="o-dim">…</span>
+<span class="o-warn">130</span> Yes, the estimated <span class="o-ok">$20,736</span> bill fits the $25,000 budget, leaving $4,264.</pre></div>
+  </div>
+  <div class="notes-src">OpenAI gives you a choice. Replay the history yourself, exactly like Claude, with store set to false. Or let OpenAI keep it.
+[→] store defaulted to true, so we can pass previous_response_id.
+[→] One trap: instructions don't carry over. Resend them every turn, or the second answer loses your rules.
+[→] input is only the new question.
+[→] Run it. It remembers the bill. Now look at input tokens: one hundred thirty. You sent one short sentence and paid for the whole chain. Server-side state is convenient. It is not free.
+[→] Then clean up: delete all three stored responses, the cut-off one from chapter two included.
+[→] Thirty days of stored customer data is your client's compliance decision. Not a default you forget.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Price every call">
+  <div class="eyebrow rise" style="animation-delay:.35s">Chapter 04</div>
+  <h2 class="rise" style="animation-delay:.45s">Price every call</h2>
+  <p class="rise" style="animation-delay:.6s">Count tokens before you send. Multiply usage by price after.</p>
+  <div class="big">04</div>
+  <div class="notes-src">Chapter four: price every call. Before you send it, and after.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.69" data-chapter="Price every call">
+  <div class="hd rise"><span class="eyebrow">Claude · tokens</span><h2>Count before, <em>bill after</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_api_fundamentals.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="50" data-add="2:54-56 3:57" data-hl="1:50-53 2:55-56 3:57 4:all" data-tok="1:count_tokens"><code>n = client.messages.count_tokens(
+    model="claude-sonnet-5-5", system=SYS, messages=history
+)
+print(n.input_tokens)
+
+u = r.usage
+cost = (u.input_tokens * 2 + u.output_tokens * 10) / 1e6
+print(u.input_tokens, u.output_tokens, f"${cost:.6f}")</code></pre></div>
+    <div class="term fx-up" data-step="4"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python claude_api_fundamentals.py" data-wait="800"><span class="o-dim">…</span>
+<span class="o-hl">205</span>
+<span class="o-hl">205</span> 153 <span class="o-ok">$0.001940</span></pre></div>
+  </div>
+  <div class="notes-src">Count before you send.
+[→] messages.count_tokens takes the same model, system and messages. It's free, and it returns an input-token estimate. Counts are model-specific: never estimate Claude with an OpenAI tokenizer, or with characters divided by four.
+[→] After the call, usage is the bill. Sonnet 5.5: two dollars per million tokens in, ten out. Input times two, plus output times ten, over a million.
+[→] Print both.
+[→] Run it. Counted two hundred five. Billed two hundred five. And this turn cost about a fifth of a cent, thinking included.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.6" data-chapter="Price every call">
+  <div class="hd rise"><span class="eyebrow">OpenAI · tokens</span><h2>Reasoning hides <em>inside output</em></h2></div>
+  <div class="stagebox lay-stack rise fx-zoom" style="display:flex;flex-direction:column;gap:0">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_api_fundamentals.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="34" data-add="3:40-41" data-hl="1:34-36 2:37-39 3:40-41 4:all"><code>n = client.responses.input_tokens.count(
+    model="gpt-6-luna", instructions=SYS, input=Q
+)
+u = resp.usage
+print(n.input_tokens, u.input_tokens, u.output_tokens)
+print(u.output_tokens_details.reasoning_tokens)
+cost = (u.input_tokens * 0.1 + u.output_tokens * 0.5) / 1e6
+print(f"${cost:.6f}")</code></pre></div>
+    <div class="term fx-up" data-step="4"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">~/lesson2 · zsh</span></div>
+<pre class="out" data-cmd="python openai_api_fundamentals.py" data-wait="800"><span class="o-dim">…</span>
+43 43 71
+<span class="o-warn">44</span>
+<span class="o-ok">$0.000040</span></pre></div>
+  </div>
+  <div class="notes-src">Same on OpenAI.
+[→] responses.input_tokens.count takes the request without generation options, and returns the input count.
+[→] Then usage: input, output, and the reasoning tokens inside output.
+[→] Luna: ten cents per million in, fifty cents out.
+[→] Run it. Counted forty-three, billed forty-three. Seventy-one out, forty-four of them reasoning. Here's the trap: reasoning is already inside output_tokens. Add it twice, and every estimate you send a customer is wrong. Your two cost levers: model tier and effort.</div>
+</section>
+
+<section class="slide " data-min="0.52" data-chapter="Price every call">
+  <div class="eyebrow rise">Scale it</div>
+  <h2 class="rise">What <em>1,000 calls</em> cost</h2>
+  <div class="rise" style="margin-top:28px"><span class="chip dk" style="font-size:19px;padding:7px 15px">1,000 calls × (2,000 tokens in + 500 out)</span></div>
+  <div class="body" style="justify-content:center;margin-top:0">
+    <div class="cols c3" style="gap:48px;align-items:start">
+      <div data-step="1"><div class="stat"><span class="count" data-to="9" data-dec="2" data-prefix="$">$0.00</span></div><svg width="300" height="12" viewBox="0 0 300 12" style="display:block;margin-top:22px" aria-hidden="true"><rect width="300" height="12" rx="6" fill="rgba(217,119,87,.16)"/><path class="draw" d="M6 6 H294" stroke="#d97757" stroke-width="12" stroke-linecap="round" fill="none"/></svg><div class="stat-l" style="margin-top:16px"><strong>Sonnet 5.5</strong> or <strong>GPT-6.1 Sol</strong><br>($2 / $10 per 1M)</div></div>
+      <div data-step="2"><div class="stat"><span class="count" data-to="0.45" data-dec="2" data-prefix="$">$0.00</span></div><svg width="300" height="12" viewBox="0 0 300 12" style="display:block;margin-top:22px" aria-hidden="true"><rect width="300" height="12" rx="6" fill="rgba(217,119,87,.16)"/><path class="draw" d="M6 6 H20.4" stroke="#d97757" stroke-width="12" stroke-linecap="round" fill="none"/></svg><div class="stat-l" style="margin-top:16px"><strong>GPT-6 Luna</strong> or <strong>Claude Haiku 5.5</strong><br>($0.10 / $0.50 per 1M)</div></div>
+      <div data-step="3"><div class="stat"><span class="count" data-to="20" data-dec="0" data-suffix="×">0×</span></div><div class="stat-l" style="margin-top:50px">price gap between tiers</div></div>
+    </div>
+    <p class="fx-fade" data-step="3" style="margin-top:46px;font-size:20px;color:var(--slate-2)">List prices, Oct 2026 (Haiku 5.5: prompts up to 100K tokens). Compare inside a tier. <strong>Pick the cheapest model that passes your eval.</strong></p>
+  </div>
+  <div class="notes-src">Now scale it the way a customer asks. A thousand calls. Two thousand tokens in, five hundred out.
+[→] Sonnet 5.5 or GPT-6.1 Sol, the same tier: nine dollars.
+[→] GPT-6 Luna or the new Claude Haiku 5.5: forty-five cents.
+[→] A twenty-times gap. So compare vendors inside a tier, and ship the cheapest model that passes your eval. That's also why the two costs at the start differed thirty-fold: Sonnet versus Luna.</div>
+</section>
+
+<section class="slide dark" style="justify-content:center" data-min="0.28" data-chapter="Price every call">
+  <span class="rise" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--fig);padding:7px 14px;border-radius:999px;margin-bottom:26px;align-self:flex-start">Most common mistake</span>
+  <div class="rise" style="font-family:var(--serif);font-size:58px;line-height:1.12;letter-spacing:-.015em;max-width:1080px;color:#fff">Never read <em style="font-family:var(--mono);font-style:normal;font-size:.84em;color:var(--clay)">content[0].text</em>.<br>Read the reply by type.</div>
+  <div style="margin-top:46px;display:grid;gap:14px">
+    <div class="fx-left" data-step="1" style="display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:19px;color:#eceae3;background:#1f1f1d;border:1px solid #33332f;border-radius:12px;padding:13px 18px"><span class="tag claude" style="min-width:84px;text-align:center">Claude</span><span>content[0].text</span><span style="color:#87867f">→</span><span><span style="color:var(--fig)">AttributeError</span>: 'ThinkingBlock' object has no attribute 'text'</span></div>
+    <div class="fx-left" data-step="1" style="display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:19px;color:#eceae3;background:#1f1f1d;border:1px solid #33332f;border-radius:12px;padding:13px 18px;transition-delay:.25s"><span class="tag openai" style="min-width:84px;text-align:center">OpenAI</span><span>output[0].content[0].text</span><span style="color:#87867f">→</span><span><span style="color:var(--fig)">IndexError</span>: list index out of range</span></div>
+  </div>
+  <div class="notes-src">The crash I find most in customer code: content zero dot text.
+[→] When Claude thinks first: AttributeError. On OpenAI: IndexError. Filter by type, or use output_text. One line, and it's the first thing I search for in a code review.</div>
+</section>
+
+<section class="slide dark recap" data-min="0.45" data-chapter="Price every call">
+  <div style="width:540px;flex:1;display:flex;flex-direction:column;min-height:0">
+    <div class="eyebrow rise">Recap</div>
+    <div class="one rise" style="font-size:35px;text-wrap:balance">One stateless call: read the reply <em>by type</em>, check <em>why it stopped</em>, resend the memory, multiply usage by price.</div>
+    <p class="rise" style="margin-top:18px;font-size:19px">Most common mistake: <code>content[0].text</code></p>
+    <div class="body" style="justify-content:flex-end;gap:22px;margin-top:20px">
+      <div data-step="1" style="display:flex;flex-direction:column;gap:16px">
+        <a class="hub" href="https://github.com/EldanGS/Applied-AI-Solution-Architect" target="_blank" rel="noopener" style="font-size:16px"><svg viewBox="0 0 24 24" fill="#c9c8c0" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/EldanGS/Applied-AI-Solution-Architect</a>
+        <span class="social" style="color:#c9c8c0"><span class="soc" style="display:grid;grid-template-columns:auto auto;gap:12px 30px;justify-content:start;font-size:18px"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></span>
+      </div>
+      <div class="next-card" data-step="2"><div class="n">3</div><div><div class="k">Next · Lesson 3</div><div class="t" style="text-wrap:balance">Function calling with Claude and OpenAI</div><div style="font-size:19px;line-height:1.35;color:#c9c8c0;margin-top:4px">Let Claude and OpenAI call your Python functions.</div></div><div class="arrow">→</div></div>
+    </div>
+  </div>
+  <div class="notes-src">One stateless call: read the reply by type, check why it stopped, resend the memory, multiply usage by price.
+[→] Both lesson files and the side-by-side script are in the free hub linked below. Each runs in under ten seconds, for less than a cent.
+[→] In Lesson 3, the stop reason we skipped takes over: tool_use. Claude and OpenAI start calling your Python.</div>
 </section>
 
 </div><!-- /stage -->
 
-
 <div id="notes"><div class="meta"></div><div class="text"></div></div>
+
 <script>
 (function () {
+  'use strict';
   var stage = document.getElementById('stage');
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > .slide'));
   var bar = document.getElementById('progress');
   var notes = document.getElementById('notes');
-  var NOTES_H = 170;
+  var hud = document.getElementById('hud');
+  var help = document.getElementById('help');
+  var NOTES_H = 190;
+  var DECK = stage.dataset.deck || '';
+  var params = new URLSearchParams(location.search);
+  var STATIC = params.has('static');
+  if (STATIC) document.body.classList.add('static');
+  if (params.has('notes')) document.body.classList.add('notes-on');
+  var REDUCED = STATIC || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var total = slides.reduce(function (a, s) { return a + parseFloat(s.dataset.min || 1); }, 0);
-  var cur = 0;
-  var SOC = document.querySelector('.social .soc').outerHTML;
+  var cur = 0, step = 0, t0 = null;
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ================= Python highlighter ================= */
+  var KW = 'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(' ');
+  var CONSTS = ['True', 'False', 'None'];
+  var BI = 'print len sum min max range enumerate zip dict list set str int float bool isinstance type open sorted any all repr round next iter map filter getattr hasattr tuple super abs format input id hash vars'.split(' ');
+  var RE = /(#[^\n]*)|((?:[rRbBuUfF]{1,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''))|((?:[rRbBuUfF]{1,2})?(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))|(@[A-Za-z_][\w.]*)|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)|(\s+)|([^\sA-Za-z_\d#"']+|.)/g;
+
+  function tokenize(src) {
+    var out = [], m, prevSig = '';
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src)) !== null) {
+      var t = m[0], c = '';
+      if (m[1]) c = 'com';
+      else if (m[2] || m[3]) c = 'str';
+      else if (m[4]) c = 'dec';
+      else if (m[5]) c = 'num';
+      else if (m[6]) {
+        var after = src.slice(RE.lastIndex), nextCh = after.replace(/^[ \t]*/, '').charAt(0);
+        if (CONSTS.indexOf(t) >= 0) c = 'const';
+        else if (KW.indexOf(t) >= 0) c = 'kw';
+        else if (prevSig === 'def') c = 'fn';
+        else if (prevSig === 'class') c = 'cls';
+        else if (after.charAt(0) === '=' && after.charAt(1) !== '=') c = 'arg';
+        else if (nextCh === '(') c = (BI.indexOf(t) >= 0 && prevSig !== '.') ? 'bi' : (/^[A-Z]/.test(t) ? 'cls' : 'fn');
+        else if (/^[A-Z][A-Z0-9_]+$/.test(t)) c = 'const';
+        else if (/^[A-Z]/.test(t)) c = 'cls';
+      }
+      else if (m[7]) c = 'ws';
+      else c = 'pun';
+      if (c !== 'ws') prevSig = m[6] ? t : (c === 'pun' ? t.trim().slice(-1) : '#');
+      out.push({ t: t, c: c });
+    }
+    return out;
+  }
+  function strHTML(t) {
+    if (!/^[rRbBuU]?[fF]|^[fF]/.test(t)) return esc(t);
+    return t.split(/(\{[^{}]*\})/).map(function (p) {
+      return /^\{[^{}]*\}$/.test(p) ? '<span class="sx-int">' + esc(p) + '</span>' : esc(p);
+    }).join('');
+  }
+  function highlight(pre) {
+    var codeEl = pre.querySelector('code') || pre;
+    var src = codeEl.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var lang = pre.dataset.lang || 'py';
+    var lines = [''];
+    function push(html) { lines[lines.length - 1] += html; }
+    if (lang === 'py') {
+      tokenize(src).forEach(function (tok) {
+        tok.t.split('\n').forEach(function (p, i) {
+          if (i > 0) lines.push('');
+          if (!p) return;
+          if (tok.c === 'ws') push(esc(p));
+          else if (tok.c === 'str') push('<span class="tok sx-str" data-t="' + esc(p) + '">' + strHTML(p) + '</span>');
+          else push('<span class="tok sx-' + tok.c + '" data-t="' + esc(p) + '">' + esc(p) + '</span>');
+        });
+      });
+    } else {
+      src.split('\n').forEach(function (l, i) { if (i) lines.push(''); push(esc(l)); });
+    }
+    var start = parseInt(pre.dataset.start || '1', 10);
+    codeEl.innerHTML = lines.map(function (l, i) {
+      return '<span class="ln" data-n="' + (start + i) + '"><span class="lc">' + l + '</span></span>';
+    }).join('');
+  }
+
+  /* ================= specs ================= */
+  function parseSpec(s) { // "1:3-4 2:6,8 3:all" -> [{k:1,v:'3-4'}, ...]
+    if (!s) return [];
+    return s.trim().split(/\s+/).map(function (part) {
+      var i = part.indexOf(':');
+      return { k: parseInt(part.slice(0, i), 10), v: part.slice(i + 1) };
+    }).sort(function (a, b) { return a.k - b.k; });
+  }
+  function lineSet(v) {
+    var set = {};
+    if (!v || v === 'all' || v === 'none') return set;
+    v.split(',').forEach(function (r) {
+      var ab = r.split('-'), a = parseInt(ab[0], 10), b = parseInt(ab[1] || ab[0], 10);
+      for (var i = a; i <= b; i++) set[i] = true;
+    });
+    return set;
+  }
+
+  /* ================= typing ================= */
+  function textNodes(el) {
+    var arr = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) arr.push(w.currentNode);
+    return arr;
+  }
+  function capture(el) { if (!el._full) el._full = textNodes(el).map(function (n) { return n.nodeValue; }); return el._full; }
+  function restore(el) { if (!el._full) return; textNodes(el).forEach(function (n, i) { n.nodeValue = el._full[i] || ''; }); }
+  function stopTyping(el) {
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (el._timer) clearTimeout(el._timer);
+    if (el._iv) clearInterval(el._iv);
+    el._raf = el._timer = el._iv = null;
+  }
+  function typeInto(el, opts) {
+    opts = opts || {};
+    stopTyping(el);
+    var full = capture(el), nodes = textNodes(el);
+    var totalChars = full.reduce(function (a, s) { return a + s.length; }, 0);
+    if (REDUCED || totalChars === 0) { restore(el); if (opts.done) opts.done(); return; }
+    nodes.forEach(function (n) { n.nodeValue = ''; });
+    var cps = opts.cps || Math.max(60, totalChars / ((opts.dur || 1600) / 1000));
+    var t1 = null, shown = 0;
+    function frame(ts) {
+      if (t1 === null) t1 = ts;
+      var want = Math.min(totalChars, Math.floor((ts - t1) / 1000 * cps) + 1);
+      if (want > shown) {
+        var left = want;
+        for (var i = 0; i < nodes.length; i++) {
+          var take = Math.min(full[i].length, Math.max(0, left));
+          nodes[i].nodeValue = full[i].slice(0, take);
+          left -= take;
+        }
+        shown = want;
+      }
+      if (shown < totalChars) el._raf = requestAnimationFrame(frame);
+      else { el._raf = null; if (opts.done) opts.done(); }
+    }
+    el._raf = requestAnimationFrame(frame);
+  }
+
+  /* ================= terminal ================= */
+  var SPIN = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  function runTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out) return;
+    stopTyping(out);
+    if (out._orig === undefined) out._orig = out.innerHTML;
+    var cmd = out.dataset.cmd, wait = parseInt(out.dataset.wait || '0', 10);
+    var promptHTML = cmd ? '<span class="pl"><span class="ps">$</span> <span class="cmd">' + esc(cmd) + '</span></span>\n' : '';
+    if (REDUCED) { out.innerHTML = promptHTML + out._orig; return; }
+    out.innerHTML = promptHTML + '<span class="holder"></span><span class="caret"></span>';
+    var holder = out.querySelector('.holder');
+    function body() {
+      holder.innerHTML = out._orig;
+      holder._full = null;
+      typeInto(holder, { dur: Math.min(2600, 450 + holder.textContent.length * 5) });
+      out._holder = holder;
+    }
+    function spin() {
+      if (wait <= 0) return body();
+      var f = 0;
+      holder.innerHTML = '<span class="wait"></span>';
+      var w = holder.firstChild;
+      w.textContent = SPIN[0] + ' waiting for the model…';
+      out._iv = setInterval(function () { w.textContent = SPIN[++f % SPIN.length] + ' waiting for the model…'; }, 80);
+      out._timer = setTimeout(function () { clearInterval(out._iv); out._iv = null; body(); }, wait);
+    }
+    if (cmd) {
+      var c = out.querySelector('.cmd');
+      typeInto(c, { cps: 34, done: function () { out._timer = setTimeout(spin, 260); } });
+      out._cmd = c;
+    } else spin();
+  }
+  function resetTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out || out._orig === undefined) return;
+    stopTyping(out);
+    if (out._cmd) stopTyping(out._cmd);
+    if (out._holder) stopTyping(out._holder);
+    out.innerHTML = '';
+  }
+
+  /* ================= count-up ================= */
+  function runCount(el) {
+    var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10);
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    function fmt(v) { return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; }
+    stopTyping(el);
+    if (REDUCED) { el.textContent = fmt(to); return; }
+    var d = parseInt(el.dataset.dur || '1300', 10), s0 = null;
+    function f(ts) {
+      if (s0 === null) s0 = ts;
+      var p = Math.min(1, (ts - s0) / d), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e);
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    }
+    el._raf = requestAnimationFrame(f);
+  }
+
+  /* ================= setup ================= */
+  var SOC = (document.getElementById('soc-tpl') || { innerHTML: '' }).innerHTML;
   slides.forEach(function (s, i) {
     var chrome = document.createElement('div');
     chrome.className = 'chrome';
-    chrome.innerHTML = SOC + '<span>API Fundamentals · ' + (i + 1) + ' / ' + slides.length + '</span>';
+    chrome.innerHTML = SOC + '<span class="chap">' + esc(DECK) + (s.dataset.chapter ? ' · ' + esc(s.dataset.chapter) : '') + ' · ' + (i + 1) + ' / ' + slides.length + '</span>';
     s.appendChild(chrome);
+    s.querySelectorAll('.social').forEach(function (x) { if (!x.innerHTML.trim()) x.innerHTML = SOC; });
+    s.querySelectorAll('.rise').forEach(function (el, j) { el.style.setProperty('--i', j); });
+    s.querySelectorAll('.kinetic').forEach(function (h) {
+      var wi = 0;
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.nodeValue.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--wi', wi++); w.textContent = part; frag.appendChild(w);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+        });
+      })(h);
+    });
+    s.querySelectorAll('pre.code').forEach(highlight);
+    s.querySelectorAll('pre.code[data-add]').forEach(function (pre) {
+      parseSpec(pre.dataset.add).forEach(function (sp) {
+        var set = lineSet(sp.v);
+        pre.querySelectorAll('.ln').forEach(function (ln) {
+          if (set[parseInt(ln.dataset.n, 10)]) { ln.classList.add('later'); ln.dataset.addAt = sp.k; capture(ln.querySelector('.lc')); }
+        });
+      });
+    });
+    s.querySelectorAll('.draw').forEach(function (p) {
+      try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2); } catch (e) {}
+    });
+    var mx = 0;
+    s.querySelectorAll('[data-step]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.step, 10) || 0); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.until, 10) || 0); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.dim, 10) || 0); });
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      ['hl', 'add', 'tok', 'zoom'].forEach(function (k) { parseSpec(pre.dataset[k]).forEach(function (sp) { mx = Math.max(mx, sp.k); }); });
+    });
+    s._max = mx;
   });
+
+  /* shrink code/terminal fonts until the content fits, then lock heights (no layout jumps while typing) */
+  function fitBox(el, min) {
+    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+    while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && size > min && guard++ < 80) {
+      size -= 0.5; el.style.fontSize = size + 'px';
+    }
+    return size;
+  }
+  function autofit() {
+    document.body.classList.add('fitting');
+    slides.forEach(function (s) {
+      // 1) terminals: open state, fit, lock height (typing never moves the layout)
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.add('fit-open'); });
+      s.querySelectorAll('.term pre.out').forEach(function (out) {
+        var saved = out.innerHTML, cmd = out.dataset.cmd;
+        if (cmd) out.innerHTML = '<span class="ps">$</span> ' + esc(cmd) + '\n' + saved + '<span class="caret"></span>';
+        fitBox(out, 13);
+        out.style.height = out.offsetHeight + 'px';
+        out.style.flex = 'none';
+        out.innerHTML = saved;
+        var t = out.closest('.term');
+        t.style.setProperty('--th', (t.offsetHeight + 4) + 'px');
+      });
+      // 2) code: largest size that fits, with terminals open ("with") and, in stacks, collapsed ("alone")
+      s.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.classList.add('measuring');
+        var start = parseFloat(getComputedStyle(pre).fontSize);
+        pre.dataset.fitWith = fitBox(pre, 16);
+        var stack = pre.closest('.lay-stack'), term = stack && stack.querySelector(':scope > .term[data-step]');
+        if (term) {
+          term.classList.remove('fit-open');
+          pre.style.fontSize = start + 'px';
+          pre.dataset.fitAlone = fitBox(pre, 16);
+          term.classList.add('fit-open');
+        } else pre.dataset.fitAlone = pre.dataset.fitWith;
+        pre.style.fontSize = pre.dataset.fitAlone + 'px';
+        pre.classList.remove('measuring');
+      });
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.remove('fit-open'); });
+    });
+    void document.body.offsetHeight; // flush final sizes before transitions come back
+    document.body.classList.remove('fitting');
+  }
+  function stackSizes(s, k, active) {
+    s.querySelectorAll('.lay-stack').forEach(function (st) {
+      var term = st.querySelector(':scope > .term[data-step]');
+      var open = !term || (active && shownAt(term, s, k));
+      st.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.style.fontSize = (open ? pre.dataset.fitWith : pre.dataset.fitAlone) + 'px';
+      });
+    });
+  }
+  function currentScale() { var r = stage.getBoundingClientRect(); return r.width / 1280 || 1; }
+
+  /* ================= steps ================= */
+  function stepOf(el) { return el.hasAttribute('data-step') ? parseInt(el.dataset.step, 10) : 0; }
+  function shownAt(el, s, k) {
+    for (var n = el; n && n !== s; n = n.parentElement || n.parentNode) {
+      if (!n.hasAttribute) continue;
+      if (n.hasAttribute('data-step') && k < stepOf(n)) return false;
+      if (n.hasAttribute('data-until') && k >= parseInt(n.dataset.until, 10)) return false;
+    }
+    return true;
+  }
+  function isSmil(el) { return el.tagName === 'animateMotion' || el.tagName === 'animate' || el.tagName === 'animateTransform'; }
+  function setGo(el, on) {
+    var smil = isSmil(el), was = smil ? !!el._go : el.classList.contains('go');
+    if (on === was) return;
+    if (smil) el._go = on; else el.classList.toggle('go', on);
+    if (on) {
+      if (el.classList && el.classList.contains('term')) runTerm(el);
+      if (el.classList && el.classList.contains('count')) runCount(el);
+      if (smil) { try { el.beginElement(); } catch (e) {} }
+    } else {
+      if (el.classList && el.classList.contains('term')) resetTerm(el);
+      if (smil) { try { el.endElement(); } catch (e) {} }
+    }
+  }
+  var ANIM = '.term, .count, .draw, .pop, .pulse, .ring, animateMotion[begin="indefinite"], animate[begin="indefinite"], animateTransform[begin="indefinite"]';
+
+  function apply(s, k, active, forward) {
+    s.querySelectorAll('[data-step]').forEach(function (el) { el.classList.toggle('on', active && k >= stepOf(el)); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { el.classList.toggle('gone', active && k >= parseInt(el.dataset.until, 10)); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { el.classList.toggle('dimmed-out', active && k >= parseInt(el.dataset.dim, 10)); });
+    s.querySelectorAll(ANIM).forEach(function (el) { setGo(el, active && shownAt(el, s, k)); });
+    stackSizes(s, k, active);
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      var curSpec = null;
+      parseSpec(pre.dataset.hl).forEach(function (sp) { if (sp.k <= k) curSpec = sp; });
+      var set = curSpec ? lineSet(curSpec.v) : {};
+      var focus = !!(active && curSpec && Object.keys(set).length);
+      pre.classList.toggle('focus', focus);
+      zoom(pre, k, active);
+      var delay = 120;
+      pre.querySelectorAll('.ln').forEach(function (ln) {
+        ln.classList.toggle('hl', focus && !!set[parseInt(ln.dataset.n, 10)]);
+        if (!ln.dataset.addAt) return;
+        var at = parseInt(ln.dataset.addAt, 10), show = active && k >= at, lc = ln.querySelector('.lc');
+        ln.classList.toggle('shown', show);
+        stopTyping(lc);
+        if (show && forward && k === at && !REDUCED) {
+          // type newly added lines one after another
+          var len = lc._full.join('').length, dur = Math.max(260, Math.min(1100, len * 24));
+          textNodes(lc).forEach(function (n) { n.nodeValue = ''; });
+          lc._timer = setTimeout(function () { typeInto(lc, { dur: dur }); }, delay);
+          delay += dur + 80;
+        } else restore(lc);
+      });
+      var words = [];
+      parseSpec(pre.dataset.tok).forEach(function (sp) { if (sp.k === k) words = words.concat(sp.v.split(',')); });
+      pre.querySelectorAll('.tok').forEach(function (t) {
+        var txt = t.dataset.t;
+        t.classList.toggle('tok-on', active && words.some(function (w) { return w === txt || '"' + w + '"' === txt || "'" + w + "'" === txt; }));
+      });
+    });
+  }
+
+  function zoom(pre, k, active) {
+    if (!pre.dataset.zoom) return;
+    var ed = pre.closest('.editor'), box = pre.closest('.stagebox');
+    if (!ed) return;
+    var sp = null;
+    parseSpec(pre.dataset.zoom).forEach(function (x) { if (x.k <= k) sp = x; });
+    var v = sp ? sp.v : 'none', parts = v.split('@'), set = lineSet(parts[0]);
+    var nums = Object.keys(set).map(Number);
+    if (!active || !nums.length) { ed.style.transform = ''; if (box) box.classList.remove('zoomed'); return; }
+    var lines = Array.prototype.slice.call(pre.querySelectorAll('.ln')).filter(function (ln) { return set[parseInt(ln.dataset.n, 10)]; });
+    if (!lines.length) return;
+    var top = lines[0].offsetTop - ed.offsetTop, last = lines[lines.length - 1];
+    var bottom = last.offsetTop + last.offsetHeight - ed.offsetTop;
+    var sc = parseFloat(parts[1] || '1.25');
+    ed.style.transformOrigin = '60px ' + ((top + bottom) / 2) + 'px';
+    ed.style.transform = 'scale(' + sc + ')';
+    if (box) box.classList.add('zoomed');
+  }
 
   function fit() {
     var availH = window.innerHeight - (document.body.classList.contains('notes-on') ? NOTES_H : 0);
-    var s = Math.min(window.innerWidth / 1280, availH / 720);
-    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    var sc = Math.min(window.innerWidth / 1280, availH / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + sc + ')';
     stage.style.top = (availH / 2) + 'px';
   }
+  function words(t) { return (t.trim().match(/\S+/g) || []).length; }
+  function plannedBefore(i) { var e = 0; for (var j = 0; j < i; j++) e += parseFloat(slides[j].dataset.min || 1); return e; }
+  function mmss(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
-  function render() {
-    slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
-    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
-    var elapsed = 0;
-    for (var i = 0; i < cur; i++) elapsed += parseFloat(slides[i].dataset.min || 1);
-    var src = slides[cur].querySelector('.notes-src');
-    notes.querySelector('.meta').textContent =
-      'Slide ' + (cur + 1) + '/' + slides.length + ' · ~' + slides[cur].dataset.min + ' min here · target elapsed ' + elapsed.toFixed(1) + ' of ' + total.toFixed(1) + ' min';
-    notes.querySelector('.text').textContent = src ? src.textContent : '';
-    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+  function show(prev, entering, forward) {
+    var s = slides[cur];
+    if (prev !== null && prev !== cur) { slides[prev].classList.remove('active'); apply(slides[prev], -1, false, false); }
+    if (entering) { s.classList.remove('active'); void s.offsetWidth; }
+    s.classList.add('active');
+    apply(s, step, true, forward);
+    bar.style.width = ((cur + (s._max ? step / (s._max + 1) : 0) + 1) / slides.length * 100) + '%';
+    var src = s.querySelector('.notes-src'), txt = src ? src.textContent.trim() : '';
+    var segs = txt.split('[→]').map(function (x) { return x.trim(); });
+    notes.querySelector('.meta').textContent = 'Slide ' + (cur + 1) + '/' + slides.length + ' · step ' + step + '/' + s._max +
+      ' · ' + (s.dataset.chapter || '') + ' · ~' + s.dataset.min + ' min (' + words(txt.replace(/\[→\]|\[FACE\]/g, '')) + ' words) · planned start ' + mmss(plannedBefore(cur)) + ' of ' + mmss(total);
+    var box = notes.querySelector('.text');
+    box.innerHTML = segs.map(function (sg, i) {
+      var cls = 'seg' + (i === step ? ' cur' : (i < step ? ' done' : ''));
+      return '<div class="' + cls + '"><span class="cue">' + (i ? '→' + i : '▶') + '</span>' +
+        esc(sg).replace(/\[FACE\]\s*/g, '<span class="face">FACE</span>') + '</div>';
+    }).join('');
+    var curSeg = box.querySelector('.seg.cur');
+    if (curSeg && document.body.classList.contains('notes-on')) notes.scrollTop = Math.max(0, curSeg.offsetTop - 40);
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1) + (step ? '.' + step : '')); } catch (e) {}
+    updateHud();
+  }
+  function go(n, k) {
+    var prev = cur;
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    var entering = n !== cur;
+    var forward = n > cur;
+    cur = n;
+    step = (k === 'max') ? slides[n]._max : (k || 0);
+    if (t0 === null && (n > 0 || step > 0)) t0 = Date.now();
+    show(entering ? prev : null, entering, forward);
+  }
+  function next() {
+    if (step < slides[cur]._max) { step++; if (t0 === null) t0 = Date.now(); show(null, false, true); }
+    else if (cur < slides.length - 1) go(cur + 1, 0);
+  }
+  function back() {
+    if (step > 0) { step--; show(null, false, false); }
+    else if (cur > 0) go(cur - 1, 'max');
+  }
+  function replay() {
+    var s = slides[cur];
+    apply(s, -1, false, false);
+    show(null, true, true);
   }
 
-  function go(n) { cur = Math.max(0, Math.min(slides.length - 1, n)); render(); }
+  function updateHud() {
+    if (!document.body.classList.contains('hud-on')) return;
+    var el = t0 ? (Date.now() - t0) / 60000 : 0, plan = plannedBefore(cur);
+    hud.textContent = mmss(el) + ' elapsed · plan ' + mmss(plan) + ' · total ' + mmss(total);
+    hud.classList.toggle('late', el - plan > 0.5);
+  }
+  setInterval(updateHud, 1000);
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    help.classList.add('hide');
     switch (e.key) {
-      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); go(cur + 1); break;
-      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); go(cur - 1); break;
-      case 'Home': go(0); break;
-      case 'End': go(slides.length - 1); break;
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); back(); break;
+      case 'Home': go(0, 0); break;
+      case 'End': go(slides.length - 1, 0); break;
+      case 'r': case 'R': replay(); break;
       case 'n': case 'N': document.body.classList.toggle('notes-on'); fit(); break;
+      case 't': case 'T': document.body.classList.toggle('hud-on'); if (t0 === null) t0 = Date.now(); updateHud(); break;
+      case 'b': case 'B': case '.': document.body.classList.toggle('black'); break;
       case 'f': case 'F':
-        if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
         else document.exitFullscreen();
         break;
     }
   });
-
   stage.addEventListener('click', function (e) {
     if (e.target.closest('a')) return;
     var r = stage.getBoundingClientRect();
-    go(e.clientX - r.left < r.width * 0.25 ? cur - 1 : cur + 1);
+    if (e.clientX - r.left < r.width * 0.25) back(); else next();
   });
-
   var tx = null;
   document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else back(); }
     tx = null;
   });
-
+  var idle = null;
+  document.addEventListener('mousemove', function () {
+    document.body.classList.remove('hide-cursor'); clearTimeout(idle);
+    idle = setTimeout(function () { document.body.classList.add('hide-cursor'); }, 1800);
+  });
+  setTimeout(function () { help.classList.add('hide'); }, 4000);
   window.addEventListener('resize', fit);
-  var h = parseInt((location.hash || '').slice(1), 10);
-  if (h >= 1 && h <= slides.length) cur = h - 1;
-  fit(); render();
+
+  function start() {
+    fit();
+    autofit();
+    var m = (location.hash || '').slice(1).split('.');
+    var h = parseInt(m[0], 10), k = parseInt(m[1] || '0', 10);
+    if (h >= 1 && h <= slides.length) { cur = h - 1; step = Math.max(0, Math.min(k || 0, slides[cur]._max)); }
+    show(null, true, true);
+    document.body.classList.add('ready');
+  }
+  fit();
+  var started = false;
+  function once() { if (!started) { started = true; start(); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(once);
+  window.addEventListener('load', once);
+  setTimeout(once, 2500);
 })();
+
 </script>
 </body>
 </html>

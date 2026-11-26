@@ -45,7 +45,7 @@ This repo prepares for the Claude certifications (CCAR-F first, then CCAR-P, wit
 | Covered | The ID is listed in the coverage table of at least one built chapter, capstone or exam-prep page. **Primary** means a page lists it as its main home; **supporting only** means every listing says the page supports it and the main home is still to come (usually a planned chapter). |
 | Planned | Not listed anywhere yet. The planned folder (from the curriculum plan) is not built. |
 | Gap | The planned folder is built but does not list the ID, or a built page lists the ID but does not (fully) teach it. Every gap is listed in [Open gaps](#open-gaps). |
-| Out of scope | Listed by the CCAR-F guide as out of scope (see [CCAR-F prep: out of scope](anthropic-claude/exam-prep/ccar-f/README.md#out-of-scope-what-will-not-be-tested)). The detail table says where the repo still touches the topic for other exams or for the job. |
+| Out of scope | Listed by the CCAR-F guide as out of scope (see [CCAR-F prep: out of scope](anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#out-of-scope-what-will-not-be-tested)). The detail table says where the repo still touches the topic for other exams or for the job. |
 
 - **Where** links go to the section a chapter cites (`P` = primary, `S` = supporting). One link per page; open the chapter's own coverage table for every cited section, notebook cell and self-check question.
 - **Covered %** = covered ÷ (items − out of scope).
@@ -765,22 +765,22 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAR-F/APPX/OUT/1` | Fine-tuning Claude models or training custom models | Out of scope | Not taught for CCAR-F. Planned: `applied-ai-architect/05-model-strategy-and-customization`, `openai-codex/16-models-migration-and-model-optimization`. |
-| `CCAR-F/APPX/OUT/2` | Claude API authentication, billing, or account management | Out of scope | Setup only: [Prerequisites](00-prerequisites/README.md) (API keys, spend limits). |
-| `CCAR-F/APPX/OUT/3` | Detailed implementation of specific programming languages or frameworks (beyond what's needed for t… | Out of scope | Not taught beyond the [Prerequisites](00-prerequisites/README.md) baseline. |
-| `CCAR-F/APPX/OUT/4` | Deploying or hosting MCP servers (infrastructure, networking, container orchestration) | Out of scope | Transports only: [Claude 04 §4.2](anthropic-claude/04-model-context-protocol/README.md#42-mcp-servers-clients-and-transports). Planned: `anthropic-claude/18-mcp-in-production`. |
+| `CCAR-F/APPX/OUT/1` | Fine-tuning Claude models or training custom models | Out of scope | Not taught for CCAR-F. Planned: `applied-ai-architect/05-model-strategy-and-customization`, `openai-codex-solution-architect/16-models-migration-and-model-optimization`. |
+| `CCAR-F/APPX/OUT/2` | Claude API authentication, billing, or account management | Out of scope | Setup only: [Prerequisites](ai-architect-foundations/README.md) (API keys, spend limits). |
+| `CCAR-F/APPX/OUT/3` | Detailed implementation of specific programming languages or frameworks (beyond what's needed for t… | Out of scope | Not taught beyond the [Prerequisites](ai-architect-foundations/README.md) baseline. |
+| `CCAR-F/APPX/OUT/4` | Deploying or hosting MCP servers (infrastructure, networking, container orchestration) | Out of scope | Transports only: [Claude 04 §4.2](anthropic-claude-solution-architect/04-model-context-protocol/README.md#42-mcp-servers-clients-and-transports). Planned: `anthropic-claude-solution-architect/18-mcp-in-production`. |
 | `CCAR-F/APPX/OUT/5` | Claude's internal architecture, training process, or model weights | Out of scope | Not taught. |
 | `CCAR-F/APPX/OUT/6` | Constitutional AI, RLHF, or safety training methodologies | Out of scope | Not taught. |
-| `CCAR-F/APPX/OUT/7` | Embedding models or vector database implementation details | Out of scope | Overview: [Prerequisites §2.7](00-prerequisites/README.md#27-embeddings-at-a-glance). Planned: `applied-ai-architect/06-rag-pipelines`. |
-| `CCAR-F/APPX/OUT/8` | Computer use (browser automation, desktop interaction) | Out of scope | Brief: [Claude 02, Anthropic-schema client tools](anthropic-claude/02-tool-use/README.md#anthropic-schema-client-tools-in-brief), [OpenAI 04 §4.5](openai-codex/04-built-in-tools-and-mcp/README.md#45-computer-use-and-image-generation). |
-| `CCAR-F/APPX/OUT/9` | Vision/image analysis capabilities | Out of scope | Planned: `anthropic-claude/15-vision-pdfs-files-and-citations`, `openai-codex/15-vision-files-and-image-generation`. |
-| `CCAR-F/APPX/OUT/10` | Streaming API implementation or server-sent events | Out of scope | [OpenAI 01 §1.5](openai-codex/01-responses-api-fundamentals/README.md#15-streaming-background-mode-and-webhooks). Planned: `anthropic-claude/14-streaming-thinking-and-resilient-clients`. |
-| `CCAR-F/APPX/OUT/11` | Rate limiting, quotas, or API pricing calculations | Out of scope | [Claude 07 §7.9](anthropic-claude/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice), [Claude 07 §7.11](anthropic-claude/07-message-batches/README.md#711-operations-rate-limits-retention-privacy-and-platforms), [OpenAI 07 §7.8](openai-codex/07-batch-and-cost/README.md#78-rate-limits-usage-tiers-and-spend-controls). |
-| `CCAR-F/APPX/OUT/12` | OAuth, API key rotation, or authentication protocol details | Out of scope | Key hygiene only: [Prerequisites](00-prerequisites/README.md). Planned: `applied-ai-architect/13-enterprise-integration-and-identity`. |
-| `CCAR-F/APPX/OUT/13` | Specific cloud provider configurations (AWS, GCP, Azure) | Out of scope | [Claude 01 §1.8](anthropic-claude/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms). Planned: `applied-ai-architect/14-cloud-deployment-and-platform-choice`. |
-| `CCAR-F/APPX/OUT/14` | Performance benchmarking or model comparison metrics | Out of scope | [Claude 01 §1.7](anthropic-claude/01-claude-api-fundamentals/README.md#17-model-selection-basics). |
-| `CCAR-F/APPX/OUT/15` | Prompt caching implementation details (beyond knowing it exists) | Out of scope | [Claude 11 §11.12](anthropic-claude/11-context-management/README.md#1112-prompt-caching-and-context-management-beyond-the-guide). Planned: `anthropic-claude/16-models-prompt-caching-and-cost`. |
-| `CCAR-F/APPX/OUT/16` | Token counting algorithms or tokenization specifics | Out of scope | [Claude 01 §1.6](anthropic-claude/01-claude-api-fundamentals/README.md#16-tokens-counting-before-measuring-after), [Claude 11 §11.8](anthropic-claude/11-context-management/README.md#118-context-windows-token-budgets-and-counting-beyond-the-guide). |
+| `CCAR-F/APPX/OUT/7` | Embedding models or vector database implementation details | Out of scope | Overview: [Prerequisites §2.7](ai-architect-foundations/README.md#27-embeddings-at-a-glance). Planned: `applied-ai-architect/06-rag-pipelines`. |
+| `CCAR-F/APPX/OUT/8` | Computer use (browser automation, desktop interaction) | Out of scope | Brief: [Claude 02, Anthropic-schema client tools](anthropic-claude-solution-architect/02-tool-use/README.md#anthropic-schema-client-tools-in-brief), [OpenAI 04 §4.5](openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#45-computer-use-and-image-generation). |
+| `CCAR-F/APPX/OUT/9` | Vision/image analysis capabilities | Out of scope | Planned: `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations`, `openai-codex-solution-architect/15-vision-files-and-image-generation`. |
+| `CCAR-F/APPX/OUT/10` | Streaming API implementation or server-sent events | Out of scope | [OpenAI 01 §1.5](openai-codex-solution-architect/01-responses-api-fundamentals/README.md#15-streaming-background-mode-and-webhooks). Planned: `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients`. |
+| `CCAR-F/APPX/OUT/11` | Rate limiting, quotas, or API pricing calculations | Out of scope | [Claude 07 §7.9](anthropic-claude-solution-architect/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice), [Claude 07 §7.11](anthropic-claude-solution-architect/07-message-batches/README.md#711-operations-rate-limits-retention-privacy-and-platforms), [OpenAI 07 §7.8](openai-codex-solution-architect/07-batch-and-cost/README.md#78-rate-limits-usage-tiers-and-spend-controls). |
+| `CCAR-F/APPX/OUT/12` | OAuth, API key rotation, or authentication protocol details | Out of scope | Key hygiene only: [Prerequisites](ai-architect-foundations/README.md). Planned: `applied-ai-architect/13-enterprise-integration-and-identity`. |
+| `CCAR-F/APPX/OUT/13` | Specific cloud provider configurations (AWS, GCP, Azure) | Out of scope | [Claude 01 §1.8](anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms). Planned: `applied-ai-architect/14-cloud-deployment-and-platform-choice`. |
+| `CCAR-F/APPX/OUT/14` | Performance benchmarking or model comparison metrics | Out of scope | [Claude 01 §1.7](anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#17-model-selection-basics). |
+| `CCAR-F/APPX/OUT/15` | Prompt caching implementation details (beyond knowing it exists) | Out of scope | [Claude 11 §11.12](anthropic-claude-solution-architect/11-context-management/README.md#1112-prompt-caching-and-context-management-beyond-the-guide). Planned: `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost`. |
+| `CCAR-F/APPX/OUT/16` | Token counting algorithms or tokenization specifics | Out of scope | [Claude 01 §1.6](anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#16-tokens-counting-before-measuring-after), [Claude 11 §11.8](anthropic-claude-solution-architect/11-context-management/README.md#118-context-windows-token-budgets-and-counting-beyond-the-guide). |
 
 ### CCAR-P — Claude Certified Architect – Professional
 
@@ -840,7 +840,7 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAR-P/D2/2.1/S1` | Select appropriate Claude models based on trade-offs | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCAR-P/D2/2.1/S1` | Select appropriate Claude models based on trade-offs | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 **2.2 Design system prompts, templates, and guardrails**
 
@@ -1060,14 +1060,14 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAR-P/D7/7.1/S1` | Configure Claude tools and environments for teams (e.g., Claude Code) | Planned | `anthropic-claude/19-claude-code-for-teams` |
-| `CCAR-P/D7/7.1/K1` | Claude Code | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCAR-P/D7/7.1/S1` | Configure Claude tools and environments for teams (e.g., Claude Code) | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
+| `CCAR-P/D7/7.1/K1` | Claude Code | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 **7.2 Improve developer workflows using AI-assisted tooling**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAR-P/D7/7.2/S1` | Improve developer workflows using AI-assisted tooling | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `CCAR-P/D7/7.2/S1` | Improve developer workflows using AI-assisted tooling | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 
 **7.3 Support debugging and operational issue resolution**
 
@@ -1094,21 +1094,21 @@ None.
 | `CCAR-P/MQC/1` | Designs, implements and governs Claude-powered AI solutions in production. Translates business requ… | Planned | `applied-ai-architect/04-solution-architecture-patterns` |
 | `CCAR-P/MQC/2` | Designs end-to-end AI systems including prompt and context engineering, retrieval-augmented generat… | Planned | `applied-ai-architect/04-solution-architecture-patterns` |
 | `CCAR-P/MQC/3` | Understands trade-offs related to cost, latency, performance, safety, and maintainability | Covered | [Claude 07 §7.2][claude-07-7-2] S |
-| `CCAR-P/MQC/4` | (recommended) A foundation in software engineering best practices (modular design, separation of co… | Planned | `anthropic-claude/exam-prep/ccar-p` |
-| `CCAR-P/MQC/5` | (recommended) 3+ years of experience in systems architecture or platform engineering | Planned | `anthropic-claude/exam-prep/ccar-p` |
-| `CCAR-P/MQC/6` | (recommended) 6+ months of hands-on experience with Claude or comparable LLM-based systems in produ… | Planned | `anthropic-claude/exam-prep/ccar-p` |
-| `CCAR-P/MQC/7` | (recommended) Experience delivering end-to-end systems from discovery through deployment and operat… | Planned | `anthropic-claude/exam-prep/ccar-p` |
+| `CCAR-P/MQC/4` | (recommended) A foundation in software engineering best practices (modular design, separation of co… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
+| `CCAR-P/MQC/5` | (recommended) 3+ years of experience in systems architecture or platform engineering | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
+| `CCAR-P/MQC/6` | (recommended) 6+ months of hands-on experience with Claude or comparable LLM-based systems in produ… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
+| `CCAR-P/MQC/7` | (recommended) Experience delivering end-to-end systems from discovery through deployment and operat… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
 
 #### How to prepare
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAR-P/PREP/1` | Study the exam blueprint in Section 6 and self-assess against each objective | Covered | [Applied track CCAR-P relies on this track][applied-track-ccar-p-relies-on-this-trac] S |
-| `CCAR-P/PREP/2` | Review official Anthropic documentation for the Claude API, models, prompt engineering, MCP, and Sk… | Planned | `anthropic-claude/exam-prep/ccar-p` |
+| `CCAR-P/PREP/2` | Review official Anthropic documentation for the Claude API, models, prompt engineering, MCP, and Sk… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
 | `CCAR-P/PREP/3` | Build and operate at least one end-to-end Claude solution, including RAG, evaluation, and observabi… | Planned | `applied-ai-architect/capstones/05-enterprise-rag-assistant` |
-| `CCAR-P/PREP/4` | Practice architectural decision-making: model selection, integration protocols, and security trade-… | Planned | `anthropic-claude/exam-prep/ccar-p` |
-| `CCAR-P/PREP/5` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude/exam-prep/ccar-p` |
-| `CCAR-P/PREP/6` | (Academy) Complete the CCAR-P prep path, 5 modules, about 733 min (see ACAD/claude-certified-archit… | Planned | `anthropic-claude/exam-prep/ccar-p` |
+| `CCAR-P/PREP/4` | Practice architectural decision-making: model selection, integration protocols, and security trade-… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
+| `CCAR-P/PREP/5` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
+| `CCAR-P/PREP/6` | (Academy) Complete the CCAR-P prep path, 5 modules, about 733 min (see ACAD/claude-certified-archit… | Planned | `anthropic-claude-solution-architect/exam-prep/ccar-p` |
 
 #### Sample questions
 
@@ -1136,10 +1136,10 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D1/1.2/S1` | Agent Construction with Claude (5.3%): Methods, tools, and platforms for constructing Claude agents… | Planned | `anthropic-claude/21-managed-agents-memory-and-frameworks` |
+| `CCDV-F/D1/1.2/S1` | Agent Construction with Claude (5.3%): Methods, tools, and platforms for constructing Claude agents… | Planned | `anthropic-claude-solution-architect/21-managed-agents-memory-and-frameworks` |
 | `CCDV-F/D1/1.2/K1` | Claude Agent SDK | Covered | [Claude 03][claude-03] P |
-| `CCDV-F/D1/1.2/K2` | Custom agent loops and harnesses | Planned | `anthropic-claude/21-managed-agents-memory-and-frameworks` |
-| `CCDV-F/D1/1.2/K3` | Managed agent deployment models (self-hosted vs. Anthropic-hosted) | Planned | `anthropic-claude/21-managed-agents-memory-and-frameworks` |
+| `CCDV-F/D1/1.2/K2` | Custom agent loops and harnesses | Planned | `anthropic-claude-solution-architect/21-managed-agents-memory-and-frameworks` |
+| `CCDV-F/D1/1.2/K3` | Managed agent deployment models (self-hosted vs. Anthropic-hosted) | Planned | `anthropic-claude-solution-architect/21-managed-agents-memory-and-frameworks` |
 | `CCDV-F/D1/1.2/K4` | Hooks for deterministic actions | Covered | [Claude 03 §3.5][claude-03-3-5] P; [Claude 09 §9.4][claude-09-9-4] S |
 
 **1.3 Agent Patterns and Frameworks (4.9%)**
@@ -1173,15 +1173,15 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D2/2.3/S1` | Claude API Mechanics (6.8%): Claude API behavior and mechanics, including messages, tools, streamin… | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `CCDV-F/D2/2.3/S1` | Claude API Mechanics (6.8%): Claude API behavior and mechanics, including messages, tools, streamin… | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `CCDV-F/D2/2.3/K1` | Messages | Covered | [Claude 01 §1.1][claude-01-1-1] P |
 | `CCDV-F/D2/2.3/K2` | Tools | Covered | [Claude 02 §2.1][claude-02-2-1] P |
-| `CCDV-F/D2/2.3/K3` | Streaming | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
-| `CCDV-F/D2/2.3/K4` | Vision | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
+| `CCDV-F/D2/2.3/K3` | Streaming | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
+| `CCDV-F/D2/2.3/K4` | Vision | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
 | `CCDV-F/D2/2.3/K5` | Thinking | Covered | [Claude 11 §11.2][claude-11-11-2] S |
 | `CCDV-F/D2/2.3/K6` | Caching | Covered | [Claude 11 §11.12][claude-11-11-12] S |
 | `CCDV-F/D2/2.3/K7` | Invoking Claude through third-party vendors | Covered | [Claude 01 §1.8][claude-01-1-8] P |
-| `CCDV-F/D2/2.3/K8` | Messages API data access patterns | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
+| `CCDV-F/D2/2.3/K8` | Messages API data access patterns | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
 | `CCDV-F/D2/2.3/K9` | Batch API use | Covered | [Claude 07 §7.1][claude-07-7-1] P; [Capstone 03 §3.5][capstone-03-3-5] S |
 | `CCDV-F/D2/2.3/K10` | Tradeoffs between realtime and batch API selection (sample Q1: 10k non-urgent docs overnight → Mess… | Covered | [Claude 07 §7.2][claude-07-7-2] P; [Capstone 03 §3.6][capstone-03-3-6] S |
 
@@ -1189,36 +1189,36 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D2/2.4/S1` | Software Engineering Foundations (7.4%): Core software engineering principles and practices, includ… | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `CCDV-F/D2/2.4/S1` | Software Engineering Foundations (7.4%): Core software engineering principles and practices, includ… | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 | `CCDV-F/D2/2.4/K1` | REST APIs | Covered | [Prerequisites §1.2][prerequisites-1-2] P |
 | `CCDV-F/D2/2.4/K2` | JSON | Covered | [Prerequisites §1.3][prerequisites-1-3] P |
 | `CCDV-F/D2/2.4/K3` | Asynchronous programming | Covered | [Prerequisites §1.1][prerequisites-1-1] S; [Claude 07 §7.5][claude-07-7-5] S; [Claude 08 §8.3][claude-08-8-3] S |
 | `CCDV-F/D2/2.4/K4` | Version control | Covered | [Prerequisites §1.4][prerequisites-1-4] P |
-| `CCDV-F/D2/2.4/K5` | SDLC integration | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `CCDV-F/D2/2.4/K5` | SDLC integration | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 | `CCDV-F/D2/2.4/K6` | Code review | Covered | [Claude 08 §8.3][claude-08-8-3] S |
-| `CCDV-F/D2/2.4/K7` | Small- and large-scale refactoring | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `CCDV-F/D2/2.4/K7` | Small- and large-scale refactoring | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 
 **2.5 Claude Application Design (8.6%)**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D2/2.5/S1` | Claude Application Design (8.6%): Design considerations for building Claude applications, including… | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `CCDV-F/D2/2.5/K1` | How Claude interprets instructions across interfaces (Claude Code, Desktop, claude.ai, API, SDKs) | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCDV-F/D2/2.5/S1` | Claude Application Design (8.6%): Design considerations for building Claude applications, including… | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `CCDV-F/D2/2.5/K1` | How Claude interprets instructions across interfaces (Claude Code, Desktop, claude.ai, API, SDKs) | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCDV-F/D2/2.5/K2` | Content boundaries | Planned | `applied-ai-architect/10-llm-application-security` |
 | `CCDV-F/D2/2.5/K3` | Schema design | Covered | [Claude 02 §2.4][claude-02-2-4] P |
 | `CCDV-F/D2/2.5/K4` | Session hygiene | Covered | [Claude 11 Session hygiene][claude-11-session-hygiene] P |
-| `CCDV-F/D2/2.5/K5` | Plugin management | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/D2/2.5/K5` | Plugin management | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 **2.6 Configuration Management (4.1%)**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D2/2.6/S1` | Configuration Management (4.1%): Configuration management for Claude system components, including C… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/D2/2.6/S1` | Configuration Management (4.1%): Configuration management for Claude system components, including C… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `CCDV-F/D2/2.6/K1` | CLAUDE.md files | Covered | [Claude 05 §5.1][claude-05-5-1] P |
-| `CCDV-F/D2/2.6/K2` | settings.json | Planned | `anthropic-claude/19-claude-code-for-teams` |
-| `CCDV-F/D2/2.6/K3` | Model version pinning | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCDV-F/D2/2.6/K2` | settings.json | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
+| `CCDV-F/D2/2.6/K3` | Model version pinning | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `CCDV-F/D2/2.6/K4` | Prompt versioning | Covered | [Claude 06 §6.11][claude-06-6-11] P |
-| `CCDV-F/D2/2.6/K5` | Plugin dependencies | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/D2/2.6/K5` | Plugin dependencies | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 #### D3 — Claude Code (3.1%)
 
@@ -1230,13 +1230,13 @@ None.
 | `CCDV-F/D3/3.1/K1` | Core component: Rules | Covered | [Claude 05 §5.3][claude-05-5-3] P |
 | `CCDV-F/D3/3.1/K2` | Core component: Skills | Covered | [Claude 05 §5.4][claude-05-5-4] P |
 | `CCDV-F/D3/3.1/K3` | Core component: Commands | Covered | [Claude 05 §5.4][claude-05-5-4] P |
-| `CCDV-F/D3/3.1/K4` | Core component: Agents | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/D3/3.1/K4` | Core component: Agents | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `CCDV-F/D3/3.1/K5` | Core component: Agent Memory | Covered | [Claude 05 §5.8][claude-05-5-8] P |
 | `CCDV-F/D3/3.1/K6` | Feature: session management | Covered | [Claude 05 §5.10][claude-05-5-10] P; [Claude 11 §11.7][claude-11-11-7] S |
 | `CCDV-F/D3/3.1/K7` | Feature: built-in and custom slash commands | Covered | [Claude 05 §5.4][claude-05-5-4] P |
 | `CCDV-F/D3/3.1/K8` | Feature: headless mode | Covered | [Claude 05 §5.9][claude-05-5-9] P |
 | `CCDV-F/D3/3.1/K9` | Feature: streaming mode | Covered | [Claude 05 §5.12][claude-05-5-12] P |
-| `CCDV-F/D3/3.1/K10` | Feature: auto-mode | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/D3/3.1/K10` | Feature: auto-mode | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `CCDV-F/D3/3.1/K11` | The CLAUDE.md hierarchy | Covered | [Claude 05 §5.1][claude-05-5-1] P |
 | `CCDV-F/D3/3.1/K12` | Repository initialization | Covered | [Claude 05 §5.12][claude-05-5-12] P |
 | `CCDV-F/D3/3.1/K13` | settings.json configuration | Covered | [Claude 13 §13.10][claude-13-13-10] S |
@@ -1265,7 +1265,7 @@ None.
 | `CCDV-F/D5/5.1/K3` | Sampling | Covered | [Prerequisites §2.3][prerequisites-2-3] S; [Claude 01 Sampling and non-determinism][claude-01-sampling-and-non-determinism] P; [Claude 06 §6.8][claude-06-6-8] S |
 | `CCDV-F/D5/5.1/K4` | Non-determinism | Covered | [Prerequisites §2.3][prerequisites-2-3] S; [Claude 01 Sampling and non-determinism][claude-01-sampling-and-non-determinism] P; [Claude 06 §6.8][claude-06-6-8] S |
 | `CCDV-F/D5/5.1/K5` | Next-token generation | Covered | [Prerequisites §2.9][prerequisites-2-9] P |
-| `CCDV-F/D5/5.1/K6` | Model option: fast mode | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `CCDV-F/D5/5.1/K6` | Model option: fast mode | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `CCDV-F/D5/5.1/K7` | Model option: extended thinking | Covered | [Claude 06 §6.8][claude-06-6-8] S |
 | `CCDV-F/D5/5.1/K8` | Model option: adaptive thinking | Covered | [Claude 06 §6.8][claude-06-6-8] S |
 | `CCDV-F/D5/5.1/K9` | Model option: effort levels | Covered | [Claude 01 §1.7][claude-01-1-7] P; [Claude 06 §6.8][claude-06-6-8] S |
@@ -1277,19 +1277,19 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D5/5.2/S1` | Technical Fundamentals (6.1%): Foundational technical concepts supporting AI application developmen… | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `CCDV-F/D5/5.2/S1` | Technical Fundamentals (6.1%): Foundational technical concepts supporting AI application developmen… | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `CCDV-F/D5/5.2/K1` | Integrating with SDKs that wrap REST APIs | Covered | [Claude 01 §1.8][claude-01-1-8] P |
-| `CCDV-F/D5/5.2/K2` | Websockets | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `CCDV-F/D5/5.2/K2` | Websockets | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 
 **5.3 Model Selection and Tradeoffs (2.7%)**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D5/5.3/S1` | Model Selection and Tradeoffs (2.7%): Claude model capabilities (Opus vs. Sonnet vs. Haiku use case… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCDV-F/D5/5.3/K1` | Opus vs. Sonnet vs. Haiku use cases | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCDV-F/D5/5.3/K2` | Adaptive thinking support by model | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCDV-F/D5/5.3/S1` | Model Selection and Tradeoffs (2.7%): Claude model capabilities (Opus vs. Sonnet vs. Haiku use case… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCDV-F/D5/5.3/K1` | Opus vs. Sonnet vs. Haiku use cases | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCDV-F/D5/5.3/K2` | Adaptive thinking support by model | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `CCDV-F/D5/5.3/K3` | Tradeoffs across quality/latency/cost parameters | Covered | [Claude 07 §7.2][claude-07-7-2] S |
-| `CCDV-F/D5/5.3/K4` | Breaking behavior changes across model releases when selecting models | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCDV-F/D5/5.3/K4` | Breaking behavior changes across model releases when selecting models | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 **5.4 Cost and Token Management (2.8%)**
 
@@ -1401,12 +1401,12 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/D8/8.2/S1` | MCP Server Development (2.1%): MCP server development practices, including server authoring, deploy… | Planned | `anthropic-claude/18-mcp-in-production` |
+| `CCDV-F/D8/8.2/S1` | MCP Server Development (2.1%): MCP server development practices, including server authoring, deploy… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 | `CCDV-F/D8/8.2/K1` | Server authoring | Covered | [Claude 04 §4.1][claude-04-4-1] P |
-| `CCDV-F/D8/8.2/K2` | Deployment (in scope here, unlike CCAR-F) | Planned | `anthropic-claude/18-mcp-in-production` |
+| `CCDV-F/D8/8.2/K2` | Deployment (in scope here, unlike CCAR-F) | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 | `CCDV-F/D8/8.2/K3` | Integration with Claude applications | Covered | [Claude 04 §4.3][claude-04-4-3] P |
 | `CCDV-F/D8/8.2/K4` | MCP resources, tools, and prompts | Covered | [Claude 04 §4.1][claude-04-4-1] P |
-| `CCDV-F/D8/8.2/K5` | Communication patterns (stdio, sockets, client vs. server) | Planned | `anthropic-claude/18-mcp-in-production` |
+| `CCDV-F/D8/8.2/K5` | Communication patterns (stdio, sockets, client vs. server) | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 
 **8.3 Agentic Customization (4.1%)**
 
@@ -1414,9 +1414,9 @@ None.
 |---|---|---|---|
 | `CCDV-F/D8/8.3/S1` | Agentic Customization (4.1%): Tradeoffs among built-in Tools, custom Tools, Skills, and MCPs for se… | Covered | [Claude 13 §13.8][claude-13-13-8] S |
 | `CCDV-F/D8/8.3/K1` | Built-in Tools | Covered | [Claude 13 §13.8][claude-13-13-8] S |
-| `CCDV-F/D8/8.3/K2` | Custom Tools | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
-| `CCDV-F/D8/8.3/K3` | Skills | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
-| `CCDV-F/D8/8.3/K4` | MCPs | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
+| `CCDV-F/D8/8.3/K2` | Custom Tools | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
+| `CCDV-F/D8/8.3/K3` | Skills | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
+| `CCDV-F/D8/8.3/K4` | MCPs | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
 
 #### Purpose statements
 
@@ -1424,7 +1424,7 @@ None.
 |---|---|---|---|
 | `CCDV-F/PURPOSE/1` | Building agents and workflows using the Claude Agent SDK, agentic frameworks, and custom agent loops | Covered | [Claude 03 §3.1][claude-03-3-1] P |
 | `CCDV-F/PURPOSE/2` | Integrating Claude into application code through the API, client SDKs, and third-party integrations… | Covered | [Claude 10 §10.2][claude-10-10-2] S |
-| `CCDV-F/PURPOSE/3` | Operating Claude Code across interfaces, authoring Claude Skills, and configuring CLAUDE.md, settin… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `CCDV-F/PURPOSE/3` | Operating Claude Code across interfaces, authoring Claude Skills, and configuring CLAUDE.md, settin… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `CCDV-F/PURPOSE/4` | Writing effective prompts and applying context engineering techniques to control model behavior and… | Covered | [Claude 06 §6.1][claude-06-6-1] P; [Claude 11][claude-11] S |
 | `CCDV-F/PURPOSE/5` | Designing and running evals, debugging failure modes through trace analysis, validating structured… | Covered | [Claude 10 §10.1][claude-10-10-1] S |
 | `CCDV-F/PURPOSE/6` | Selecting Claude model tiers and managing tokens, caching, and batch processing to optimize cost an… | Covered | [Claude 07 §7.2][claude-07-7-2] P; [Claude 11 §11.8][claude-11-11-8] S |
@@ -1435,25 +1435,25 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/MQC/1` | A hands-on technical individual who builds, integrates and ships Claude-powered applications, agent… | Planned | `anthropic-claude/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/1` | A hands-on technical individual who builds, integrates and ships Claude-powered applications, agent… | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
 | `CCDV-F/MQC/2` | Can build agents and workflows with the Claude Agent SDK and agentic frameworks, integrate through… | Covered | [Claude 13 §13.11][claude-13-13-11] S |
 | `CCDV-F/MQC/3` | Understands tradeoffs in model selection (cost, latency, capability) and tool type (built-in, custo… | Covered | [Claude 07 §7.9][claude-07-7-9] S |
-| `CCDV-F/MQC/4` | (recommended) One to five years of experience in software engineering | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/MQC/5` | (recommended) At least six months of hands-on experience with Claude or comparable LLM-based systems | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/MQC/6` | (recommended) Proficiency in Python and/or TypeScript | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/MQC/7` | (recommended) Fluency with REST APIs and CLI tools | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/MQC/8` | (recommended) Working understanding of LLM fundamentals, agents, context management, and MCP | Planned | `anthropic-claude/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/4` | (recommended) One to five years of experience in software engineering | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/5` | (recommended) At least six months of hands-on experience with Claude or comparable LLM-based systems | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/6` | (recommended) Proficiency in Python and/or TypeScript | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/7` | (recommended) Fluency with REST APIs and CLI tools | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/MQC/8` | (recommended) Working understanding of LLM fundamentals, agents, context management, and MCP | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
 
 #### How to prepare
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCDV-F/PREP/1` | Study the exam blueprint in Section 6 and self-assess against each objective | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/PREP/2` | Review official Anthropic documentation for the Claude API, models, prompt engineering, Claude Code… | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/PREP/3` | Build and operate at least one Claude application that exercises the API, integrates one or more to… | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/PREP/4` | Practice the developer competencies: writing prompts and system instructions, building agents and w… | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/PREP/5` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude/exam-prep/ccdv-f` |
-| `CCDV-F/PREP/6` | (Academy) Complete the CCDV-F prep path, 5 modules, about 774 min (see ACAD/claude-certified-develo… | Planned | `anthropic-claude/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/1` | Study the exam blueprint in Section 6 and self-assess against each objective | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/2` | Review official Anthropic documentation for the Claude API, models, prompt engineering, Claude Code… | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/3` | Build and operate at least one Claude application that exercises the API, integrates one or more to… | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/4` | Practice the developer competencies: writing prompts and system instructions, building agents and w… | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/5` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
+| `CCDV-F/PREP/6` | (Academy) Complete the CCDV-F prep path, 5 modules, about 774 min (see ACAD/claude-certified-develo… | Planned | `anthropic-claude-solution-architect/exam-prep/ccdv-f` |
 
 #### Sample questions
 
@@ -1461,7 +1461,7 @@ None.
 |---|---|---|---|
 | `CCDV-F/SQ1` | (D2) 10,000 documents overnight, cost-driven. B: Message Batches API, which runs within a 24h windo… | Covered | [Claude 07 §7.2][claude-07-7-2] P |
 | `CCDV-F/SQ2` | (D7) Hidden prompt-injection text in a user-submitted page. B: Treat it as untrusted input, keep it… | Planned | `applied-ai-architect/10-llm-application-security` |
-| `CCDV-F/SQ3` | (D8) Internal REST inventory service that should be reusable across apps. B: Build an MCP server th… | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
+| `CCDV-F/SQ3` | (D8) Internal REST inventory service that should be reusable across apps. B: Build an MCP server th… | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
 
 ### CCAO-F — Claude Certified Associate – Foundations
 
@@ -1546,28 +1546,28 @@ None.
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAO-F/D3/3.1/S1` | Select appropriate Claude product features (Projects, research mode, chat, artifacts) | Covered | [Claude 12 §12.9][claude-12-12-9] S |
-| `CCAO-F/D3/3.1/K1` | Projects | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D3/3.1/K1` | Projects | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCAO-F/D3/3.1/K2` | research mode | Covered | [Claude 12 §12.9][claude-12-12-9] S |
-| `CCAO-F/D3/3.1/K3` | chat | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `CCAO-F/D3/3.1/K4` | artifacts | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D3/3.1/K3` | chat | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D3/3.1/K4` | artifacts | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 **3.2 Differentiate between Claude model types (Haiku, Sonnet, Opus)**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/D3/3.2/S1` | Differentiate between Claude model types (Haiku, Sonnet, Opus) | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCAO-F/D3/3.2/K1` | Haiku | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCAO-F/D3/3.2/K2` | Sonnet | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCAO-F/D3/3.2/K3` | Opus | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.2/S1` | Differentiate between Claude model types (Haiku, Sonnet, Opus) | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.2/K1` | Haiku | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.2/K2` | Sonnet | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.2/K3` | Opus | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 **3.3 Align model selection with task requirements (cost, speed, quality) (sample Q2: high-volume, simple drafts →…**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAO-F/D3/3.3/S1` | Align model selection with task requirements (cost, speed, quality) (sample Q2: high-volume, simple… | Covered | [Claude 07 §7.9][claude-07-7-9] S |
-| `CCAO-F/D3/3.3/K1` | cost | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCAO-F/D3/3.3/K2` | speed | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `CCAO-F/D3/3.3/K3` | quality | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.3/K1` | cost | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.3/K2` | speed | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `CCAO-F/D3/3.3/K3` | quality | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 **3.4 Understand and manage context limitations and memory considerations (when to restart, summarize, or persist)**
 
@@ -1619,27 +1619,27 @@ None.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/D5/5.1/S1` | Configure Claude Projects with instructions and knowledge sources | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.1/S1` | Configure Claude Projects with instructions and knowledge sources | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 **5.2 Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail)**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/D5/5.2/S1` | Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail) | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `CCAO-F/D5/5.2/K1` | Google Drive connector | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `CCAO-F/D5/5.2/K2` | Gmail connector | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.2/S1` | Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail) | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.2/K1` | Google Drive connector | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.2/K2` | Gmail connector | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 **5.3 Create effective system-level instructions**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/D5/5.3/S1` | Create effective system-level instructions | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.3/S1` | Create effective system-level instructions | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 **5.4 Inform, maintain, and update Claude configurations, knowledge sources, and instructions**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/D5/5.4/S1` | Inform, maintain, and update Claude configurations, knowledge sources, and instructions | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/D5/5.4/S1` | Inform, maintain, and update Claude configurations, knowledge sources, and instructions | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 #### D6 — Governance, Risk, and Responsible Use (15%)
 
@@ -1695,7 +1695,7 @@ None.
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAO-F/PURPOSE/1` | Apply Claude to complete structured business tasks with minimal guidance | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `CCAO-F/PURPOSE/2` | Use built-in platform features and tools to streamline workflows | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/PURPOSE/2` | Use built-in platform features and tools to streamline workflows | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCAO-F/PURPOSE/3` | Identify opportunities to improve processes using Claude | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `CCAO-F/PURPOSE/4` | Select appropriate approaches to balance quality, efficiency, and cost | Covered | [Claude 07 §7.9][claude-07-7-9] S |
 | `CCAO-F/PURPOSE/5` | Recognize limitations and escalate more complex or technical implementations | Covered | [Claude 09 §9.1][claude-09-9-1] S |
@@ -1705,36 +1705,36 @@ None.
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAO-F/MQC/1` | Can translate business objectives into effective AI interactions, select tools and features, create… | Covered | [Claude 09 §9.1][claude-09-9-1] S |
-| `CCAO-F/MQC/2` | Has foundational, applied knowledge of Claude's capabilities: prompt structuring, task orchestratio… | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/MQC/2` | Has foundational, applied knowledge of Claude's capabilities: prompt structuring, task orchestratio… | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCAO-F/MQC/3` | Is aware of organizational context: how Claude creates value, where adoption risks exist, and how t… | Planned | `applied-ai-architect/17-enterprise-rollout-and-adoption` |
-| `CCAO-F/MQC/4` | (recommended) Regular, hands-on experience using Claude in a professional setting | Planned | `anthropic-claude/exam-prep/ccao-f` |
-| `CCAO-F/MQC/5` | (recommended) A foundational understanding of structured problem-solving, workflow design, and digi… | Planned | `anthropic-claude/exam-prep/ccao-f` |
-| `CCAO-F/MQC/6` | (recommended) Experience in roles such as business analyst, project manager, operations lead, marke… | Planned | `anthropic-claude/exam-prep/ccao-f` |
+| `CCAO-F/MQC/4` | (recommended) Regular, hands-on experience using Claude in a professional setting | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
+| `CCAO-F/MQC/5` | (recommended) A foundational understanding of structured problem-solving, workflow design, and digi… | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
+| `CCAO-F/MQC/6` | (recommended) Experience in roles such as business analyst, project manager, operations lead, marke… | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
 | `CCAO-F/MQC/7` | (recommended) A practical understanding of AI limitations, including hallucinations, context constr… | Covered | [Claude 12 §12.2][claude-12-12-2] S |
 
 #### How to prepare
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `CCAO-F/PREP/1` | Study the exam blueprint in Section 6 and self-assess against each objective | Planned | `anthropic-claude/exam-prep/ccao-f` |
-| `CCAO-F/PREP/2` | Review official Anthropic documentation and help articles for Claude features such as Projects, Art… | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/PREP/1` | Study the exam blueprint in Section 6 and self-assess against each objective | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
+| `CCAO-F/PREP/2` | Review official Anthropic documentation and help articles for Claude features such as Projects, Art… | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCAO-F/PREP/3` | Practice structuring prompts, decomposing tasks, and iterating to improve outputs | Covered | [Claude 08 §8.11][claude-08-8-11] S |
-| `CCAO-F/PREP/4` | Build real workflows: configure a Project with instructions and knowledge sources, and evaluate out… | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `CCAO-F/PREP/4` | Build real workflows: configure a Project with instructions and knowledge sources, and evaluate out… | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `CCAO-F/PREP/5` | Practice responsible-use judgment: data sensitivity, appropriate use cases, and when to escalate or… | Covered | [Claude 09 §9.1][claude-09-9-1] S |
-| `CCAO-F/PREP/6` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude/exam-prep/ccao-f` |
-| `CCAO-F/PREP/7` | (Academy) Complete the CCAO-F prep path, 8 modules, about 389 min (see ACAD/claude-certified-associ… | Planned | `anthropic-claude/exam-prep/ccao-f` |
+| `CCAO-F/PREP/6` | Complete the sample questions in Section 8 to familiarize yourself with item style | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
+| `CCAO-F/PREP/7` | (Academy) Complete the CCAO-F prep path, 8 modules, about 389 min (see ACAD/claude-certified-associ… | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
 
 #### Sample questions
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `CCAO-F/SQ1` | (D2) A confident regulation summary cites a subsection number. B: Verify the citation against the o… | Covered | [Claude 09 §9.1][claude-09-9-1] S; [Claude 12 §12.10][claude-12-12-10] S |
-| `CCAO-F/SQ2` | (D3) High volume of short reply drafts where speed and cost matter. B: Use a faster, lower-cost mod… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `CCAO-F/SQ2` | (D3) High volume of short reply drafts where speed and cost matter. B: Use a faster, lower-cost mod… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `CCAO-F/SQ3` | (D6) A spreadsheet with customer names and account numbers, under a policy restricting regulated pe… | Planned | `applied-ai-architect/12-compliance-and-ai-governance` |
 
 ### Program rules for all Anthropic exams (PROG)
 
-Primary home: [Anthropic exam prep](anthropic-claude/exam-prep/README.md#program-rules-all-four-exams).
+Primary home: [Anthropic exam prep](anthropic-claude-solution-architect/exam-prep/README.md#program-rules-all-exams).
 
 #### Eligibility and access
 
@@ -1810,11 +1810,11 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `OAI/academy/_program/1` | Use a ChatGPT account to sign in and enroll. Courses are free, available worldwide, and need no wor… | Planned | `openai-codex/exam-prep` |
+| `OAI/academy/_program/1` | Use a ChatGPT account to sign in and enroll. Courses are free, available worldwide, and need no wor… | Planned | `openai-codex-solution-architect/exam-prep` |
 | `OAI/academy/_program/2` | To earn a course badge, complete the course and pass its assessment with ≥80%. Both steps are requi… | Covered | [Applied track OpenAI Academy][applied-track-openai-academy] S |
-| `OAI/academy/_program/3` | The assessment uses scenario-based questions drawn from a 50-question bank. Retakes are unlimited a… | Planned | `openai-codex/exam-prep` |
-| `OAI/academy/_program/4` | Enroll in the *learning path*, which is the page that pairs the course with its assessment. Mark bo… | Planned | `openai-codex/exam-prep` |
-| `OAI/academy/_program/5` | Badges are issued through Accredible to the Academy or Sign in with ChatGPT email. Accounts cannot… | Planned | `openai-codex/exam-prep` |
+| `OAI/academy/_program/3` | The assessment uses scenario-based questions drawn from a 50-question bank. No retake limit is stated a… | Planned | `openai-codex-solution-architect/exam-prep` |
+| `OAI/academy/_program/4` | Enroll in the *learning path*, which is the page that pairs the course with its assessment. Mark bo… | Planned | `openai-codex-solution-architect/exam-prep` |
+| `OAI/academy/_program/5` | Badges are issued through Accredible to the Academy or Sign in with ChatGPT email. Accounts cannot… | Planned | `openai-codex-solution-architect/exam-prep` |
 | `OAI/academy/_program/6` | Pathway certificate of completion: complete every course and pass every assessment (≥80%) in the Fo… | Covered | [Applied track OpenAI Academy][applied-track-openai-academy] S |
 | `OAI/academy/_program/7` | Badges and certificates "are not certifications" and do not guarantee eligibility for a future cert… | Covered | [Applied track OpenAI Academy][applied-track-openai-academy] S |
 
@@ -1829,10 +1829,10 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/api/scope-ai-solutions/3` | Compare opportunities on what they could improve (value) and what implementation would require (fea… | Planned | `applied-ai-architect/03-discovery-and-use-case-scoping` |
 | `OAI/api/scope-ai-solutions/4` | Turn the strongest candidate into a clear problem statement. | Planned | `applied-ai-architect/03-discovery-and-use-case-scoping` |
 | `OAI/api/scope-ai-solutions/5` | Produce a solution plan that helps the team decide whether the idea is worth building. HC wording:… | Covered | [OpenAI 09 §9.1][openai-09-9-1] S |
-| `OAI/api/scope-ai-solutions/6` | Bring a business problem or workflow you want to improve. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/scope-ai-solutions/7` | [CONFLICT] LP lists hands-on software development and API experience plus familiarity with an IDE a… | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/scope-ai-solutions/8` | Complete the ~45-min self-paced course. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/scope-ai-solutions/9` | Pass the Scope AI Solutions Assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/api/scope-ai-solutions/6` | Bring a business problem or workflow you want to improve. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/scope-ai-solutions/7` | [CONFLICT] LP lists hands-on software development and API experience plus familiarity with an IDE a… | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/scope-ai-solutions/8` | Complete the ~45-min self-paced course. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/scope-ai-solutions/9` | Pass the Scope AI Solutions Assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/api/scope-ai-solutions/10` | (inferred) Frame the technical requirements for an AI use case. | Planned | `applied-ai-architect/03-discovery-and-use-case-scoping` |
 | `OAI/api/scope-ai-solutions/11` | (inferred) Evaluate implementation options: core API building blocks, model selection, prompting, s… | Planned | `applied-ai-architect/04-solution-architecture-patterns` |
 | `OAI/api/scope-ai-solutions/12` | (inferred) Identify the considerations that matter as an application moves from prototype toward pr… | Covered | [OpenAI 09 §9.5][openai-09-9-5] S |
@@ -1852,10 +1852,10 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/api/evaluate-ai-applications/6` | Use eval results to improve quality and guide improvements. | Covered | [OpenAI 06 §6.12][openai-06-6-12] P |
 | `OAI/api/evaluate-ai-applications/7` | Prevent quality regressions with quality checks. | Covered | [OpenAI 06 §6.10][openai-06-6-10] P |
 | `OAI/api/evaluate-ai-applications/8` | Build an evaluation system that turns representative test cases into evidence the team can act on. | Covered | [OpenAI 06 §6.9][openai-06-6-9] P |
-| `OAI/api/evaluate-ai-applications/9` | Complete the guided hands-on lab (a realistic task). | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/evaluate-ai-applications/10` | Hands-on software development and API experience. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/evaluate-ai-applications/11` | An AI task, workflow, or system behavior that can be evaluated. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/evaluate-ai-applications/12` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/api/evaluate-ai-applications/9` | Complete the guided hands-on lab (a realistic task). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/evaluate-ai-applications/10` | Hands-on software development and API experience. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/evaluate-ai-applications/11` | An AI task, workflow, or system behavior that can be evaluated. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/evaluate-ai-applications/12` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/api/evaluate-ai-applications/13` | (inferred) Ground-truth evals: compare outputs to known answers for tasks with a right or wrong ans… | Covered | [OpenAI 06 §6.9][openai-06-6-9] P |
 | `OAI/api/evaluate-ai-applications/14` | (inferred) Criteria- or rubric-based evals for tasks with no ground truth. Use holistic metrics and… | Covered | [OpenAI 06 §6.9][openai-06-6-9] P |
 | `OAI/api/evaluate-ai-applications/15` | (inferred) Model-graded evaluation (LLM-as-judge) and graders. | Covered | [OpenAI 06 §6.9][openai-06-6-9] P |
@@ -1877,10 +1877,10 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/api/design-build-agentic-systems/7` | Test whether agent decisions and handoffs meet those outcome and safety requirements. | Covered | [Capstone 01 Requirements][capstone-01-requirements] S; [OpenAI 03 §3.10][openai-03-3-10] P; [OpenAI 08 §8.10][openai-08-8-10] S; [OpenAI 09 §9.8][openai-09-9-8] S; [OpenAI 10 §10.7][openai-10-10-7] S |
 | `OAI/api/design-build-agentic-systems/8` | Design agents that use tools and coordinate to complete multistep tasks. | Covered | [Capstone 02 Stack B][capstone-02-stack-b] S; [OpenAI 03 §3.2][openai-03-3-2] P; [OpenAI 08 §8.2][openai-08-8-2] S; [OpenAI 10 §10.5][openai-10-10-5] S; [OpenAI 11 §11.5][openai-11-11-5] S |
 | `OAI/api/design-build-agentic-systems/9` | A multi-agent workflow you built and tested against clear outcome and safety requirements. | Covered | [Capstone 01 Evaluation plan][capstone-01-evaluation-plan] P; [Capstone 02 Evaluation plan][capstone-02-evaluation-plan] S; [OpenAI 08][openai-08] S; [OpenAI 10][openai-10] S |
-| `OAI/api/design-build-agentic-systems/10` | Complete the guided hands-on lab. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/design-build-agentic-systems/11` | Hands-on software development and API experience. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/design-build-agentic-systems/12` | Familiarity with application logic, tools, data sources, and system testing. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/design-build-agentic-systems/13` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/api/design-build-agentic-systems/10` | Complete the guided hands-on lab. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/design-build-agentic-systems/11` | Hands-on software development and API experience. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/design-build-agentic-systems/12` | Familiarity with application logic, tools, data sources, and system testing. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/design-build-agentic-systems/13` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/api/design-build-agentic-systems/14` | (inferred) Agents SDK primitives: Agent (model + instructions + tools), Handoff, Guardrail, and Ses… | Covered | [OpenAI 03 §3.2][openai-03-3-2] P; [OpenAI 11 §11.2][openai-11-11-2] S |
 | `OAI/api/design-build-agentic-systems/15` | (inferred) Choose between the Responses API (more control, stateful, built-in tools) and the Agents… | Covered | [OpenAI 03 §3.1][openai-03-3-1] P; [OpenAI 11 §11.2][openai-11-11-2] S |
 | `OAI/api/design-build-agentic-systems/16` | (inferred) The function-calling flow: define the function, the model calls it, you execute it, you… | Covered | [OpenAI 02 §2.1][openai-02-2-1] P |
@@ -1907,10 +1907,10 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/api/build-with-rag/8` | Evaluate the quality of generated answers. | Planned | `applied-ai-architect/07-retrieval-strategy-and-knowledge-operations` |
 | `OAI/api/build-with-rag/9` | Build AI applications that use your data to produce relevant, grounded answers. | Planned | `applied-ai-architect/06-rag-pipelines` |
 | `OAI/api/build-with-rag/10` | A retrieval pipeline that turns permitted source material into context the model can use. | Planned | `applied-ai-architect/capstones/05-enterprise-rag-assistant` |
-| `OAI/api/build-with-rag/11` | Complete the guided hands-on lab. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/build-with-rag/12` | Hands-on software development and API experience. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/build-with-rag/13` | A set of permitted documents or structured knowledge for retrieval practice. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/build-with-rag/14` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/api/build-with-rag/11` | Complete the guided hands-on lab. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/build-with-rag/12` | Hands-on software development and API experience. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/build-with-rag/13` | A set of permitted documents or structured knowledge for retrieval practice. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/build-with-rag/14` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/api/build-with-rag/15` | (inferred) Knowledge ingestion: structure source content, then pre-process and chunk the documents. | Planned | `applied-ai-architect/06-rag-pipelines` |
 | `OAI/api/build-with-rag/16` | (inferred) Embed chunks and store them in a vector store. Create and use OpenAI managed vector stor… | Covered | [OpenAI 04 §4.3][openai-04-4-3] P |
 | `OAI/api/build-with-rag/17` | (inferred) Decide between the built-in File Search tool and a custom RAG pipeline. | Covered | [OpenAI 04 §4.3][openai-04-4-3] S |
@@ -1932,16 +1932,16 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/api/optimize-ai-app-performance/5` | Spot regressions across traffic segments. | Covered | [OpenAI 06 §6.10][openai-06-6-10] S |
 | `OAI/api/optimize-ai-app-performance/6` | Make deliberate trade-offs between quality, latency, throughput, reliability, and cost. | Covered | [OpenAI 07 §7.1][openai-07-7-1] P; [OpenAI 10 §10.2][openai-10-10-2] S; [OpenAI 11 §11.1][openai-11-11-1] S |
 | `OAI/api/optimize-ai-app-performance/7` | Improve speed and cost while keeping the required accuracy. | Covered | [OpenAI 07 §7.7][openai-07-7-7] P; [OpenAI 11 §11.1][openai-11-11-1] S |
-| `OAI/api/optimize-ai-app-performance/8` | Experience building and evaluating AI applications. Evaluate AI Applications is the natural predece… | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/optimize-ai-app-performance/9` | Familiarity with production metrics and system monitoring. | Planned | `openai-codex/exam-prep/api-pathway` |
-| `OAI/api/optimize-ai-app-performance/10` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/api/optimize-ai-app-performance/8` | Experience building and evaluating AI applications. Evaluate AI Applications is the natural predece… | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/optimize-ai-app-performance/9` | Familiarity with production metrics and system monitoring. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
+| `OAI/api/optimize-ai-app-performance/10` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/api/optimize-ai-app-performance/11` | (inferred) Benchmark models and compare against baselines. Use eval results to pick a model and an… | Covered | [OpenAI 07 §7.11][openai-07-7-11] S |
 | `OAI/api/optimize-ai-app-performance/12` | (inferred) Production observability, guardrails, and reliability. | Covered | [OpenAI 10 §10.2][openai-10-10-2] S |
 | `OAI/api/optimize-ai-app-performance/13` | (inferred) Three performance levers: the prompt (prompt engineering), the context (RAG), and the mo… | Covered | [OpenAI 06 §6.12][openai-06-6-12] S; [OpenAI 11 §11.1][openai-11-11-1] S |
 | `OAI/api/optimize-ai-app-performance/14` | (inferred) Prompt caching to cut latency and cost on repeated tokens. | Covered | [OpenAI 07 §7.7][openai-07-7-7] P; [OpenAI 11 §11.12][openai-11-11-12] S |
 | `OAI/api/optimize-ai-app-performance/15` | (inferred) Batch API for async work (50% discount) and flex processing (cheaper, slower). | Covered | [Capstone 03 §3.5][capstone-03-3-5] S; [OpenAI 07 §7.2][openai-07-7-2] P |
-| `OAI/api/optimize-ai-app-performance/16` | (inferred) Smaller fine-tuned or distilled models: prepare the dataset, generate teacher outputs, t… | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/api/optimize-ai-app-performance/17` | (inferred) Production readiness: rate-limit usage tiers 1–5, billing limits, monitoring usage and s… | Covered | [OpenAI 07 §7.8][openai-07-7-8] P; [OpenAI 10 §10.1][openai-10-10-1] S |
+| `OAI/api/optimize-ai-app-performance/16` | (inferred) Smaller fine-tuned or distilled models: prepare the dataset, generate teacher outputs, t… | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/api/optimize-ai-app-performance/17` | (inferred) Production readiness: rate-limit usage tiers (now named Build, Launch and Grow), billing limits, monitoring usage and s… | Covered | [OpenAI 07 §7.8][openai-07-7-8] P; [OpenAI 10 §10.1][openai-10-10-1] S |
 
 #### Codex pathway
 
@@ -1958,10 +1958,10 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/codex/get-started-with-codex/7` | Produce the evidence a reviewer needs. | Covered | [Capstone 04 §4.10][capstone-04-4-10] S; [OpenAI 05 §5.12][openai-05-5-12] P; [OpenAI 08 §8.9][openai-08-8-9] S |
 | `OAI/codex/get-started-with-codex/8` | Everyday tasks: explore a codebase, fix bugs, build features. | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
 | `OAI/codex/get-started-with-codex/9` | A verified, Codex-supported code change with the evidence a reviewer needs to check it. | Covered | [Capstone 04 §4.10][capstone-04-4-10] P |
-| `OAI/codex/get-started-with-codex/10` | Complete the guided hands-on lab. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/get-started-with-codex/11` | Experience working in repositories with an IDE and version control. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/get-started-with-codex/12` | Familiarity with shell commands, tests, builds, pull requests, and diffs. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/get-started-with-codex/13` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/codex-pathway` |
+| `OAI/codex/get-started-with-codex/10` | Complete the guided hands-on lab. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/get-started-with-codex/11` | Experience working in repositories with an IDE and version control. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/get-started-with-codex/12` | Familiarity with shell commands, tests, builds, pull requests, and diffs. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/get-started-with-codex/13` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
 | `OAI/codex/get-started-with-codex/14` | (inferred) Steer Codex while the work is in progress. | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
 | `OAI/codex/get-started-with-codex/15` | (inferred) Review changes before they are applied. | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
 | `OAI/codex/get-started-with-codex/16` | (inferred) Install and set up the Codex CLI and the VS Code/IDE extension, and configure your workf… | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
@@ -1972,56 +1972,56 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `OAI/codex/extend-codex-workflows/1` | Turn effective individual Codex habits into repeatable team practices and workflows. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/1` | Turn effective individual Codex habits into repeatable team practices and workflows. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/codex/extend-codex-workflows/2` | Create shared guidance and put it where Codex can use it. | Covered | [Capstone 04 §4.1][capstone-04-4-1] S |
 | `OAI/codex/extend-codex-workflows/3` | Create reusable skills. | Covered | [Capstone 04 §4.3][capstone-04-4-3] S |
 | `OAI/codex/extend-codex-workflows/4` | Keep review evidence visible to reviewers. | Covered | [Capstone 04 §4.8][capstone-04-4-8] S; [OpenAI 08 §8.9][openai-08-8-9] S |
 | `OAI/codex/extend-codex-workflows/5` | Keep ownership clear when work runs in parallel. | Covered | [OpenAI 08 §8.10][openai-08-8-10] S |
-| `OAI/codex/extend-codex-workflows/6` | Keep ownership clear across longer-running tasks. | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/codex/extend-codex-workflows/7` | Keep clear oversight of team Codex workflows. | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/codex/extend-codex-workflows/8` | Customize Codex for your projects and turn recurring tasks into reusable workflows. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/6` | Keep ownership clear across longer-running tasks. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/7` | Keep clear oversight of team Codex workflows. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/8` | Customize Codex for your projects and turn recurring tasks into reusable workflows. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/codex/extend-codex-workflows/9` | A reusable Codex skill built around a team process that people can understand and maintain. | Covered | [Capstone 04 §4.3][capstone-04-4-3] S |
-| `OAI/codex/extend-codex-workflows/10` | A team workflow that keeps ownership clear for parallel or longer-running work. | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/codex/extend-codex-workflows/11` | Complete the guided hands-on lab. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/extend-codex-workflows/12` | Experience using Codex for development work in a repository. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/extend-codex-workflows/13` | Familiarity with team conventions and validation practices in code review. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/extend-codex-workflows/14` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/codex-pathway` |
+| `OAI/codex/extend-codex-workflows/10` | A team workflow that keeps ownership clear for parallel or longer-running work. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/11` | Complete the guided hands-on lab. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/extend-codex-workflows/12` | Experience using Codex for development work in a repository. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/extend-codex-workflows/13` | Familiarity with team conventions and validation practices in code review. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/extend-codex-workflows/14` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
 | `OAI/codex/extend-codex-workflows/15` | (inferred) Shared context and repository guidance (AGENTS.md hierarchy). | Covered | [Capstone 04 §4.1][capstone-04-4-1] S |
 | `OAI/codex/extend-codex-workflows/16` | (inferred) Approval and sandboxing defaults for the team. | Covered | [Capstone 04 §4.5][capstone-04-4-5] S |
 | `OAI/codex/extend-codex-workflows/17` | (inferred) MCP and other tool connections. | Covered | [Capstone 04 §4.4][capstone-04-4-4] S |
-| `OAI/codex/extend-codex-workflows/18` | (inferred) Automations. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/18` | (inferred) Automations. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/codex/extend-codex-workflows/19` | (inferred) Worktrees for parallel work. | Covered | [OpenAI 08 §8.4][openai-08-8-4] S |
-| `OAI/codex/extend-codex-workflows/20` | (inferred) Coordinate longer-running work and use Codex consistently across projects. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/extend-codex-workflows/20` | (inferred) Coordinate longer-running work and use Codex consistently across projects. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 
 **2.3 Scale Codex Across Governed Teams and Systems**
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `OAI/codex/scale-codex-governed-teams/1` | Coordinate Codex across complex engineering work without losing control of integration. | Planned | `openai-codex/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/1` | Coordinate Codex across complex engineering work without losing control of integration. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
 | `OAI/codex/scale-codex-governed-teams/2` | Split a large, complex change into clear workstreams the team can verify. | Covered | [OpenAI 08 §8.5][openai-08-8-5] S |
 | `OAI/codex/scale-codex-governed-teams/3` | Define the evidence each workstream must produce. | Covered | [Capstone 04 §4.10][capstone-04-4-10] S; [OpenAI 08 §8.10][openai-08-8-10] S |
 | `OAI/codex/scale-codex-governed-teams/4` | Define what each workstream does when its verification fails. | Covered | [Capstone 04 §4.10][capstone-04-4-10] S; [OpenAI 08 §8.4][openai-08-8-4] S |
 | `OAI/codex/scale-codex-governed-teams/5` | Bring parallel outputs back together safely (integration). | Covered | [OpenAI 08 §8.5][openai-08-8-5] S |
 | `OAI/codex/scale-codex-governed-teams/6` | Coordinate parallel Codex workstreams. | Covered | [OpenAI 08 §8.8][openai-08-8-8] S |
-| `OAI/codex/scale-codex-governed-teams/7` | Use Codex in longer-running or connected engineering systems. | Planned | `openai-codex/20-codex-automation-at-scale` |
-| `OAI/codex/scale-codex-governed-teams/8` | Keep track of Codex's work and the evidence behind it. | Planned | `openai-codex/20-codex-automation-at-scale` |
-| `OAI/codex/scale-codex-governed-teams/9` | Apply governance, controls, and oversight across teams and systems. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/scale-codex-governed-teams/7` | Use Codex in longer-running or connected engineering systems. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/8` | Keep track of Codex's work and the evidence behind it. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/9` | Apply governance, controls, and oversight across teams and systems. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/codex/scale-codex-governed-teams/10` | A verification contract that tells each workstream what evidence to produce and what to do if it fa… | Covered | [Capstone 04 §4.10][capstone-04-4-10] S; [OpenAI 08 §8.10][openai-08-8-10] S |
 | `OAI/codex/scale-codex-governed-teams/11` | A method for splitting a complex change into workstreams and reintegrating them. | Covered | [OpenAI 08 §8.5][openai-08-8-5] S |
-| `OAI/codex/scale-codex-governed-teams/12` | Complete the guided hands-on lab. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/scale-codex-governed-teams/13` | Experience with repeatable Codex team workflows. Extend Codex Workflows is the natural predecessor. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/scale-codex-governed-teams/14` | Familiarity with complex repositories, parallel development, integration, and governance controls. | Planned | `openai-codex/exam-prep/codex-pathway` |
-| `OAI/codex/scale-codex-governed-teams/15` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/codex-pathway` |
+| `OAI/codex/scale-codex-governed-teams/12` | Complete the guided hands-on lab. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/scale-codex-governed-teams/13` | Experience with repeatable Codex team workflows. Extend Codex Workflows is the natural predecessor. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/scale-codex-governed-teams/14` | Familiarity with complex repositories, parallel development, integration, and governance controls. | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
+| `OAI/codex/scale-codex-governed-teams/15` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/codex-pathway` |
 | `OAI/codex/scale-codex-governed-teams/16` | (inferred) Permissions and sandboxing. | Covered | [Capstone 04 §4.5][capstone-04-4-5] S |
 | `OAI/codex/scale-codex-governed-teams/17` | (inferred) Sub-agents. | Covered | [Capstone 04 §4.3][capstone-04-4-3] S; [OpenAI 08 §8.8][openai-08-8-8] S |
 | `OAI/codex/scale-codex-governed-teams/18` | (inferred) Plan mode. | Covered | [Capstone 04 §4.6][capstone-04-4-6] S |
-| `OAI/codex/scale-codex-governed-teams/19` | (inferred) Memory. | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/codex/scale-codex-governed-teams/19` | (inferred) Memory. | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/codex/scale-codex-governed-teams/20` | (inferred) Writable roots and execution rules. | Covered | [Capstone 04 §4.5][capstone-04-4-5] S |
-| `OAI/codex/scale-codex-governed-teams/21` | (inferred) The Codex SDK. | Planned | `openai-codex/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/21` | (inferred) The Codex SDK. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
 | `OAI/codex/scale-codex-governed-teams/22` | (inferred) codex exec (non-interactive or headless runs). | Covered | [Capstone 04 §4.7][capstone-04-4-7] S |
 | `OAI/codex/scale-codex-governed-teams/23` | (inferred) Integrate Codex into CI, security, and code-review workflows. | Covered | [Capstone 04 §4.7][capstone-04-4-7] S; [OpenAI 08 §8.9][openai-08-8-9] S |
-| `OAI/codex/scale-codex-governed-teams/24` | (inferred) Build effective harnesses and a scalable Codex architecture for reliable automation. | Planned | `openai-codex/20-codex-automation-at-scale` |
-| `OAI/codex/scale-codex-governed-teams/25` | (inferred) Long-horizon tasks and scaling engineering systems with Codex. | Planned | `openai-codex/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/24` | (inferred) Build effective harnesses and a scalable Codex architecture for reliable automation. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
+| `OAI/codex/scale-codex-governed-teams/25` | (inferred) Long-horizon tasks and scaling engineering systems with Codex. | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
 
 #### Foundations pathway
 
@@ -2040,8 +2040,8 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/foundations/ai-foundations/9` | Review outputs. | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/foundations/ai-foundations/10` | Use AI responsibly in everyday work. | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/foundations/ai-foundations/11` | An improved version of a real task you do regularly, such as drafting, summarizing, planning, or me… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `OAI/foundations/ai-foundations/12` | A ChatGPT account and a real work task to practice on. | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
-| `OAI/foundations/ai-foundations/13` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/ai-foundations/12` | A ChatGPT account and a real work task to practice on. | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/ai-foundations/13` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 **3.2 Applied AI Foundations**
 
@@ -2049,18 +2049,18 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 |---|---|---|---|
 | `OAI/foundations/applied-ai-foundations/1` | Module: From Prompts to Workflows | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/2` | Module: Reasoning Models | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
-| `OAI/foundations/applied-ai-foundations/3` | Module: Choose Capabilities | Planned | `openai-codex/22-chatgpt-enterprise-projects-and-workspace-agents` |
+| `OAI/foundations/applied-ai-foundations/3` | Module: Choose Capabilities | Planned | `openai-codex-solution-architect/22-chatgpt-enterprise-projects-and-workspace-agents` |
 | `OAI/foundations/applied-ai-foundations/4` | Module: Design the Workflow | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/5` | Module: Responsible Use in Workflows | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/6` | Choose a recurring workflow and break it into steps. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/7` | Identify where ChatGPT can help in each step. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/8` | Define inputs and outputs for each step. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
-| `OAI/foundations/applied-ai-foundations/9` | Select the right models, tools, and capabilities. | Planned | `openai-codex/22-chatgpt-enterprise-projects-and-workspace-agents` |
+| `OAI/foundations/applied-ai-foundations/9` | Select the right models, tools, and capabilities. | Planned | `openai-codex-solution-architect/22-chatgpt-enterprise-projects-and-workspace-agents` |
 | `OAI/foundations/applied-ai-foundations/10` | Build review points, checkpoints, and human review into the process. | Covered | [Capstone 03 §3.7][capstone-03-3-7] S; [OpenAI 09 §9.1][openai-09-9-1] S |
 | `OAI/foundations/applied-ai-foundations/11` | Balance quality, speed, and cost. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/applied-ai-foundations/12` | A repeatable workflow, or practical plan for using AI throughout a recurring process. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
-| `OAI/foundations/applied-ai-foundations/13` | A ChatGPT account and a real work task. Recommended: AI Foundations. | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
-| `OAI/foundations/applied-ai-foundations/14` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/applied-ai-foundations/13` | A ChatGPT account and a real work task. Recommended: AI Foundations. | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/applied-ai-foundations/14` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 **3.3 Agents and Workflows**
 
@@ -2070,7 +2070,7 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/foundations/agents-and-workflows/2` | Module: Give the Agent a Clear Job | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/3` | Module: Add Context and create your First Draft | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/4` | Module: Improve and Share the Workflow | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
-| `OAI/foundations/agents-and-workflows/5` | Module: Getting more out of ChatGPT Work | Planned | `openai-codex/22-chatgpt-enterprise-projects-and-workspace-agents` |
+| `OAI/foundations/agents-and-workflows/5` | Module: Getting more out of ChatGPT Work | Planned | `openai-codex-solution-architect/22-chatgpt-enterprise-projects-and-workspace-agents` |
 | `OAI/foundations/agents-and-workflows/6` | Module: Responsible Use | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/7` | Give agents context and define tasks and outputs. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/8` | Set boundaries for agent work. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
@@ -2078,8 +2078,8 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/foundations/agents-and-workflows/10` | Review drafts and results. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/11` | Improve the workflow over time and reuse what works. | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `OAI/foundations/agents-and-workflows/12` | Run and refine a reusable workflow, and identify where human judgment and oversight are required. | Covered | [OpenAI 09 §9.1][openai-09-9-1] S |
-| `OAI/foundations/agents-and-workflows/13` | A ChatGPT account, access to agent capabilities (ChatGPT Work), a real work task, and the course do… | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
-| `OAI/foundations/agents-and-workflows/14` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/agents-and-workflows/13` | A ChatGPT account, access to agent capabilities (ChatGPT Work), a real work task, and the course do… | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
+| `OAI/foundations/agents-and-workflows/14` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 #### Standalone courses
 
@@ -2102,8 +2102,8 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/leadership/ai-leadership/13` | Judge whether the evidence justifies moving an AI initiative forward. | Planned | `applied-ai-architect/19-poc-to-production-delivery-and-handoff` |
 | `OAI/leadership/ai-leadership/14` | Move an initiative from business priority to responsible adoption. | Planned | `applied-ai-architect/17-enterprise-rollout-and-adoption` |
 | `OAI/leadership/ai-leadership/15` | An initial AI strategy draft, or "AI Strategy Brief Pack", that others can act on. | Planned | `applied-ai-architect/capstones/06-discovery-to-production-engagement` |
-| `OAI/leadership/ai-leadership/16` | AI Foundations or equivalent experience. One business priority with 2–3 related problems or tasks,… | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
-| `OAI/leadership/ai-leadership/17` | Pass the assessment (20 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/leadership/ai-leadership/16` | AI Foundations or equivalent experience. One business priority with 2–3 related problems or tasks,… | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
+| `OAI/leadership/ai-leadership/17` | Pass the assessment (10–20 questions from a bank of 50, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 **4.2 AI for Educators**
 
@@ -2116,8 +2116,8 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/education/ai-for-educators/5` | Develop teaching materials aligned to learning objectives and student needs, grounded in your teach… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/education/ai-for-educators/6` | Review ChatGPT outputs against learning objectives, source materials, and requirements, using profe… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/education/ai-for-educators/7` | A session plan, a learner-facing activity or assessment checked against its objective, and a reusab… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `OAI/education/ai-for-educators/8` | A ChatGPT account, one lesson to plan, and permitted materials or the supplied example. | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
-| `OAI/education/ai-for-educators/9` | Pass the assessment (15 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/education/ai-for-educators/8` | A ChatGPT account, one lesson to plan, and permitted materials or the supplied example. | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
+| `OAI/education/ai-for-educators/9` | Pass the assessment (15 questions, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 **4.3 AI for College Students**
 
@@ -2129,7 +2129,7 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/education/ai-for-college-students/4` | Review responses critically against your own materials and assignment requirements, within your ins… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/education/ai-for-college-students/5` | Improve drafts and prepare applications and interviews. | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `OAI/education/ai-for-college-students/6` | A course or assignment plan, plus evidence you can adapt for a resume or portfolio. | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `OAI/education/ai-for-college-students/7` | Pass the assessment (15 questions, ≥80%). | Planned | `openai-codex/exam-prep/foundations-and-leadership` |
+| `OAI/education/ai-for-college-students/7` | Pass the assessment (15 questions, ≥80%). | Planned | `openai-codex-solution-architect/exam-prep/foundations-and-leadership` |
 
 #### Live bootcamps
 
@@ -2137,7 +2137,7 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `OAI/bootcamp/api-builder/1` | Attend all 5 live sessions to earn the completion certificate. | Planned | `openai-codex/exam-prep/api-pathway` |
+| `OAI/bootcamp/api-builder/1` | Attend all 5 live sessions to earn the completion certificate. | Planned | `openai-codex-solution-architect/exam-prep/api-pathway` |
 | `OAI/bootcamp/api-builder/2` | Session 1, API Foundations: core API building blocks | Covered | [OpenAI 01 §1.1][openai-01-1-1] P |
 | `OAI/bootcamp/api-builder/3` | API Foundations: model selection | Covered | [OpenAI 01 §1.7][openai-01-1-7] S |
 | `OAI/bootcamp/api-builder/4` | API Foundations: prompting | Covered | [OpenAI 06 §6.1][openai-06-6-1] P |
@@ -2152,12 +2152,12 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/bootcamp/api-builder/13` | Agents: tracing | Covered | [OpenAI 03 §3.8][openai-03-3-8] P; [OpenAI 10 §10.9][openai-10-10-9] S |
 | `OAI/bootcamp/api-builder/14` | Agents: evals, including model-graded evaluation, and producing outputs that can be evaluated | Covered | [OpenAI 06 §6.9][openai-06-6-9] S; [OpenAI 08 §8.6][openai-08-8-6] S |
 | `OAI/bootcamp/api-builder/15` | Agents: going from a single-agent workflow to agent-as-tool delegation and multi-step application p… | Covered | [OpenAI 03 §3.4][openai-03-3-4] P; [OpenAI 08 §8.1][openai-08-8-1] S; [OpenAI 10 §10.5][openai-10-10-5] S; [OpenAI 11 §11.10][openai-11-11-10] S |
-| `OAI/bootcamp/api-builder/16` | Session 3, Realtime: when voice is the right fit | Planned | `openai-codex/23-realtime-and-voice` |
-| `OAI/bootcamp/api-builder/17` | Realtime: speech-to-speech vs chained architectures | Planned | `openai-codex/23-realtime-and-voice` |
-| `OAI/bootcamp/api-builder/18` | Realtime: turn-taking and interruption handling | Planned | `openai-codex/23-realtime-and-voice` |
-| `OAI/bootcamp/api-builder/19` | Realtime: tool calling in voice agents | Planned | `openai-codex/23-realtime-and-voice` |
+| `OAI/bootcamp/api-builder/16` | Session 3, Realtime: when voice is the right fit | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
+| `OAI/bootcamp/api-builder/17` | Realtime: speech-to-speech vs chained architectures | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
+| `OAI/bootcamp/api-builder/18` | Realtime: turn-taking and interruption handling | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
+| `OAI/bootcamp/api-builder/19` | Realtime: tool calling in voice agents | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
 | `OAI/bootcamp/api-builder/20` | Realtime: guardrails, identity verification, and action confirmation (customer-support voice workfl… | Covered | [OpenAI 09 §9.4][openai-09-9-4] S |
-| `OAI/bootcamp/api-builder/21` | Realtime: tracing and evaluation of voice agents | Planned | `openai-codex/23-realtime-and-voice` |
+| `OAI/bootcamp/api-builder/21` | Realtime: tracing and evaluation of voice agents | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
 | `OAI/bootcamp/api-builder/22` | Session 4, RAG: knowledge ingestion and structuring source content | Planned | `applied-ai-architect/06-rag-pipelines` |
 | `OAI/bootcamp/api-builder/23` | RAG: vector stores and File Search | Covered | [OpenAI 04 §4.3][openai-04-4-3] P |
 | `OAI/bootcamp/api-builder/24` | RAG: ranking and metadata | Covered | [OpenAI 04 §4.3][openai-04-4-3] P |
@@ -2169,7 +2169,7 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/bootcamp/api-builder/30` | Production & Optimization: choose a model and an optimization based on eval results | Covered | [OpenAI 06 §6.2][openai-06-6-2] S; [OpenAI 07 §7.11][openai-07-7-11] S |
 | `OAI/bootcamp/api-builder/31` | Production & Optimization: latency and cost optimization | Covered | [OpenAI 07 §7.1][openai-07-7-1] P; [OpenAI 11 §11.1][openai-11-11-1] S |
 | `OAI/bootcamp/api-builder/32` | Production & Optimization: observability, guardrails, and reliability | Covered | [OpenAI 07 §7.9][openai-07-7-9] S; [OpenAI 10 §10.2][openai-10-10-2] S; [OpenAI 11 §11.1][openai-11-11-1] S |
-| `OAI/bootcamp/api-builder/33` | (inferred) Fine-tuning and distillation: prepare the dataset, generate teacher outputs, train the s… | Planned | `openai-codex/16-models-migration-and-model-optimization` |
+| `OAI/bootcamp/api-builder/33` | (inferred) Fine-tuning and distillation: prepare the dataset, generate teacher outputs, train the s… | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
 
 **5.2 Codex Bootcamp**
 
@@ -2180,24 +2180,24 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/bootcamp/codex/3` | 101: steer work as it progresses | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
 | `OAI/bootcamp/codex/4` | 101: review real code changes before they are applied | Covered | [OpenAI 05 §5.12][openai-05-5-12] P |
 | `OAI/bootcamp/codex/5` | 101 (March 2026 version): set up Codex, navigate repositories, core concepts, and prompting patterns | Covered | [OpenAI 05 §5.1][openai-05-5-1] P |
-| `OAI/bootcamp/codex/6` | 201 Team workflows: shared context and repository guidance | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/bootcamp/codex/6` | 201 Team workflows: shared context and repository guidance | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/bootcamp/codex/7` | 201: approval and sandboxing defaults | Covered | [OpenAI 05 §5.4][openai-05-5-4] S |
 | `OAI/bootcamp/codex/8` | 201: MCP and tool connections | Covered | [OpenAI 05 §5.8][openai-05-5-8] S |
 | `OAI/bootcamp/codex/9` | 201: reusable skills | Covered | [OpenAI 05 §5.6][openai-05-5-6] S |
-| `OAI/bootcamp/codex/10` | 201: automations | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/bootcamp/codex/11` | 201: worktrees | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/bootcamp/codex/12` | 201: coordinating longer-running work and sharing context across a team | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/bootcamp/codex/13` | 301 Advanced automation: permissions and sandboxing | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/bootcamp/codex/10` | 201: automations | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/bootcamp/codex/11` | 201: worktrees | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/bootcamp/codex/12` | 201: coordinating longer-running work and sharing context across a team | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/bootcamp/codex/13` | 301 Advanced automation: permissions and sandboxing | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/bootcamp/codex/14` | 301: sub-agents | Covered | [OpenAI 05 §5.7][openai-05-5-7] S |
-| `OAI/bootcamp/codex/15` | 301: plan mode | Planned | `openai-codex/19-codex-for-teams` |
-| `OAI/bootcamp/codex/16` | 301: memory | Planned | `openai-codex/19-codex-for-teams` |
+| `OAI/bootcamp/codex/15` | 301: plan mode | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
+| `OAI/bootcamp/codex/16` | 301: memory | Planned | `openai-codex-solution-architect/19-codex-for-teams` |
 | `OAI/bootcamp/codex/17` | 301: writable roots and execution rules | Covered | [OpenAI 05 §5.4][openai-05-5-4] S |
 | `OAI/bootcamp/codex/18` | 301: Codex SDK | Covered | [OpenAI 05 §5.11][openai-05-5-11] S |
 | `OAI/bootcamp/codex/19` | 301: codex exec | Covered | [OpenAI 05 §5.9][openai-05-5-9] S |
 | `OAI/bootcamp/codex/20` | 301: integrating Codex into CI, security, and code-review workflows | Covered | [OpenAI 05 §5.10][openai-05-5-10] S |
-| `OAI/bootcamp/codex/21` | 301: engineering harnesses, reliable automation, and a scalable Codex architecture | Planned | `openai-codex/20-codex-automation-at-scale` |
-| `OAI/bootcamp/codex/22` | 102 (March 2026): using Codex to understand codebases, refactor systems, and ship features faster | Planned | `openai-codex/13-codex-builtin-tools` |
-| `OAI/bootcamp/codex/23` | 103 (March 2026): long-horizon tasks, workflow automation, and scaling engineering systems | Planned | `openai-codex/20-codex-automation-at-scale` |
+| `OAI/bootcamp/codex/21` | 301: engineering harnesses, reliable automation, and a scalable Codex architecture | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
+| `OAI/bootcamp/codex/22` | 102 (March 2026): using Codex to understand codebases, refactor systems, and ship features faster | Planned | `openai-codex-solution-architect/13-codex-builtin-tools` |
+| `OAI/bootcamp/codex/23` | 103 (March 2026): long-horizon tasks, workflow automation, and scaling engineering systems | Planned | `openai-codex-solution-architect/20-codex-automation-at-scale` |
 
 #### Developer learning tracks
 
@@ -2228,11 +2228,11 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 | `OAI/tracks/ai-app-development/21` | Ph3: the Moderations API (omni-moderation-latest, free) as a simple guardrail | Covered | [OpenAI 06 §6.11][openai-06-6-11] P |
 | `OAI/tracks/ai-app-development/22` | Phase 4, Scalability and maintenance | Covered | [OpenAI 07 §7.8][openai-07-7-8] S |
 | `OAI/tracks/ai-app-development/23` | Ph4: three performance levers (prompt, context or RAG, model or fine-tuning) | Covered | [OpenAI 07 §7.1][openai-07-7-1] S; [OpenAI 11 §11.1][openai-11-11-1] S |
-| `OAI/tracks/ai-app-development/24` | ⚠ Ph4: smaller fine-tuned models (distillation) for cost and latency | Planned | `openai-codex/16-models-migration-and-model-optimization` |
+| `OAI/tracks/ai-app-development/24` | ⚠ Ph4: smaller fine-tuned models (distillation) for cost and latency | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
 | `OAI/tracks/ai-app-development/25` | Ph4: prompt caching | Covered | [OpenAI 07 §7.7][openai-07-7-7] P; [OpenAI 11 §11.12][openai-11-11-12] S |
 | `OAI/tracks/ai-app-development/26` | Ph4: Batch API (50% discount, async only) and flex processing | Covered | [Capstone 03 §3.5][capstone-03-3-5] S; [OpenAI 07 §7.2][openai-07-7-2] P |
 | `OAI/tracks/ai-app-development/27` | Ph4: monitor usage and cost with the cost API | Covered | [OpenAI 07 §7.10][openai-07-7-10] P |
-| `OAI/tracks/ai-app-development/28` | Ph4: account set up for production: rate-limit usage tiers 1–5, billing limits, production best pra… | Covered | [OpenAI 07 §7.8][openai-07-7-8] P; [OpenAI 10 §10.2][openai-10-10-2] S |
+| `OAI/tracks/ai-app-development/28` | Ph4: account set up for production: rate-limit usage tiers (now named Build, Launch and Grow), billing limits, production best pra… | Covered | [OpenAI 07 §7.8][openai-07-7-8] P; [OpenAI 10 §10.2][openai-10-10-2] S |
 
 **6.2 Building agents**
 
@@ -2264,19 +2264,19 @@ Items marked *(inferred)* are mapped from a related bootcamp session or develope
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `OAI/tracks/model-optimization/1` | Choose the right optimization lever for the goal (which kind of fine-tuning) | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/2` | Distill models to reduce latency and cost while keeping quality | Planned | `openai-codex/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/1` | Choose the right optimization lever for the goal (which kind of fine-tuning) | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/2` | Distill models to reduce latency and cost while keeping quality | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
 | `OAI/tracks/model-optimization/3` | Use evals to monitor model performance and optimize | Covered | [OpenAI 06 §6.10][openai-06-6-10] S |
-| `OAI/tracks/model-optimization/4` | ⚠ Fine-tuning uses: domain adaptation, behavior customization, efficiency and reliability | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/5` | ⚠ Supervised fine-tuning (input to desired output; "show, don't tell"; shorter prompts or smaller m… | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/6` | ⚠ DPO (preferred vs non-preferred outputs; subjective tasks) | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/7` | ⚠ Reinforcement fine-tuning (reasoning models; graders as reward signal) | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/8` | ⚠ Vision fine-tuning (proprietary image understanding) | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/9` | ⚠ Distillation from teacher to student model, built into the platform alongside Evals | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/10` | ⚠ Optimization flow: collect inputs and outputs (stored by default in Responses), create an eval, t… | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/11` | ⚠ Graders API, for use with Evals and fine-tuning | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/12` | Distillation benefits: adapt to resource limits, iterate faster, keep latency stable | Planned | `openai-codex/16-models-migration-and-model-optimization` |
-| `OAI/tracks/model-optimization/13` | ⚠ Fine-tuning best practices: data quality and quantity, plus SFT and RFT parameters | Planned | `openai-codex/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/4` | ⚠ Fine-tuning uses: domain adaptation, behavior customization, efficiency and reliability | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/5` | ⚠ Supervised fine-tuning (input to desired output; "show, don't tell"; shorter prompts or smaller m… | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/6` | ⚠ DPO (preferred vs non-preferred outputs; subjective tasks) | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/7` | ⚠ Reinforcement fine-tuning (reasoning models; graders as reward signal) | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/8` | ⚠ Vision fine-tuning (proprietary image understanding) | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/9` | ⚠ Distillation from teacher to student model, built into the platform alongside Evals | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/10` | ⚠ Optimization flow: collect inputs and outputs (stored by default in Responses), create an eval, t… | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/11` | ⚠ Graders API, for use with Evals and fine-tuning | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/12` | Distillation benefits: adapt to resource limits, iterate faster, keep latency stable | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
+| `OAI/tracks/model-optimization/13` | ⚠ Fine-tuning best practices: data quality and quantity, plus SFT and RFT parameters | Planned | `openai-codex-solution-architect/16-models-migration-and-model-optimization` |
 
 ### Anthropic Academy courses (ACAD)
 
@@ -2292,12 +2292,12 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-certified-associate-foundations/LO2` | Write structured prompts using a repeatable component framework, decompose complex requests, and it… | Covered | [Claude 08 §8.11][claude-08-8-11] S |
 | `ACAD/claude-certified-associate-foundations/LO3` | Evaluate Claude's output for accuracy and completeness, identify hallucinations and bias, and know… | Covered | [Claude 09 §9.1][claude-09-9-1] S; [Claude 12 §12.10][claude-12-12-10] S |
 | `ACAD/claude-certified-associate-foundations/LO4` | Integrate Claude into team workflows by deciding which steps to delegate, and communicate its value… | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
-| `ACAD/claude-certified-associate-foundations/LO5` | Configure Claude Projects with instructions and knowledge sources, and maintain those configuration… | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/LO5` | Configure Claude Projects with instructions and knowledge sources, and maintain those configuration… | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `ACAD/claude-certified-associate-foundations/LO6` | Apply governance, data-sensitivity, and responsible-use judgments to everyday Claude work | Planned | `applied-ai-architect/11-responsible-ai-and-safety-controls` |
 | `ACAD/claude-certified-associate-foundations/LO7` | Diagnose underperforming prompts and outputs, trace them to a root cause, and optimize workflows so… | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `ACAD/claude-certified-associate-foundations/1/LO1` | Select the appropriate Claude entry point and feature set for a given professional task | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `ACAD/claude-certified-associate-foundations/1/LO2` | Differentiate Haiku, Sonnet, and Opus models by their capability characteristics and task fit | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/claude-certified-associate-foundations/1/LO3` | Match model selection to task requirements, including quality, speed, and volume trade-offs | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `ACAD/claude-certified-associate-foundations/1/LO1` | Select the appropriate Claude entry point and feature set for a given professional task | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/1/LO2` | Differentiate Haiku, Sonnet, and Opus models by their capability characteristics and task fit | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/claude-certified-associate-foundations/1/LO3` | Match model selection to task requirements, including quality, speed, and volume trade-offs | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `ACAD/claude-certified-associate-foundations/1/LO4` | Manage context limitations and use memory features to maintain continuity across sessions | Covered | [Claude 11 §11.7][claude-11-11-7] S |
 | `ACAD/claude-certified-associate-foundations/2/LO1` | Create effective prompts for business and technical tasks using a repeatable component structure | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | `ACAD/claude-certified-associate-foundations/2/LO2` | Apply task decomposition techniques to structure complex, multi-part requests Iterate prompts diagn… | Covered | [Claude 08 §8.11][claude-08-8-11] P |
@@ -2307,16 +2307,16 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-certified-associate-foundations/3/LO3` | Apply fact-checking and validation techniques | Covered | [Claude 12 §12.10][claude-12-12-10] S |
 | `ACAD/claude-certified-associate-foundations/3/LO4` | Determine when human review or additional verification is required | Covered | [Claude 09 §9.1][claude-09-9-1] S |
 | `ACAD/claude-certified-associate-foundations/3/LO5` | Edit, adapt, refine, and compare output for the intended audience | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
-| `ACAD/claude-certified-associate-foundations/3/LO6` | Select appropriate output formats and organize information for optimal results | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/3/LO6` | Select appropriate output formats and organize information for optimal results | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `ACAD/claude-certified-associate-foundations/4/LO1` | Apply Claude to analyze requirements and use cases | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `ACAD/claude-certified-associate-foundations/4/LO2` | Leverage Claude for research, planning, and process optimization | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `ACAD/claude-certified-associate-foundations/4/LO3` | Use Claude to support solution design, development, and iteration | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `ACAD/claude-certified-associate-foundations/4/LO4` | Integrate Claude into existing workflows to augment or redesign them | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | `ACAD/claude-certified-associate-foundations/4/LO5` | Communicate Claude's value and limitations to stakeholders accurately | Planned | `applied-ai-architect/18-stakeholder-communication-and-presales` |
-| `ACAD/claude-certified-associate-foundations/5/LO1` | Configure Claude Projects with instructions and knowledge sources | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `ACAD/claude-certified-associate-foundations/5/LO2` | Manage uploaded knowledge and connectors | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `ACAD/claude-certified-associate-foundations/5/LO3` | Create effective project-level instructions | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
-| `ACAD/claude-certified-associate-foundations/5/LO4` | Inform, maintain, and update configurations, knowledge sources, and instructions | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/5/LO1` | Configure Claude Projects with instructions and knowledge sources | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/5/LO2` | Manage uploaded knowledge and connectors | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/5/LO3` | Create effective project-level instructions | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
+| `ACAD/claude-certified-associate-foundations/5/LO4` | Inform, maintain, and update configurations, knowledge sources, and instructions | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | `ACAD/claude-certified-associate-foundations/6/LO1` | Identify appropriate and inappropriate use cases | Planned | `applied-ai-architect/11-responsible-ai-and-safety-controls` |
 | `ACAD/claude-certified-associate-foundations/6/LO2` | Apply data sensitivity, privacy, and regulatory considerations to Claude use | Planned | `applied-ai-architect/12-compliance-and-ai-governance` |
 | `ACAD/claude-certified-associate-foundations/6/LO3` | Follow organizational AI policies and governance standards | Planned | `applied-ai-architect/12-compliance-and-ai-governance` |
@@ -2327,11 +2327,11 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /5 | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| /1, /5 | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | /2, /3, /7 | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | /4 | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
 | /6 | Planned | `applied-ai-architect/11-responsible-ai-and-safety-controls` |
-| /8 | Planned | `anthropic-claude/exam-prep/ccao-f` |
+| /8 | Planned | `anthropic-claude-solution-architect/exam-prep/ccao-f` |
 
 #### Claude Certified Developer - Foundations Prep Course (`claude-certified-developer-foundations`)
 
@@ -2343,27 +2343,27 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-certified-developer-foundations/LO2` | Write production-ready prompts using system prompts, XML, few-shot, and constraints, and diagnose w… | Covered | [Claude 06 §6.10][claude-06-6-10] P |
 | `ACAD/claude-certified-developer-foundations/LO3` | Define and implement tool schemas, construct the tool-use loop, and manage extended thinking across… | Covered | [Claude 02 §2.2][claude-02-2-2] P |
 | `ACAD/claude-certified-developer-foundations/LO4` | Build a production agent with the right orchestration, memory scope, and human-in-the-loop checkpoi… | Covered | [Claude 09 §9.5][claude-09-9-5] S |
-| `ACAD/claude-certified-developer-foundations/LO5` | Run Claude Code under a permission model, give it durable project context, package workflows as Ski… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-certified-developer-foundations/LO5` | Run Claude Code under a permission model, give it durable project context, package workflows as Ski… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `ACAD/claude-certified-developer-foundations/LO6` | Build eval suites that define "done," create test and tracing layers that catch regressions, and ke… | Covered | [Claude 10 §10.8][claude-10-10-8] S |
 | `ACAD/claude-certified-developer-foundations/LO7` | Secure an integration against prompt injection, untrusted input, and exposed secrets so a deploymen… | Planned | `applied-ai-architect/10-llm-application-security` |
 | `ACAD/claude-certified-developer-foundations/LO8` | Package a working build into a reusable accelerator, choose where a workload runs across platforms,… | Planned | `applied-ai-architect/19-poc-to-production-delivery-and-handoff` |
 | `ACAD/claude-certified-developer-foundations/1/LO1` | Explain what a token is, how the context window works as a fixed budget, why sampling makes outputs… | Covered | [Claude 01 §1.5][claude-01-1-5] P; [Claude 11 §11.8][claude-11-11-8] S |
-| `ACAD/claude-certified-developer-foundations/1/LO2` | Describe the Claude model family and its capability tiers, and distinguish choosing a model from en… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `ACAD/claude-certified-developer-foundations/1/LO2` | Describe the Claude model family and its capability tiers, and distinguish choosing a model from en… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `ACAD/claude-certified-developer-foundations/1/LO3` | Choose between zero-shot, one-shot, and multi-shot prompting, and weigh the cost and quality trade-… | Covered | [Claude 06 §6.10][claude-06-6-10] P |
 | `ACAD/claude-certified-developer-foundations/1/LO4` | Describe how a developer accesses Claude: SDK versus raw REST, synchronous versus streaming respons… | Covered | [Claude 07 §7.1][claude-07-7-1] S |
 | `ACAD/claude-certified-developer-foundations/2/LO1` | Write production-ready prompts using system prompts, XML tags, few-shot examples, and output constr… | Covered | [Claude 06 §6.10][claude-06-6-10] P |
-| `ACAD/claude-certified-developer-foundations/2/LO2` | Decide when to enable extended thinking, set a thinking budget, and handle thinking blocks correctl… | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `ACAD/claude-certified-developer-foundations/2/LO2` | Decide when to enable extended thinking, set a thinking budget, and handle thinking blocks correctl… | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `ACAD/claude-certified-developer-foundations/2/LO3` | Define and implement a tool schema that Claude selects correctly, construct the tool-use loop, hand… | Covered | [Claude 02 §2.2][claude-02-2-2] P |
-| `ACAD/claude-certified-developer-foundations/2/LO4` | Consume a streamed response, assemble streamed events into complete content blocks, and recover cle… | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `ACAD/claude-certified-developer-foundations/2/LO4` | Consume a streamed response, assemble streamed events into complete content blocks, and recover cle… | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `ACAD/claude-certified-developer-foundations/2/LO5` | Apply context engineering techniques including managing the context window, compacting, clearing hi… | Covered | [Claude 11 §11.5][claude-11-11-5] P |
 | `ACAD/claude-certified-developer-foundations/2/LO6` | Build a production agent by choosing between workflow and agent patterns, wiring tools and context… | Covered | [Claude 08 §8.7][claude-08-8-7] P; [Claude 09 §9.4][claude-09-9-4] S |
 | `ACAD/claude-certified-developer-foundations/2/LO7` | Manage agent memory across sessions using persistent storage patterns and choosing the right memory… | Covered | [Claude 11 §11.11][claude-11-11-11] S |
 | `ACAD/claude-certified-developer-foundations/2/LO8` | Understand sending images and PDFs to Claude using the correct message block structure, apply the F… | Covered | [Claude 07 §7.1][claude-07-7-1] P |
-| `ACAD/claude-certified-developer-foundations/3/LO1` | Run Claude Code through the explore, plan, and code loop, and select a permission mode that matches… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-certified-developer-foundations/3/LO1` | Run Claude Code through the explore, plan, and code loop, and select a permission mode that matches… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `ACAD/claude-certified-developer-foundations/3/LO2` | Read AI-generated code, review output with calibrated trust, and place a human review gate where th… | Covered | [Claude 09 §9.5][claude-09-9-5] S |
 | `ACAD/claude-certified-developer-foundations/3/LO3` | Give Claude Code durable project context using CLAUDE.md, rules instruction files, hooks, and subag… | Covered | [Claude 05 §5.1][claude-05-5-1] S |
-| `ACAD/claude-certified-developer-foundations/3/LO4` | Package a workflow as Skills, custom commands, and a plugin, authoring a Skill once that runs the s… | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
-| `ACAD/claude-certified-developer-foundations/3/LO5` | Build an MCP server that makes tools, resources, and prompts available to Claude, select the transp… | Planned | `anthropic-claude/18-mcp-in-production` |
+| `ACAD/claude-certified-developer-foundations/3/LO4` | Package a workflow as Skills, custom commands, and a plugin, authoring a Skill once that runs the s… | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
+| `ACAD/claude-certified-developer-foundations/3/LO5` | Build an MCP server that makes tools, resources, and prompts available to Claude, select the transp… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 | `ACAD/claude-certified-developer-foundations/3/LO6` | Connect Claude to enterprise systems, authenticate those connections using patterns a regulated cus… | Planned | `applied-ai-architect/13-enterprise-integration-and-identity` |
 | `ACAD/claude-certified-developer-foundations/4/LO1` | Write an eval suite that defines what "done" means for a Claude feature before you deploy it, pick… | Planned | `applied-ai-architect/08-evaluation-design` |
 | `ACAD/claude-certified-developer-foundations/4/LO2` | Build a test and tracing layer that catches regressions at the unit, functional, integration, and e… | Planned | `applied-ai-architect/09-experimentation-and-release-gates` |
@@ -2379,8 +2379,8 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
 | /1 | Covered | [Claude 01][claude-01] |
-| /2 | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
-| /3 | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| /2 | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
+| /3 | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | /4 | Planned | `applied-ai-architect/08-evaluation-design` |
 | /5 | Planned | `applied-ai-architect/19-poc-to-production-delivery-and-handoff` |
 
@@ -2396,11 +2396,11 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-certified-architect-professional/LO4` | Build evaluations as acceptance criteria and use them as the gate before any model or architecture… | Planned | `applied-ai-architect/09-experimentation-and-release-gates` |
 | `ACAD/claude-certified-architect-professional/LO5` | Route decisions to the right reviewer based on confidence, reversibility, and cost, and map each co… | Covered | [Claude 09 §9.5][claude-09-9-5] S |
 | `ACAD/claude-certified-architect-professional/LO6` | Run structured discovery with non-technical stakeholders, present architectural trade-offs they can… | Planned | `applied-ai-architect/18-stakeholder-communication-and-presales` |
-| `ACAD/claude-certified-architect-professional/LO7` | Enable a team to adopt and operate a live Claude system, from shared configuration and rollout to d… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-certified-architect-professional/LO7` | Enable a team to adopt and operate a live Claude system, from shared configuration and rollout to d… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `ACAD/claude-certified-architect-professional/1/LO1` | Break down a stakeholder's request into what Claude does, what existing systems do, and what humans… | Covered | [Claude 09 Why this matters][claude-09-why-this-matters] S |
 | `ACAD/claude-certified-architect-professional/1/LO2` | Choose between an augmented call, a workflow, and an agent by naming what each choice costs | Covered | [Claude 08 §8.7][claude-08-8-7] P |
 | `ACAD/claude-certified-architect-professional/1/LO3` | Pick a reference architecture pattern for the problem shape in front of you and recognize when retr… | Planned | `applied-ai-architect/07-retrieval-strategy-and-knowledge-operations` |
-| `ACAD/claude-certified-architect-professional/1/LO4` | Make defensible model, context-window, and context-strategy decisions, and use evaluations as the g… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `ACAD/claude-certified-architect-professional/1/LO4` | Make defensible model, context-window, and context-strategy decisions, and use evaluations as the g… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | `ACAD/claude-certified-architect-professional/1/LO5` | Know where each platform entry point fits (Claude.ai, the API, an SDK, Claude Code, or an MCP serve… | Planned | `applied-ai-architect/04-solution-architecture-patterns` |
 | `ACAD/claude-certified-architect-professional/1/LO6` | Distinguish between the Claude entry points a user sees, the build-time interfaces an engineer code… | Planned | `applied-ai-architect/14-cloud-deployment-and-platform-choice` |
 | `ACAD/claude-certified-architect-professional/2/LO1` | Define success criteria and build an eval suite before writing the first line of production code, d… | Planned | `applied-ai-architect/08-evaluation-design` |
@@ -2418,7 +2418,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-certified-architect-professional/4/LO3` | Build and operate a stakeholder feedback loop across the deployment lifecycle, naming what triggers… | Planned | `applied-ai-architect/19-poc-to-production-delivery-and-handoff` |
 | `ACAD/claude-certified-architect-professional/4/LO4` | Lead the Architect's role in a partner go-to-market motion through discovery, a scenario-based demo… | Planned | `applied-ai-architect/18-stakeholder-communication-and-presales` |
 | `ACAD/claude-certified-architect-professional/4/LO5` | Select the deployment entry point and cross-platform strategy for a multi-platform production syste… | Covered | [Claude 07 §7.11][claude-07-7-11] S |
-| `ACAD/claude-certified-architect-professional/5/LO1` | Configure Claude tooling and environments for a team, including the shared configuration, the rollo… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-certified-architect-professional/5/LO1` | Configure Claude tooling and environments for a team, including the shared configuration, the rollo… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `ACAD/claude-certified-architect-professional/5/LO2` | Improve developer workflows with AI tooling and define the review discipline that keeps AI-generate… | Covered | [Claude 08 §8.4][claude-08-8-4] S |
 | `ACAD/claude-certified-architect-professional/5/LO3` | Support debugging and operational issue resolution by connecting symptoms to architecture causes an… | Planned | `applied-ai-architect/16-observability-and-operations` |
 
@@ -2428,7 +2428,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /2 | Planned | `applied-ai-architect/19-poc-to-production-delivery-and-handoff` |
 | /3 | Planned | `applied-ai-architect/11-responsible-ai-and-safety-controls` |
 | /4 | Planned | `applied-ai-architect/18-stakeholder-communication-and-presales` |
-| /5 | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| /5 | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 #### Claude Certified Architect - Foundations Prep Courses (`ccar-f-prep`)
 
@@ -2452,7 +2452,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /4, /5, /6, /7, /8, /9, /12, /13, /14 | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| /1, /2, /4, /5, /6, /7, /8, /9, /12, /13, /14 | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | /3 | Planned | `applied-ai-architect/01-ai-fluency-prompting-and-output-validation` |
 | /10 | Covered | [Claude 12 §12.9][claude-12-12-9] |
 | /11 | Planned | `applied-ai-architect/02-workflow-design-and-delegation` |
@@ -2482,15 +2482,15 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 |---|---|---|
 | /1 | Covered | [Claude 01 §1.1][claude-01-1-1] |
 | /2 | Covered | [Claude 01 Prerequisites][claude-01-prerequisites] |
-| /3 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /3 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | /4 | Covered | [Claude 03 §3.1][claude-03-3-1] |
 | /5 | Covered | [Claude 02 §2.1][claude-02-2-1] |
-| /6 | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| /6 | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | /7 | Covered | [Claude 02 §2.7][claude-02-2-7] |
-| /8 | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
+| /8 | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
 | /9 | Covered | [Claude 04 §4.1][claude-04-4-1] |
 | /10 | Covered | [Claude 11 §11.8][claude-11-11-8] |
-| /11, /12 | Planned | `anthropic-claude/21-managed-agents-memory-and-frameworks` |
+| /11, /12 | Planned | `anthropic-claude-solution-architect/21-managed-agents-memory-and-frameworks` |
 | /13 | Covered | [Claude 05 §5.12][claude-05-5-12] |
 | /14 | Covered | [Anthropic exam prep Course checkpoints][anthropic-exam-prep-course-checkpoints] |
 
@@ -2516,14 +2516,14 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
 | /1, /11, /84, /85 | Covered | [Anthropic exam prep Course checkpoints][anthropic-exam-prep-course-checkpoints] |
-| /2, /55, /56, /57 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /2, /55, /56, /57 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | /3, /5 | Covered | [Claude 01 §1.1][claude-01-1-1] |
 | /4 | Covered | [Claude 01 Prerequisites][claude-01-prerequisites] |
 | /6 | Covered | [Claude 01 §1.2][claude-01-1-2] |
 | /7, /9 | Covered | [Claude 01][claude-01] |
 | /8 | Covered | [Claude 01 §1.4][claude-01-1-4] |
 | /10 | Covered | [Claude 01 Sampling and non-determinism][claude-01-sampling-and-non-determinism] |
-| /12, /40, /51 | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| /12, /40, /51 | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | /13 | Covered | [Claude 02 §2.4][claude-02-2-4] |
 | /14, /32 | Covered | [Claude 02][claude-02] |
 | /15 | Covered | [Claude 01 Self-check][claude-01-self-check] |
@@ -2538,7 +2538,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /42 | Covered | [Claude 02 Server tools: what changes in th…][claude-02-server-tools-what-changes-in-t] |
 | /43 | Covered | [Claude 02 Self-check][claude-02-self-check] |
 | /44, /45, /46, /47, /48, /49, /50 | Planned | `applied-ai-architect/06-rag-pipelines` |
-| /52, /53, /58, /59 | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
+| /52, /53, /58, /59 | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
 | /54 | Covered | [Claude 12 §12.7][claude-12-12-7] |
 | /60, /63 | Covered | [Claude 04 §4.1][claude-04-4-1] |
 | /61, /64, /65 | Covered | [Claude 04 §4.2][claude-04-4-2] |
@@ -2571,17 +2571,17 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-code-101/LO5` | Follow the Explore → Plan → Code → Commit workflow for any feature or task | Covered | [Claude 05 §5.12][claude-05-5-12] P |
 | `ACAD/claude-code-101/LO6` | Manage your context window with /compact, /clear, and /context to stay productive | Covered | [Claude 05 §5.7][claude-05-5-7] P; [Claude 11 §11.4][claude-11-11-4] S |
 | `ACAD/claude-code-101/LO7` | Create and maintain a CLAUDE.md file to give Claude persistent project memory | Covered | [Claude 05 §5.1][claude-05-5-1] P |
-| `ACAD/claude-code-101/LO8` | Build custom subagents to delegate tasks and keep your main context clean | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-code-101/LO8` | Build custom subagents to delegate tasks and keep your main context clean | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | `ACAD/claude-code-101/LO9` | Connect external tools and data sources using MCP servers | Covered | [Claude 04 §4.3][claude-04-4-3] P |
-| `ACAD/claude-code-101/LO10` | Write hooks for deterministic control over formatting, command blocking, and notifications | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/claude-code-101/LO10` | Write hooks for deterministic control over formatting, command blocking, and notifications | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
 | /1, /2, /3, /4, /5 | Covered | [Claude 05 §5.12][claude-05-5-12] |
 | /6 | Covered | [Claude 05 §5.7][claude-05-5-7] |
-| /7 | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| /7 | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 | /8 | Covered | [Claude 05 §5.1][claude-05-5-1] |
-| /9, /12 | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| /9, /12 | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | /10 | Covered | [Claude 05 §5.4][claude-05-5-4] |
 | /11 | Covered | [Claude 04 §4.3][claude-04-4-3] |
 | /13 | Covered | [Claude 05 Self-check][claude-05-self-check] |
@@ -2593,15 +2593,15 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `ACAD/claude-code-in-action/LO1` | Steer the Work: scope work with plan mode, direct compaction so summaries keep what matters, use th… | Covered | [Claude 11 §11.9][claude-11-11-9] S |
-| `ACAD/claude-code-in-action/LO2` | Configure Claude: write a lean CLAUDE.md Claude actually follows, package repeated procedures as sk… | Planned | `anthropic-claude/19-claude-code-for-teams` |
-| `ACAD/claude-code-in-action/LO3` | Automate Repeat Work: schedule prompts as routines on Anthropic infrastructure, drop to headless mo… | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
-| `ACAD/claude-code-in-action/LO4` | Verify and Share: verify unsupervised runs in proportion to how little you watched them, gate turns… | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `ACAD/claude-code-in-action/LO2` | Configure Claude: write a lean CLAUDE.md Claude actually follows, package repeated procedures as sk… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
+| `ACAD/claude-code-in-action/LO3` | Automate Repeat Work: schedule prompts as routines on Anthropic infrastructure, drop to headless mo… | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
+| `ACAD/claude-code-in-action/LO4` | Verify and Share: verify unsupervised runs in proportion to how little you watched them, gate turns… | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /3, /4, /5, /9, /10 | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| /1, /3, /4, /5, /9, /10 | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 | /2 | Covered | [Claude 05 §5.1][claude-05-5-1] |
-| /6, /7, /8 | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| /6, /7, /8 | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 
 #### Introduction to agent skills (`introduction-to-agent-skills`)
 
@@ -2609,7 +2609,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /3, /4, /5, /6 | Planned | `anthropic-claude/17-agent-skills-and-customization-choices` |
+| /1, /2, /3, /4, /5, /6 | Planned | `anthropic-claude-solution-architect/17-agent-skills-and-customization-choices` |
 
 #### Introduction to subagents (`introduction-to-subagents`)
 
@@ -2618,13 +2618,13 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | `ACAD/introduction-to-subagents/LO1` | How sub-agents work — what happens when Claude Code spins up a separate context window, how inputs… | Covered | [Claude 11 §11.5][claude-11-11-5] S |
-| `ACAD/introduction-to-subagents/LO2` | Creating custom sub-agents — using the /agents command to build sub-agents tailored to your workflo… | Planned | `anthropic-claude/19-claude-code-for-teams` |
-| `ACAD/introduction-to-subagents/LO3` | Designing effective sub-agents — patterns that make sub-agents reliable, including structured outpu… | Planned | `anthropic-claude/19-claude-code-for-teams` |
-| `ACAD/introduction-to-subagents/LO4` | When to use them (and when not to) — practical guidance on where sub-agents help the most and the c… | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| `ACAD/introduction-to-subagents/LO2` | Creating custom sub-agents — using the /agents command to build sub-agents tailored to your workflo… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
+| `ACAD/introduction-to-subagents/LO3` | Designing effective sub-agents — patterns that make sub-agents reliable, including structured outpu… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
+| `ACAD/introduction-to-subagents/LO4` | When to use them (and when not to) — practical guidance on where sub-agents help the most and the c… | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /3, /4 | Planned | `anthropic-claude/19-claude-code-for-teams` |
+| /1, /2, /3, /4 | Planned | `anthropic-claude-solution-architect/19-claude-code-for-teams` |
 
 #### Introduction to Model Context Protocol (`introduction-to-model-context-protocol`)
 
@@ -2663,22 +2663,22 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `ACAD/model-context-protocol-advanced-topics/LO1` | Sampling implementation - Understand how MCP servers can request language model calls through conne… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO2` | Progress and logging notifications - Learn to implement real-time feedback systems using context ob… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO3` | Roots-based file access - Explore permission systems that grant MCP servers access to specific dire… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO4` | JSON message architecture - Examine the complete MCP message specification, distinguishing between… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO5` | Stdio transport mechanisms - Understand how MCP clients and servers communicate through standard in… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO6` | StreamableHTTP transport implementation - Learn how Server-Sent Events (SSE) enable server-to-clien… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO7` | HTTP transport limitations - Discover how configuration flags affect functionality, particularly re… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO8` | Production scaling considerations - Understand when to use stateless HTTP for horizontal scaling wi… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO9` | Transport selection criteria - Learn to choose appropriate transport methods based on deployment re… | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO10` | Experience with Python development and async programming patterns | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO11` | Familiarity with JSON message formats and HTTP protocols | Planned | `anthropic-claude/18-mcp-in-production` |
-| `ACAD/model-context-protocol-advanced-topics/LO12` | Basic knowledge of Server-Sent Events (SSE) | Planned | `anthropic-claude/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO1` | Sampling implementation - Understand how MCP servers can request language model calls through conne… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO2` | Progress and logging notifications - Learn to implement real-time feedback systems using context ob… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO3` | Roots-based file access - Explore permission systems that grant MCP servers access to specific dire… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO4` | JSON message architecture - Examine the complete MCP message specification, distinguishing between… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO5` | Stdio transport mechanisms - Understand how MCP clients and servers communicate through standard in… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO6` | StreamableHTTP transport implementation - Learn how Server-Sent Events (SSE) enable server-to-clien… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO7` | HTTP transport limitations - Discover how configuration flags affect functionality, particularly re… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO8` | Production scaling considerations - Understand when to use stateless HTTP for horizontal scaling wi… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO9` | Transport selection criteria - Learn to choose appropriate transport methods based on deployment re… | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO10` | Experience with Python development and async programming patterns | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO11` | Familiarity with JSON message formats and HTTP protocols | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
+| `ACAD/model-context-protocol-advanced-topics/LO12` | Basic knowledge of Server-Sent Events (SSE) | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /3, /4, /5, /6, /7, /8, /9, /10, /11, /12, /13, /14, /15 | Planned | `anthropic-claude/18-mcp-in-production` |
+| /1, /2, /3, /4, /5, /6, /7, /8, /9, /10, /11, /12, /13, /14, /15 | Planned | `anthropic-claude-solution-architect/18-mcp-in-production` |
 
 #### Claude with Amazon Bedrock (`claude-in-amazon-bedrock`)
 
@@ -2690,23 +2690,23 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | `ACAD/claude-in-amazon-bedrock/LO2` | Build and evaluate prompts using structured approaches | Planned | `applied-ai-architect/08-evaluation-design` |
 | `ACAD/claude-in-amazon-bedrock/LO3` | Design and integrate custom tools using JSON Schema for function calling and batch processing | Covered | [Claude 02 §2.2][claude-02-2-2] P; [Claude 07 §7.2][claude-07-7-2] S |
 | `ACAD/claude-in-amazon-bedrock/LO4` | Develop RAG pipelines with text chunking, embeddings, BM25 search, and contextual retrieval techniq… | Planned | `applied-ai-architect/06-rag-pipelines` |
-| `ACAD/claude-in-amazon-bedrock/LO5` | Configure and optimize Claude's advanced features including extended thinking, vision capabilities,… | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
-| `ACAD/claude-in-amazon-bedrock/LO6` | Leverage Claude Code for automated debugging and task execution | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| `ACAD/claude-in-amazon-bedrock/LO5` | Configure and optimize Claude's advanced features including extended thinking, vision capabilities,… | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
+| `ACAD/claude-in-amazon-bedrock/LO6` | Leverage Claude Code for automated debugging and task execution | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 | `ACAD/claude-in-amazon-bedrock/LO7` | Implement Model Context Protocol (MCP) for defining tools, resources, and prompts in client applica… | Covered | [Claude 04 §4.1][claude-04-4-1] P |
-| `ACAD/claude-in-amazon-bedrock/LO8` | Optimize inference through streaming, temperature control, and structured data extraction | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `ACAD/claude-in-amazon-bedrock/LO8` | Optimize inference through streaming, temperature control, and structured data extraction | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `ACAD/claude-in-amazon-bedrock/LO9` | Build evaluation frameworks for prompts using model-based and code-based grading approaches | Planned | `applied-ai-architect/08-evaluation-design` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
 | /1, /82, /83 | Covered | [Anthropic exam prep Course checkpoints][anthropic-exam-prep-course-checkpoints] |
-| /2, /57, /58, /59 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /2, /57, /58, /59 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | /3 | Planned | `applied-ai-architect/14-cloud-deployment-and-platform-choice` |
 | /4, /11 | Covered | [Claude 01 §1.1][claude-01-1-1] |
 | /5 | Covered | [Claude 01 §1.2][claude-01-1-2] |
 | /6, /8 | Covered | [Claude 01][claude-01] |
 | /7 | Covered | [Claude 01 §1.4][claude-01-1-4] |
 | /9 | Covered | [Claude 01 Sampling and non-determinism][claude-01-sampling-and-non-determinism] |
-| /10, /53 | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| /10, /53 | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | /12, /39, /40 | Covered | [Claude 02 §2.4][claude-02-2-4] |
 | /13, /80 | Covered | [Claude 02][claude-02] |
 | /14 | Covered | [Claude 01 Self-check][claude-01-self-check] |
@@ -2721,7 +2721,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /41, /79 | Covered | [Claude 02 Anthropic-schema client tools in…][claude-02-anthropic-schema-client-tools-] |
 | /42 | Covered | [Claude 02 Self-check][claude-02-self-check] |
 | /43, /44, /45, /46, /47, /48, /49, /50, /51, /52 | Planned | `applied-ai-architect/06-rag-pipelines` |
-| /54, /55, /60 | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
+| /54, /55, /60 | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
 | /56 | Covered | [Claude 12 §12.7][claude-12-12-7] |
 | /61, /64 | Covered | [Claude 04 §4.1][claude-04-4-1] |
 | /62, /65, /66 | Covered | [Claude 04 §4.2][claude-04-4-2] |
@@ -2735,7 +2735,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /74 | Covered | [Claude 05 §5.12][claude-05-5-12] |
 | /75 | Covered | [Claude 05 §5.1][claude-05-5-1] |
 | /76 | Covered | [Claude 04 §4.3][claude-04-4-3] |
-| /77, /78 | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| /77, /78 | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 
 #### Claude on Google Cloud (`claude-with-google-vertex`)
 
@@ -2757,14 +2757,14 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
 | /1, /11, /92, /93 | Covered | [Anthropic exam prep Course checkpoints][anthropic-exam-prep-course-checkpoints] |
-| /2, /60, /61, /62 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /2, /60, /61, /62 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | /3, /4 | Planned | `applied-ai-architect/14-cloud-deployment-and-platform-choice` |
 | /5, /13 | Covered | [Claude 01 §1.1][claude-01-1-1] |
 | /6 | Covered | [Claude 01 §1.2][claude-01-1-2] |
 | /7, /9 | Covered | [Claude 01][claude-01] |
 | /8 | Covered | [Claude 01 §1.4][claude-01-1-4] |
 | /10 | Covered | [Claude 01 Sampling and non-determinism][claude-01-sampling-and-non-determinism] |
-| /12, /56 | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| /12, /56 | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | /14, /42 | Covered | [Claude 02 §2.4][claude-02-2-4] |
 | /15, /33, /83 | Covered | [Claude 02][claude-02] |
 | /16 | Covered | [Claude 01 Self-check][claude-01-self-check] |
@@ -2780,7 +2780,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /44 | Covered | [Claude 02 Server tools: what changes in th…][claude-02-server-tools-what-changes-in-t] |
 | /45 | Covered | [Claude 02 Self-check][claude-02-self-check] |
 | /46, /47, /48, /49, /50, /51, /52, /53, /54, /55 | Planned | `applied-ai-architect/06-rag-pipelines` |
-| /57, /58, /63 | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
+| /57, /58, /63 | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
 | /59 | Covered | [Claude 12 §12.7][claude-12-12-7] |
 | /64, /67 | Covered | [Claude 04 §4.1][claude-04-4-1] |
 | /65, /68, /69 | Covered | [Claude 04 §4.2][claude-04-4-2] |
@@ -2793,7 +2793,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /76, /77 | Covered | [Claude 05 §5.12][claude-05-5-12] |
 | /78 | Covered | [Claude 05 §5.1][claude-05-5-1] |
 | /79 | Covered | [Claude 04 §4.3][claude-04-4-3] |
-| /80, /81 | Planned | `anthropic-claude/20-claude-code-automation-at-scale` |
+| /80, /81 | Planned | `anthropic-claude-solution-architect/20-claude-code-automation-at-scale` |
 | /84, /85, /87 | Covered | [Claude 08 §8.6][claude-08-8-6] |
 | /86 | Covered | [Claude 08 §8.1][claude-08-8-1] |
 | /88, /89 | Covered | [Claude 03][claude-03] |
@@ -2806,7 +2806,7 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /3, /4, /5, /6, /7, /8, /9, /10, /11, /12, /13, /14, /15 | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| /1, /2, /3, /4, /5, /6, /7, /8, /9, /10, /11, /12, /13, /14, /15 | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 
 #### Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout (`deploying-claude-enterprise-with-confidence`)
 
@@ -2889,9 +2889,9 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 | /1, /8 | Covered | [Anthropic exam prep Courses each certification recom…][anthropic-exam-prep-courses-each-certifi] |
 | /2 | Planned | `applied-ai-architect/04-solution-architecture-patterns` |
 | /3 | Planned | `applied-ai-architect/05-model-strategy-and-customization` |
-| /4 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /4 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 | /5 | Planned | `applied-ai-architect/17-enterprise-rollout-and-adoption` |
-| /6 | Planned | `anthropic-claude/22-claude-apps-projects-and-cowork` |
+| /6 | Planned | `anthropic-claude-solution-architect/22-claude-apps-projects-and-cowork` |
 | /7 | Covered | [Claude 03][claude-03] |
 
 #### Working with Claude Fable 5.1 (`working-with-claude-fable-51`)
@@ -2900,16 +2900,16 @@ Course and module learning outcomes (`LO`) are listed one by one. Lessons and mo
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `ACAD/working-with-claude-fable-51/LO1` | Explain what Claude Fable 5.1 is and what it changes for a client, in two sentences, and what it do… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/working-with-claude-fable-51/LO2` | Place any workload in the lineup with three questions, and say why matching model to task beats def… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/working-with-claude-fable-51/LO3` | Walk a client through what changes when a build moves onto the Fable tier, and which evals to run b… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/working-with-claude-fable-51/LO4` | Run a cross-model check against success criteria you wrote first, and recommend the model a workloa… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/working-with-claude-fable-51/LO5` | Turn Fable 5.1's capabilities into five client workstreams, and reopen three conversations that sta… | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
-| `ACAD/working-with-claude-fable-51/LO6` | Repeat the cross-model check before every new workload and at every model launch | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO1` | Explain what Claude Fable 5.1 is and what it changes for a client, in two sentences, and what it do… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO2` | Place any workload in the lineup with three questions, and say why matching model to task beats def… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO3` | Walk a client through what changes when a build moves onto the Fable tier, and which evals to run b… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO4` | Run a cross-model check against success criteria you wrote first, and recommend the model a workloa… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO5` | Turn Fable 5.1's capabilities into five client workstreams, and reopen three conversations that sta… | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
+| `ACAD/working-with-claude-fable-51/LO6` | Repeat the cross-model check before every new workload and at every model launch | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 | Lessons / modules | Status | Where (first page listing them) |
 |---|---|---|
-| /1, /2, /3, /4, /5, /6, /7, /8, /9 | Planned | `anthropic-claude/16-models-prompt-caching-and-cost` |
+| /1, /2, /3, /4, /5, /6, /7, /8, /9 | Planned | `anthropic-claude-solution-architect/16-models-prompt-caching-and-cost` |
 
 #### AI Fluency for pK-12 Educators (learning path) (`ai-fluency-for-pk-12-educators`)
 
@@ -2989,7 +2989,7 @@ From the repo's role competency matrix (public Anthropic and OpenAI job postings
 | `ROLE/AGENT/7` | Claude agent stack (Agent SDK, Agent Skills, Claude Code config): Build with Claude Agent SDK, Agen… | Covered | [Claude 03 §3.5][claude-03-3-5] S; [Claude 09 §9.5][claude-09-9-5] S; [Claude 13 §13.9][claude-13-13-9] S; [Capstone 01][capstone-01] S; [Capstone 02][capstone-02] S; [Capstone 04 §4.1][capstone-04-4-1] S |
 | `ROLE/AGENT/8` | OpenAI agent stack (Codex, ChatGPT apps/plugins, OpenAI API agents): Build agentic solutions with O… | Covered | [Capstone 01][capstone-01] S; [Capstone 02][capstone-02] S; [Capstone 04 §4.1][capstone-04-4-1] S; [OpenAI 03 §3.1][openai-03-3-1] S; [OpenAI 05 §5.1][openai-05-5-1] S; [OpenAI 08 §8.7][openai-08-8-7] S |
 | `ROLE/AGENT/9` | Cloud-native agent runtimes: Bedrock AgentCore/Strands, Foundry Agent Service, Gemini Enterprise Ag… | Planned | `applied-ai-architect/14-cloud-deployment-and-platform-choice` |
-| `ROLE/AGENT/10` | LLM / agent framework fluency: Working knowledge of common LLM, agent and retrieval frameworks and… | Planned | `anthropic-claude/21-managed-agents-memory-and-frameworks` |
+| `ROLE/AGENT/10` | LLM / agent framework fluency: Working knowledge of common LLM, agent and retrieval frameworks and… | Planned | `anthropic-claude-solution-architect/21-managed-agents-memory-and-frameworks` |
 | `ROLE/AGENT/11` | Computer use, browser & sandboxed execution: Agents that operate browsers/GUIs or execute code in s… | Covered | [OpenAI 04 §4.4][openai-04-4-4] P |
 
 #### RAG — RAG, retrieval, embeddings & vector DBs
@@ -3057,7 +3057,7 @@ From the repo's role competency matrix (public Anthropic and OpenAI job postings
 | `ROLE/COST/3` | Batch processing: Use batch/async inference for non-interactive workloads. | Covered | [Claude 07][claude-07] P; [Capstone 03 §3.5][capstone-03-3-5] S; [OpenAI 07 §7.2][openai-07-7-2] P |
 | `ROLE/COST/4` | Model routing, cascading & tiering: Route by complexity to smaller/faster models; cascade/fallback… | Covered | [Claude 07 §7.9][claude-07-7-9] S; [Claude 08 §8.6][claude-08-8-6] S; [OpenAI 07 §7.6][openai-07-7-6] P; [OpenAI 08 §8.3][openai-08-8-3] S |
 | `ROLE/COST/5` | Token efficiency & budgeting: Token estimation, context pruning/compaction, output limits, token bu… | Covered | [Claude 07 §7.7][claude-07-7-7] S; [Claude 11 §11.8][claude-11-11-8] S; [OpenAI 07 §7.1][openai-07-7-1] P; [OpenAI 11 §11.1][openai-11-11-1] P |
-| `ROLE/COST/6` | Streaming & perceived-latency UX: Streaming responses (SSE/WebSockets) and UX patterns for long gen… | Planned | `anthropic-claude/14-streaming-thinking-and-resilient-clients` |
+| `ROLE/COST/6` | Streaming & perceived-latency UX: Streaming responses (SSE/WebSockets) and UX patterns for long gen… | Planned | `anthropic-claude-solution-architect/14-streaming-thinking-and-resilient-clients` |
 | `ROLE/COST/7` | Throughput & scaling at production volume: Capacity planning and scaling for production traffic (de… | Covered | [Claude 07 §7.1][claude-07-7-1] S; [Capstone 03 §3.6][capstone-03-3-6] S; [OpenAI 07 §7.2][openai-07-7-2] S |
 
 #### OBS — Observability, monitoring & troubleshooting
@@ -3083,9 +3083,9 @@ From the repo's role competency matrix (public Anthropic and OpenAI job postings
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| `ROLE/MM/1` | Vision & document understanding: Image, PDF, chart and screenshot understanding; visual question an… | Planned | `anthropic-claude/15-vision-pdfs-files-and-citations` |
-| `ROLE/MM/2` | Voice, speech & realtime agents: Speech-to-text/text-to-speech and low-latency voice agents. | Planned | `openai-codex/23-realtime-and-voice` |
-| `ROLE/MM/3` | Image/video generation: Generative media workflows (not offered by Claude; OpenAI/cloud-native mode… | Planned | `openai-codex/15-vision-files-and-image-generation` |
+| `ROLE/MM/1` | Vision & document understanding: Image, PDF, chart and screenshot understanding; visual question an… | Planned | `anthropic-claude-solution-architect/15-vision-pdfs-files-and-citations` |
+| `ROLE/MM/2` | Voice, speech & realtime agents: Speech-to-text/text-to-speech and low-latency voice agents. | Planned | `openai-codex-solution-architect/23-realtime-and-voice` |
+| `ROLE/MM/3` | Image/video generation: Generative media workflows (not offered by Claude; OpenAI/cloud-native mode… | Planned | `openai-codex-solution-architect/15-vision-files-and-image-generation` |
 
 #### ENT — Enterprise integration (SSO, data governance)
 
@@ -3127,8 +3127,8 @@ From the repo's role competency matrix (public Anthropic and OpenAI job postings
 ## Audit notes
 
 - All requirement IDs cited in chapter tables exist in the requirement checklist (0 unknown IDs). All in-page anchors cited in the tables resolve (0 broken).
-- Table header uses `Depth` instead of `Depth (Primary/Supporting)`: [Claude 01](anthropic-claude/01-claude-api-fundamentals/README.md), [Claude 02](anthropic-claude/02-tool-use/README.md), [Claude 03](anthropic-claude/03-agent-sdk/README.md), [Claude 10](anthropic-claude/10-multi-agent-error-handling/README.md), [Claude 13](anthropic-claude/13-claude-code-builtin-tools/README.md). Content is the same.
-- Coverage section not between "Self-check" and "Official documentation" (overview pages without those sections): [Prerequisites](00-prerequisites/README.md), [Applied track](applied-ai-architect/README.md), [Capstones index](applied-ai-architect/capstones/README.md).
+- Table header uses `Depth` instead of `Depth (Primary/Supporting)`: [Claude 01](anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md), [Claude 02](anthropic-claude-solution-architect/02-tool-use/README.md), [Claude 03](anthropic-claude-solution-architect/03-agent-sdk/README.md), [Claude 10](anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md), [Claude 13](anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md). Content is the same.
+- Coverage section not between "Self-check" and "Official documentation" (overview pages without those sections): [Prerequisites](ai-architect-foundations/README.md), [Applied track](applied-ai-architect/README.md), [Capstones index](applied-ai-architect/capstones/README.md).
 - The CCAR-F prep out-of-scope table shows "—" for computer use, streaming and cloud-provider configuration, but the repo touches them (see the out-of-scope rows above).
 
 ## How to regenerate
@@ -3146,320 +3146,320 @@ Run `python3 parse.py && python3 status.py && python3 build_coverage.py` from th
 
 [↑ Root README](README.md)
 
-[claude-03-3-1]: anthropic-claude/03-agent-sdk/README.md#31-the-agentic-loop
-[claude-03-3-3]: anthropic-claude/03-agent-sdk/README.md#33-hub-and-spoke-coordinator-and-subagents
-[claude-10-10-1]: anthropic-claude/10-multi-agent-error-handling/README.md#101-where-failures-happen-in-a-multi-agent-system-expanded-beyond-the-guide
+[claude-03-3-1]: anthropic-claude-solution-architect/03-agent-sdk/README.md#31-the-agentic-loop
+[claude-03-3-3]: anthropic-claude-solution-architect/03-agent-sdk/README.md#33-hub-and-spoke-coordinator-and-subagents
+[claude-10-10-1]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#101-where-failures-happen-in-a-multi-agent-system-expanded-beyond-the-guide
 [capstone-02-r1]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r1-coordinator-and-scoped-subagents
-[claude-08-8-7]: anthropic-claude/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy
-[claude-08-8-2]: anthropic-claude/08-task-decomposition/README.md#82-dynamic-adaptive-decomposition
+[claude-08-8-7]: anthropic-claude-solution-architect/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy
+[claude-08-8-2]: anthropic-claude-solution-architect/08-task-decomposition/README.md#82-dynamic-adaptive-decomposition
 [capstone-02-r5]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r5-structured-error-propagation
-[claude-03-3-4]: anthropic-claude/03-agent-sdk/README.md#34-the-subagent-tool-agent-formerly-task
+[claude-03-3-4]: anthropic-claude-solution-architect/03-agent-sdk/README.md#34-the-subagent-tool-agent-formerly-task
 [capstone-02-agent-sdk-variant]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#stack-a-variant-claude-agent-sdk
-[claude-11-11-5]: anthropic-claude/11-context-management/README.md#115-delegate-exploration-to-subagents-to-protect-the-coordinators-context
-[claude-03-3-2]: anthropic-claude/03-agent-sdk/README.md#32-agentdefinition-configuration
-[claude-03-3-6]: anthropic-claude/03-agent-sdk/README.md#36-sessions-resume-and-fork-bonus-from-domain-17
-[claude-11-11-7]: anthropic-claude/11-context-management/README.md#117-sessions-resume-fork-or-start-fresh-task-17
-[claude-12-12-5]: anthropic-claude/12-provenance/README.md#125-carrying-mappings-through-every-hop-expanded-beyond-the-guide
+[claude-11-11-5]: anthropic-claude-solution-architect/11-context-management/README.md#115-delegate-exploration-to-subagents-to-protect-the-coordinators-context
+[claude-03-3-2]: anthropic-claude-solution-architect/03-agent-sdk/README.md#32-agentdefinition-configuration
+[claude-03-3-6]: anthropic-claude-solution-architect/03-agent-sdk/README.md#36-sessions-resume-and-fork-bonus-from-domain-17
+[claude-11-11-7]: anthropic-claude-solution-architect/11-context-management/README.md#117-sessions-resume-fork-or-start-fresh-task-17
+[claude-12-12-5]: anthropic-claude-solution-architect/12-provenance/README.md#125-carrying-mappings-through-every-hop-expanded-beyond-the-guide
 [capstone-02-r2]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r2-explicit-context-passing
-[claude-12-12-1]: anthropic-claude/12-provenance/README.md#121-the-attribution-loss-problem
-[claude-03-pattern-b]: anthropic-claude/03-agent-sdk/README.md#pattern-b-a-programmatic-precondition-verify-identity-before-any-money-moves
-[claude-09-9-4]: anthropic-claude/09-escalation-human-in-the-loop/README.md#94-programmatic-enforcement-vs-prompt-guidance
+[claude-12-12-1]: anthropic-claude-solution-architect/12-provenance/README.md#121-the-attribution-loss-problem
+[claude-03-pattern-b]: anthropic-claude-solution-architect/03-agent-sdk/README.md#pattern-b-a-programmatic-precondition-verify-identity-before-any-money-moves
+[claude-09-9-4]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#94-programmatic-enforcement-vs-prompt-guidance
 [capstone-01-refund-policy]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#refund-policy-enforced-in-code
-[claude-03-hooks-vs-prompt-instructions]: anthropic-claude/03-agent-sdk/README.md#hooks-vs-prompt-instructions
-[claude-09-9-6]: anthropic-claude/09-escalation-human-in-the-loop/README.md#96-structured-handoff-protocols
+[claude-03-hooks-vs-prompt-instructions]: anthropic-claude-solution-architect/03-agent-sdk/README.md#hooks-vs-prompt-instructions
+[claude-09-9-6]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#96-structured-handoff-protocols
 [capstone-01-structured-handoff]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#structured-handoff
-[claude-08-8-9]: anthropic-claude/08-task-decomposition/README.md#89-decomposing-multi-concern-requests
+[claude-08-8-9]: anthropic-claude-solution-architect/08-task-decomposition/README.md#89-decomposing-multi-concern-requests
 [capstone-01-multi-concern-requests]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#multi-concern-requests
-[claude-03-pattern-c]: anthropic-claude/03-agent-sdk/README.md#pattern-c-normalize-heterogeneous-tool-output-posttooluse
-[claude-03-pattern-a]: anthropic-claude/03-agent-sdk/README.md#pattern-a-block-a-policy-violation-and-redirect-to-escalation-pretooluse
+[claude-03-pattern-c]: anthropic-claude-solution-architect/03-agent-sdk/README.md#pattern-c-normalize-heterogeneous-tool-output-posttooluse
+[claude-03-pattern-a]: anthropic-claude-solution-architect/03-agent-sdk/README.md#pattern-a-block-a-policy-violation-and-redirect-to-escalation-pretooluse
 [capstone-01-claude-implementation]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#claude-implementation
-[claude-06-6-3]: anthropic-claude/06-prompt-engineering/README.md#63-prompt-chaining
-[claude-08-8-1]: anthropic-claude/08-task-decomposition/README.md#81-fixed-pipelines-prompt-chaining
-[claude-08-8-3]: anthropic-claude/08-task-decomposition/README.md#83-multi-pass-code-review
-[claude-13-13-11]: anthropic-claude/13-claude-code-builtin-tools/README.md#1311-codebase-understanding-for-modernization-work
-[claude-02-2-2]: anthropic-claude/02-tool-use/README.md#22-tool-definition
+[claude-06-6-3]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#63-prompt-chaining
+[claude-08-8-1]: anthropic-claude-solution-architect/08-task-decomposition/README.md#81-fixed-pipelines-prompt-chaining
+[claude-08-8-3]: anthropic-claude-solution-architect/08-task-decomposition/README.md#83-multi-pass-code-review
+[claude-13-13-11]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#1311-codebase-understanding-for-modernization-work
+[claude-02-2-2]: anthropic-claude-solution-architect/02-tool-use/README.md#22-tool-definition
 [capstone-01-tool-contracts]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#the-mcp-server-and-tool-contracts
-[claude-12-12-10]: anthropic-claude/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide
-[claude-04-4-4]: anthropic-claude/04-model-context-protocol/README.md#44-the-iserror-flag-and-structured-errors
-[claude-10-10-2]: anthropic-claude/10-multi-agent-error-handling/README.md#102-error-categories-and-the-retryable-flag
+[claude-12-12-10]: anthropic-claude-solution-architect/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide
+[claude-04-4-4]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#44-the-iserror-flag-and-structured-errors
+[claude-10-10-2]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#102-error-categories-and-the-retryable-flag
 [capstone-01-structured-error-contract]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#structured-error-contract
-[claude-10-10-4]: anthropic-claude/10-multi-agent-error-handling/README.md#104-structured-error-responses-from-tools
-[claude-10-10-5]: anthropic-claude/10-multi-agent-error-handling/README.md#105-local-recovery-before-propagation
-[claude-10-10-3]: anthropic-claude/10-multi-agent-error-handling/README.md#103-access-failure-vs-valid-empty-result
-[claude-02-2-3]: anthropic-claude/02-tool-use/README.md#23-the-tool_choice-parameter
-[claude-04-4-3]: anthropic-claude/04-model-context-protocol/README.md#43-configuring-mcp-servers
+[claude-10-10-4]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#104-structured-error-responses-from-tools
+[claude-10-10-5]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#105-local-recovery-before-propagation
+[claude-10-10-3]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#103-access-failure-vs-valid-empty-result
+[claude-02-2-3]: anthropic-claude-solution-architect/02-tool-use/README.md#23-the-tool_choice-parameter
+[claude-04-4-3]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#43-configuring-mcp-servers
 [capstone-04-4-4]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#44-mcp-servers-team-and-personal
-[claude-04-4-2]: anthropic-claude/04-model-context-protocol/README.md#42-mcp-servers-clients-and-transports
-[claude-04-4-5]: anthropic-claude/04-model-context-protocol/README.md#45-resources-give-the-agent-a-map
-[claude-13-13-8]: anthropic-claude/13-claude-code-builtin-tools/README.md#138-built-in-tools-vs-mcp-tools
-[claude-13-13-2]: anthropic-claude/13-claude-code-builtin-tools/README.md#132-grep-vs-glob-content-search-vs-path-search
-[claude-13-13-3]: anthropic-claude/13-claude-code-builtin-tools/README.md#133-read-write-and-edit-full-file-vs-targeted-changes
-[claude-13-13-4]: anthropic-claude/13-claude-code-builtin-tools/README.md#134-when-edit-fails-anchors-replace_all-and-the-read--write-fallback
-[claude-13-13-6]: anthropic-claude/13-claude-code-builtin-tools/README.md#136-incremental-investigation-grep-read-repeat
-[claude-13-13-7]: anthropic-claude/13-claude-code-builtin-tools/README.md#137-tracing-through-wrapper-modules
-[claude-05-5-1]: anthropic-claude/05-claude-code/README.md#51-the-claudemd-hierarchy
+[claude-04-4-2]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#42-mcp-servers-clients-and-transports
+[claude-04-4-5]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#45-resources-give-the-agent-a-map
+[claude-13-13-8]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#138-built-in-tools-vs-mcp-tools
+[claude-13-13-2]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#132-grep-vs-glob-content-search-vs-path-search
+[claude-13-13-3]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#133-read-write-and-edit-full-file-vs-targeted-changes
+[claude-13-13-4]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#134-when-edit-fails-anchors-replace_all-and-the-read--write-fallback
+[claude-13-13-6]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#136-incremental-investigation-grep-read-repeat
+[claude-13-13-7]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#137-tracing-through-wrapper-modules
+[claude-05-5-1]: anthropic-claude-solution-architect/05-claude-code/README.md#51-the-claudemd-hierarchy
 [capstone-04-4-1]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#41-instruction-layering-one-source-of-truth
-[claude-05-5-2]: anthropic-claude/05-claude-code/README.md#52-path-imports-modular-claudemd
-[claude-05-5-3]: anthropic-claude/05-claude-code/README.md#53-clauderules-topic-files-and-path-scoped-rules
+[claude-05-5-2]: anthropic-claude-solution-architect/05-claude-code/README.md#52-path-imports-modular-claudemd
+[claude-05-5-3]: anthropic-claude-solution-architect/05-claude-code/README.md#53-clauderules-topic-files-and-path-scoped-rules
 [capstone-04-4-2]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#42-path-scoped-conventions
-[claude-05-5-8]: anthropic-claude/05-claude-code/README.md#58-memory-and-auto-memory
-[claude-05-5-4]: anthropic-claude/05-claude-code/README.md#54-custom-slash-commands--skills
-[claude-05-5-5]: anthropic-claude/05-claude-code/README.md#55-skills-in-depth-skillmd-frontmatter
+[claude-05-5-8]: anthropic-claude-solution-architect/05-claude-code/README.md#58-memory-and-auto-memory
+[claude-05-5-4]: anthropic-claude-solution-architect/05-claude-code/README.md#54-custom-slash-commands--skills
+[claude-05-5-5]: anthropic-claude-solution-architect/05-claude-code/README.md#55-skills-in-depth-skillmd-frontmatter
 [capstone-04-4-3]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#43-skills-both-agents-can-use
-[claude-05-5-6]: anthropic-claude/05-claude-code/README.md#56-plan-mode-vs-direct-execution
+[claude-05-5-6]: anthropic-claude-solution-architect/05-claude-code/README.md#56-plan-mode-vs-direct-execution
 [capstone-04-4-6]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#46-plan-mode-vs-direct-execution
-[claude-05-5-11]: anthropic-claude/05-claude-code/README.md#511-iterative-refinement-with-claude-code
-[claude-06-6-1]: anthropic-claude/06-prompt-engineering/README.md#61-few-shot-prompting
-[claude-06-6-9]: anthropic-claude/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide
-[claude-06-6-4]: anthropic-claude/06-prompt-engineering/README.md#64-the-interview-pattern
-[claude-05-5-9]: anthropic-claude/05-claude-code/README.md#59-claude-code-in-cicd-headless-mode
+[claude-05-5-11]: anthropic-claude-solution-architect/05-claude-code/README.md#511-iterative-refinement-with-claude-code
+[claude-06-6-1]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#61-few-shot-prompting
+[claude-06-6-9]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide
+[claude-06-6-4]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#64-the-interview-pattern
+[claude-05-5-9]: anthropic-claude-solution-architect/05-claude-code/README.md#59-claude-code-in-cicd-headless-mode
 [capstone-04-4-7]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#47-ci-review-with-structured-output
-[claude-08-8-4]: anthropic-claude/08-task-decomposition/README.md#84-independent-review-instances-why-self-review-is-weak
+[claude-08-8-4]: anthropic-claude-solution-architect/08-task-decomposition/README.md#84-independent-review-instances-why-self-review-is-weak
 [capstone-04-4-8]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#48-pr-comments-that-stay-useful
 [capstone-04-4-9]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#49-test-generation-without-duplicates
-[claude-06-6-2]: anthropic-claude/06-prompt-engineering/README.md#62-explicit-criteria-vs-vague-instructions
-[claude-09-9-7]: anthropic-claude/09-escalation-human-in-the-loop/README.md#97-confidence-calibration
+[claude-06-6-2]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#62-explicit-criteria-vs-vague-instructions
+[claude-09-9-7]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#97-confidence-calibration
 [capstone-03-3-3]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#33-prompt-and-few-shot-examples-for-varied-formats
-[claude-02-2-4]: anthropic-claude/02-tool-use/README.md#24-json-schemas-for-structured-output
-[claude-06-6-5]: anthropic-claude/06-prompt-engineering/README.md#65-validation-and-retry-with-feedback
+[claude-02-2-4]: anthropic-claude-solution-architect/02-tool-use/README.md#24-json-schemas-for-structured-output
+[claude-06-6-5]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#65-validation-and-retry-with-feedback
 [capstone-03-3-2]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#32-extraction-schema-design
-[claude-02-2-5]: anthropic-claude/02-tool-use/README.md#25-syntax-vs-semantic-errors
+[claude-02-2-5]: anthropic-claude-solution-architect/02-tool-use/README.md#25-syntax-vs-semantic-errors
 [capstone-03]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md
-[claude-09-9-9]: anthropic-claude/09-escalation-human-in-the-loop/README.md#99-routing-review-work-with-limited-capacity
+[claude-09-9-9]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#99-routing-review-work-with-limited-capacity
 [capstone-03-3-4]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#34-validation-and-retry-with-error-feedback
-[claude-07-7-6]: anthropic-claude/07-message-batches/README.md#76-result-types-and-resubmitting-only-the-failures
-[claude-06-6-6]: anthropic-claude/06-prompt-engineering/README.md#66-self-correction
-[claude-07-7-1]: anthropic-claude/07-message-batches/README.md#71-what-the-message-batches-api-is
+[claude-07-7-6]: anthropic-claude-solution-architect/07-message-batches/README.md#76-result-types-and-resubmitting-only-the-failures
+[claude-06-6-6]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#66-self-correction
+[claude-07-7-1]: anthropic-claude-solution-architect/07-message-batches/README.md#71-what-the-message-batches-api-is
 [capstone-03-3-5]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#35-batch-processing-on-both-stacks
-[claude-07-7-2]: anthropic-claude/07-message-batches/README.md#72-batch-vs-synchronous-matching-the-api-to-latency-requirements
-[claude-07-7-3]: anthropic-claude/07-message-batches/README.md#73-what-can-and-cannot-be-batched
-[claude-07-7-4]: anthropic-claude/07-message-batches/README.md#74-designing-custom_id
-[claude-07-7-8]: anthropic-claude/07-message-batches/README.md#78-sla-planning-and-submission-cadence
+[claude-07-7-2]: anthropic-claude-solution-architect/07-message-batches/README.md#72-batch-vs-synchronous-matching-the-api-to-latency-requirements
+[claude-07-7-3]: anthropic-claude-solution-architect/07-message-batches/README.md#73-what-can-and-cannot-be-batched
+[claude-07-7-4]: anthropic-claude-solution-architect/07-message-batches/README.md#74-designing-custom_id
+[claude-07-7-8]: anthropic-claude-solution-architect/07-message-batches/README.md#78-sla-planning-and-submission-cadence
 [capstone-03-3-6]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#36-sla-math
-[claude-07-7-7]: anthropic-claude/07-message-batches/README.md#77-pre-flight-refine-on-a-sample-before-the-big-run
-[claude-08-8-5]: anthropic-claude/08-task-decomposition/README.md#85-verification-passes-and-confidence-based-routing
-[claude-11-11-1]: anthropic-claude/11-context-management/README.md#111-extract-facts-into-a-persistent-case-facts-block
-[claude-11-11-3]: anthropic-claude/11-context-management/README.md#113-position-aware-input-lost-in-the-middle
-[claude-11-11-2]: anthropic-claude/11-context-management/README.md#112-trim-verbose-tool-results
-[claude-09-9-1]: anthropic-claude/09-escalation-human-in-the-loop/README.md#91-when-to-escalate
+[claude-07-7-7]: anthropic-claude-solution-architect/07-message-batches/README.md#77-pre-flight-refine-on-a-sample-before-the-big-run
+[claude-08-8-5]: anthropic-claude-solution-architect/08-task-decomposition/README.md#85-verification-passes-and-confidence-based-routing
+[claude-11-11-1]: anthropic-claude-solution-architect/11-context-management/README.md#111-extract-facts-into-a-persistent-case-facts-block
+[claude-11-11-3]: anthropic-claude-solution-architect/11-context-management/README.md#113-position-aware-input-lost-in-the-middle
+[claude-11-11-2]: anthropic-claude-solution-architect/11-context-management/README.md#112-trim-verbose-tool-results
+[claude-09-9-1]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate
 [capstone-01-escalation-rules]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#escalation-rules
-[claude-09-9-3]: anthropic-claude/09-escalation-human-in-the-loop/README.md#93-resolving-ambiguity-ask-dont-guess
-[claude-09-9-2]: anthropic-claude/09-escalation-human-in-the-loop/README.md#92-escalation-patterns
-[claude-10-10-6]: anthropic-claude/10-multi-agent-error-handling/README.md#106-the-structured-subagent-result
-[claude-12-12-6]: anthropic-claude/12-provenance/README.md#126-coverage-and-uncertainty-reporting-expanded-beyond-the-guide
-[claude-07-7-12]: anthropic-claude/07-message-batches/README.md#712-reliability-around-a-batch-pipeline-domain-5
-[claude-10-10-9]: anthropic-claude/10-multi-agent-error-handling/README.md#109-coverage-annotations-in-the-final-synthesis
-[claude-11-11-4]: anthropic-claude/11-context-management/README.md#114-scratchpad-files
-[claude-07-7-5]: anthropic-claude/07-message-batches/README.md#75-tracking-a-batch-polling-streaming-results-cancel-and-delete
-[claude-11-11-6]: anthropic-claude/11-context-management/README.md#116-structured-state-persistence-and-crash-recovery
-[claude-09-9-8]: anthropic-claude/09-escalation-human-in-the-loop/README.md#98-segment-accuracy-and-stratified-sampling
+[claude-09-9-3]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#93-resolving-ambiguity-ask-dont-guess
+[claude-09-9-2]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#92-escalation-patterns
+[claude-10-10-6]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#106-the-structured-subagent-result
+[claude-12-12-6]: anthropic-claude-solution-architect/12-provenance/README.md#126-coverage-and-uncertainty-reporting-expanded-beyond-the-guide
+[claude-07-7-12]: anthropic-claude-solution-architect/07-message-batches/README.md#712-reliability-around-a-batch-pipeline-domain-5
+[claude-10-10-9]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#109-coverage-annotations-in-the-final-synthesis
+[claude-11-11-4]: anthropic-claude-solution-architect/11-context-management/README.md#114-scratchpad-files
+[claude-07-7-5]: anthropic-claude-solution-architect/07-message-batches/README.md#75-tracking-a-batch-polling-streaming-results-cancel-and-delete
+[claude-11-11-6]: anthropic-claude-solution-architect/11-context-management/README.md#116-structured-state-persistence-and-crash-recovery
+[claude-09-9-8]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#98-segment-accuracy-and-stratified-sampling
 [capstone-03-3-8]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#38-accuracy-by-document-type-and-field
 [capstone-03-3-7]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#37-confidence-calibration-and-human-review-routing
 [capstone-02-r4]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r4-claim-records-that-separate-content-from-metadata
-[claude-12-12-2]: anthropic-claude/12-provenance/README.md#122-handling-conflicting-data
-[claude-12-12-3]: anthropic-claude/12-provenance/README.md#123-include-dates-for-correct-interpretation
+[claude-12-12-2]: anthropic-claude-solution-architect/12-provenance/README.md#122-handling-conflicting-data
+[claude-12-12-3]: anthropic-claude-solution-architect/12-provenance/README.md#123-include-dates-for-correct-interpretation
 [capstone-02-r7]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r7-conflict-handling-with-both-sources-and-dates
-[claude-12-12-4]: anthropic-claude/12-provenance/README.md#124-render-by-content-type
-[claude-03]: anthropic-claude/03-agent-sdk/README.md
-[claude-04-4-1]: anthropic-claude/04-model-context-protocol/README.md#41-what-mcp-is
-[claude-11]: anthropic-claude/11-context-management/README.md
-[claude-10]: anthropic-claude/10-multi-agent-error-handling/README.md
-[ccar-f-prep-closing-the-experience-gap]: anthropic-claude/exam-prep/ccar-f/README.md#8-week-study-plan-using-this-repo
-[claude-11-self-check]: anthropic-claude/11-context-management/README.md#self-check
-[ccar-f-prep-the-six-scenarios]: anthropic-claude/exam-prep/ccar-f/README.md#the-six-scenarios
+[claude-12-12-4]: anthropic-claude-solution-architect/12-provenance/README.md#124-render-by-content-type
+[claude-03]: anthropic-claude-solution-architect/03-agent-sdk/README.md
+[claude-04-4-1]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#41-what-mcp-is
+[claude-11]: anthropic-claude-solution-architect/11-context-management/README.md
+[claude-10]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md
+[ccar-f-prep-closing-the-experience-gap]: anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#8-week-study-plan-using-this-repo
+[claude-11-self-check]: anthropic-claude-solution-architect/11-context-management/README.md#self-check
+[ccar-f-prep-the-six-scenarios]: anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#the-six-scenarios
 [capstone-01]: applied-ai-architect/capstones/01-support-resolution-agent/README.md
 [capstones-index-scenario-mapping]: applied-ai-architect/capstones/README.md#mapping-to-the-official-ccar-f-scenarios-and-exercises
-[claude-12]: anthropic-claude/12-provenance/README.md
+[claude-12]: anthropic-claude-solution-architect/12-provenance/README.md
 [capstone-02]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md
-[claude-13]: anthropic-claude/13-claude-code-builtin-tools/README.md
-[ccar-f-prep-official-preparation-resourc]: anthropic-claude/exam-prep/ccar-f/README.md#official-preparation-resources
+[claude-13]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md
+[ccar-f-prep-official-preparation-resourc]: anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#official-preparation-resources
 [capstone-04]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md
-[claude-07]: anthropic-claude/07-message-batches/README.md
-[ccar-f-prep-course-checklist]: anthropic-claude/exam-prep/ccar-f/README.md#official-preparation-resources
+[claude-07]: anthropic-claude-solution-architect/07-message-batches/README.md
+[ccar-f-prep-course-checklist]: anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#official-preparation-resources
 [capstone-02-r3]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#r3-parallel-fan-out
-[ccar-f-prep-trap-patterns]: anthropic-claude/exam-prep/ccar-f/README.md#trap-patterns-principles-from-the-official-sample-questions
-[claude-13-13-1]: anthropic-claude/13-claude-code-builtin-tools/README.md#131-the-six-core-tools-and-how-claude-chooses-among-them
-[claude-10-10-10]: anthropic-claude/10-multi-agent-error-handling/README.md#1010-observing-and-debugging-failures-expanded-beyond-the-guide
-[claude-08-8-6]: anthropic-claude/08-task-decomposition/README.md#86-the-workflow-pattern-catalog
-[claude-07-7-9]: anthropic-claude/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice
-[claude-06-6-7]: anthropic-claude/06-prompt-engineering/README.md#67-anatomy-of-a-production-prompt-placement-templates-and-untrusted-input-expanded-beyond-the-guide
-[claude-06-6-11]: anthropic-claude/06-prompt-engineering/README.md#611-prompts-as-versioned-modular-templates-expanded-beyond-the-guide
-[claude-06-6-8]: anthropic-claude/06-prompt-engineering/README.md#68-reasoning-sampling-and-grounding-on-current-models-expanded-beyond-the-guide
-[claude-11-11-8]: anthropic-claude/11-context-management/README.md#118-context-windows-token-budgets-and-counting-beyond-the-guide
-[claude-11-11-12]: anthropic-claude/11-context-management/README.md#1112-prompt-caching-and-context-management-beyond-the-guide
-[claude-12-12-7]: anthropic-claude/12-provenance/README.md#127-the-citations-api-document-blocks-expanded-beyond-the-guide
-[claude-11-11-13]: anthropic-claude/11-context-management/README.md#1113-putting-it-together-progressive-discovery-vs-monolithic-context
-[claude-06-concepts-flowchart]: anthropic-claude/06-prompt-engineering/README.md#concepts
-[claude-09-9-10]: anthropic-claude/09-escalation-human-in-the-loop/README.md#910-measuring-the-escalation-system-expanded-beyond-the-guide
-[claude-09-9-5]: anthropic-claude/09-escalation-human-in-the-loop/README.md#95-human-approval-checkpoints-on-each-claude-surface-expanded-beyond-the-guide
+[ccar-f-prep-trap-patterns]: anthropic-claude-solution-architect/exam-prep/ccar-f/README.md#trap-patterns-principles-from-the-official-sample-questions
+[claude-13-13-1]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#131-the-six-core-tools-and-how-claude-chooses-among-them
+[claude-10-10-10]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#1010-observing-and-debugging-failures-expanded-beyond-the-guide
+[claude-08-8-6]: anthropic-claude-solution-architect/08-task-decomposition/README.md#86-the-workflow-pattern-catalog
+[claude-07-7-9]: anthropic-claude-solution-architect/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice
+[claude-06-6-7]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#67-anatomy-of-a-production-prompt-placement-templates-and-untrusted-input-expanded-beyond-the-guide
+[claude-06-6-11]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#611-prompts-as-versioned-modular-templates-expanded-beyond-the-guide
+[claude-06-6-8]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#68-reasoning-sampling-and-grounding-on-current-models-expanded-beyond-the-guide
+[claude-11-11-8]: anthropic-claude-solution-architect/11-context-management/README.md#118-context-windows-token-budgets-and-counting-beyond-the-guide
+[claude-11-11-12]: anthropic-claude-solution-architect/11-context-management/README.md#1112-prompt-caching-and-context-management-beyond-the-guide
+[claude-12-12-7]: anthropic-claude-solution-architect/12-provenance/README.md#127-the-citations-api-document-blocks-expanded-beyond-the-guide
+[claude-11-11-13]: anthropic-claude-solution-architect/11-context-management/README.md#1113-putting-it-together-progressive-discovery-vs-monolithic-context
+[claude-06-concepts-flowchart]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#concepts
+[claude-09-9-10]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#910-measuring-the-escalation-system-expanded-beyond-the-guide
+[claude-09-9-5]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#95-human-approval-checkpoints-on-each-claude-surface-expanded-beyond-the-guide
 [applied-track-ccar-p-relies-on-this-trac]: applied-ai-architect/README.md#anthropic-claude-certified-architect--professional-ccar-p-relies-on-this-track
-[claude-03-3-5]: anthropic-claude/03-agent-sdk/README.md#35-hooks-in-the-agent-sdk
-[claude-02-2-6]: anthropic-claude/02-tool-use/README.md#26-the-client-side-tool-loop-and-tool_result-rules-expanded-beyond-the-guide
-[claude-11-11-11]: anthropic-claude/11-context-management/README.md#1111-the-memory-tool-beyond-the-guide
-[claude-01-1-1]: anthropic-claude/01-claude-api-fundamentals/README.md#11-anatomy-of-a-messages-api-request
-[claude-02-2-1]: anthropic-claude/02-tool-use/README.md#21-what-is-tool_use
-[claude-01-1-8]: anthropic-claude/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms
-[prerequisites-1-2]: 00-prerequisites/README.md#12-http--rest-and-json
-[prerequisites-1-3]: 00-prerequisites/README.md#13-json-schema-basics
-[prerequisites-1-1]: 00-prerequisites/README.md#11-python-311-typing-asyncawait-venv
-[prerequisites-1-4]: 00-prerequisites/README.md#14-git-and-github
-[claude-11-session-hygiene]: anthropic-claude/11-context-management/README.md#session-hygiene
-[claude-13-13-10]: anthropic-claude/13-claude-code-builtin-tools/README.md#1310-permission-rules-per-tool-beyond-the-guide
-[claude-05-5-10]: anthropic-claude/05-claude-code/README.md#510-sessions-resume-name-fork
-[claude-05-5-12]: anthropic-claude/05-claude-code/README.md#512-getting-started-and-the-core-loop
-[claude-01-1-5]: anthropic-claude/01-claude-api-fundamentals/README.md#15-the-context-window
-[prerequisites-2-1]: 00-prerequisites/README.md#21-tokens
-[claude-01-1-6]: anthropic-claude/01-claude-api-fundamentals/README.md#16-tokens-counting-before-measuring-after
-[prerequisites-2-2]: 00-prerequisites/README.md#22-context-window
-[prerequisites-2-3]: 00-prerequisites/README.md#23-temperature-and-sampling
-[claude-01-sampling-and-non-determinism]: anthropic-claude/01-claude-api-fundamentals/README.md#sampling-and-non-determinism
-[prerequisites-2-9]: 00-prerequisites/README.md#29-next-token-generation
-[claude-01-1-7]: anthropic-claude/01-claude-api-fundamentals/README.md#17-model-selection-basics
-[claude-06-6-10]: anthropic-claude/06-prompt-engineering/README.md#610-the-prompt-structure-toolkit-expanded-beyond-the-guide
+[claude-03-3-5]: anthropic-claude-solution-architect/03-agent-sdk/README.md#35-hooks-in-the-agent-sdk
+[claude-02-2-6]: anthropic-claude-solution-architect/02-tool-use/README.md#26-the-client-side-tool-loop-and-tool_result-rules-expanded-beyond-the-guide
+[claude-11-11-11]: anthropic-claude-solution-architect/11-context-management/README.md#1111-the-memory-tool-beyond-the-guide
+[claude-01-1-1]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#11-anatomy-of-a-messages-api-request
+[claude-02-2-1]: anthropic-claude-solution-architect/02-tool-use/README.md#21-what-is-tool_use
+[claude-01-1-8]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms
+[prerequisites-1-2]: ai-architect-foundations/README.md#12-http--rest-and-json
+[prerequisites-1-3]: ai-architect-foundations/README.md#13-json-schema-basics
+[prerequisites-1-1]: ai-architect-foundations/README.md#11-python-311-typing-asyncawait-venv
+[prerequisites-1-4]: ai-architect-foundations/README.md#14-git-and-github
+[claude-11-session-hygiene]: anthropic-claude-solution-architect/11-context-management/README.md#session-hygiene
+[claude-13-13-10]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#1310-permission-rules-per-tool-beyond-the-guide
+[claude-05-5-10]: anthropic-claude-solution-architect/05-claude-code/README.md#510-sessions-resume-name-fork
+[claude-05-5-12]: anthropic-claude-solution-architect/05-claude-code/README.md#512-getting-started-and-the-core-loop
+[claude-01-1-5]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#15-the-context-window
+[prerequisites-2-1]: ai-architect-foundations/README.md#21-tokens
+[claude-01-1-6]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#16-tokens-counting-before-measuring-after
+[prerequisites-2-2]: ai-architect-foundations/README.md#22-context-window
+[prerequisites-2-3]: ai-architect-foundations/README.md#23-temperature-and-sampling
+[claude-01-sampling-and-non-determinism]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#sampling-and-non-determinism
+[prerequisites-2-9]: ai-architect-foundations/README.md#29-next-token-generation
+[claude-01-1-7]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#17-model-selection-basics
+[claude-06-6-10]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#610-the-prompt-structure-toolkit-expanded-beyond-the-guide
 [capstone-03-3-9]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#39-cost-comparison
-[claude-11-11-9]: anthropic-claude/11-context-management/README.md#119-server-side-compaction-beyond-the-guide
-[claude-12-12-9]: anthropic-claude/12-provenance/README.md#129-web-search-and-web-fetch-citations-expanded-beyond-the-guide
-[claude-02-the-harness-dispatch-table]: anthropic-claude/02-tool-use/README.md#the-harness-dispatch-table
-[claude-02-2-7]: anthropic-claude/02-tool-use/README.md#27-client-tools-anthropic-schema-tools-and-server-tools-beyond-the-guide
-[claude-03-3-7]: anthropic-claude/03-agent-sdk/README.md#37-human-approval-for-irreversible-actions
-[claude-02-tool-set-construction-checklis]: anthropic-claude/02-tool-use/README.md#tool-set-construction-checklist
-[claude-08-8-11]: anthropic-claude/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens
-[anthropic-exam-prep-eligibility]: anthropic-claude/exam-prep/README.md#eligibility-partners-only
-[anthropic-exam-prep-ladder]: anthropic-claude/exam-prep/README.md#the-certification-ladder
-[anthropic-exam-prep-registration]: anthropic-claude/exam-prep/README.md#registration-fees-and-partner-tier-discounts
-[anthropic-exam-prep-scheduling]: anthropic-claude/exam-prep/README.md#scheduling-with-pearson-vue
-[anthropic-exam-prep-exam-format]: anthropic-claude/exam-prep/README.md#exam-format-and-scoring
-[anthropic-exam-prep-conduct]: anthropic-claude/exam-prep/README.md#exam-day-conduct-and-the-nda
-[anthropic-exam-prep-onvue-setup]: anthropic-claude/exam-prep/README.md#onvue-online-proctoring-setup
-[anthropic-exam-prep-results-and-retakes]: anthropic-claude/exam-prep/README.md#results-retakes-validity-and-renewal
-[anthropic-exam-prep-appeals-and-support]: anthropic-claude/exam-prep/README.md#appeals-and-support
+[claude-11-11-9]: anthropic-claude-solution-architect/11-context-management/README.md#119-server-side-compaction-beyond-the-guide
+[claude-12-12-9]: anthropic-claude-solution-architect/12-provenance/README.md#129-web-search-and-web-fetch-citations-expanded-beyond-the-guide
+[claude-02-the-harness-dispatch-table]: anthropic-claude-solution-architect/02-tool-use/README.md#the-harness-dispatch-table
+[claude-02-2-7]: anthropic-claude-solution-architect/02-tool-use/README.md#27-client-tools-anthropic-schema-tools-and-server-tools-beyond-the-guide
+[claude-03-3-7]: anthropic-claude-solution-architect/03-agent-sdk/README.md#37-human-approval-for-irreversible-actions
+[claude-02-tool-set-construction-checklis]: anthropic-claude-solution-architect/02-tool-use/README.md#tool-set-construction-checklist
+[claude-08-8-11]: anthropic-claude-solution-architect/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens
+[anthropic-exam-prep-eligibility]: anthropic-claude-solution-architect/exam-prep/README.md#eligibility-partners-only
+[anthropic-exam-prep-ladder]: anthropic-claude-solution-architect/exam-prep/README.md#the-certification-ladder
+[anthropic-exam-prep-registration]: anthropic-claude-solution-architect/exam-prep/README.md#registration-fees-and-partner-tier-discounts
+[anthropic-exam-prep-scheduling]: anthropic-claude-solution-architect/exam-prep/README.md#scheduling-with-pearson-vue
+[anthropic-exam-prep-exam-format]: anthropic-claude-solution-architect/exam-prep/README.md#exam-format-and-scoring
+[anthropic-exam-prep-conduct]: anthropic-claude-solution-architect/exam-prep/README.md#exam-day-conduct-and-the-nda
+[anthropic-exam-prep-onvue-setup]: anthropic-claude-solution-architect/exam-prep/README.md#onvue-online-proctoring-setup
+[anthropic-exam-prep-results-and-retakes]: anthropic-claude-solution-architect/exam-prep/README.md#results-retakes-validity-and-renewal
+[anthropic-exam-prep-appeals-and-support]: anthropic-claude-solution-architect/exam-prep/README.md#appeals-and-support
 [applied-track-openai-academy]: applied-ai-architect/README.md#openai-academy-the-api-pathway-and-ai-leadership
-[openai-09-9-1]: openai-codex/09-escalation-human-in-the-loop/README.md#91-when-to-escalate
-[openai-09-9-5]: openai-codex/09-escalation-human-in-the-loop/README.md#95-pause-serialize-resume-long-running-reviews
-[openai-06-6-9]: openai-codex/06-prompt-engineering-and-evals/README.md#69-building-your-own-eval-harness
-[openai-06-6-10]: openai-codex/06-prompt-engineering-and-evals/README.md#610-regression-testing-and-promptfoo
-[openai-06-6-12]: openai-codex/06-prompt-engineering-and-evals/README.md#612-error-analysis-judge-calibration-and-accuracy-targets
-[openai-09-9-8]: openai-codex/09-escalation-human-in-the-loop/README.md#98-confidence-calibration-with-labeled-sets
-[openai-09-9-9]: openai-codex/09-escalation-human-in-the-loop/README.md#99-stratified-sampling-for-human-review
-[openai-06-6-2]: openai-codex/06-prompt-engineering-and-evals/README.md#62-prompting-reasoning-models
-[openai-06-6-11]: openai-codex/06-prompt-engineering-and-evals/README.md#611-moderation-and-safety-basics
-[openai-09-9-3]: openai-codex/09-escalation-human-in-the-loop/README.md#93-enforcement-vs-prompt-guidance-guardrails-and-policy-gates
-[openai-03-3-4]: openai-codex/03-agents-sdk-and-agents-api/README.md#34-handoffs-vs-agents-as-tools
-[openai-08-8-1]: openai-codex/08-task-decomposition-and-orchestration/README.md#81-workflows-vs-agents-choosing-a-decomposition-shape
-[openai-03-3-3]: openai-codex/03-agents-sdk-and-agents-api/README.md#33-function-tools-and-local-context
-[openai-08-8-3]: openai-codex/08-task-decomposition-and-orchestration/README.md#83-routing-by-code-by-handoff-and-by-model-tier
-[openai-09-9-7]: openai-codex/09-escalation-human-in-the-loop/README.md#97-structured-handoff-to-a-human
-[openai-10-10-5]: openai-codex/10-multi-agent-error-handling/README.md#105-structured-worker-results-with-partial-results
+[openai-09-9-1]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate
+[openai-09-9-5]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#95-pause-serialize-resume-long-running-reviews
+[openai-06-6-9]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#69-building-your-own-eval-harness
+[openai-06-6-10]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#610-regression-testing-and-promptfoo
+[openai-06-6-12]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#612-error-analysis-judge-calibration-and-accuracy-targets
+[openai-09-9-8]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#98-confidence-calibration-with-labeled-sets
+[openai-09-9-9]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#99-stratified-sampling-for-human-review
+[openai-06-6-2]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#62-prompting-reasoning-models
+[openai-06-6-11]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#611-moderation-and-safety-basics
+[openai-09-9-3]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#93-enforcement-vs-prompt-guidance-guardrails-and-policy-gates
+[openai-03-3-4]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#34-handoffs-vs-agents-as-tools
+[openai-08-8-1]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#81-workflows-vs-agents-choosing-a-decomposition-shape
+[openai-03-3-3]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#33-function-tools-and-local-context
+[openai-08-8-3]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#83-routing-by-code-by-handoff-and-by-model-tier
+[openai-09-9-7]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#97-structured-handoff-to-a-human
+[openai-10-10-5]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#105-structured-worker-results-with-partial-results
 [capstone-02-stack-b]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#stack-b-openai-agents-sdk
-[openai-03-3-10]: openai-codex/03-agents-sdk-and-agents-api/README.md#310-testing-agent-decisions-and-handoffs
-[openai-08-8-7]: openai-codex/08-task-decomposition-and-orchestration/README.md#87-orchestrating-via-llm-vs-via-code
-[openai-09-9-2]: openai-codex/09-escalation-human-in-the-loop/README.md#92-escalation-patterns-and-the-escalate-tool
-[openai-11-11-10]: openai-codex/11-context-management/README.md#1110-delegating-to-sub-agents-to-protect-context
+[openai-03-3-10]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#310-testing-agent-decisions-and-handoffs
+[openai-08-8-7]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#87-orchestrating-via-llm-vs-via-code
+[openai-09-9-2]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#92-escalation-patterns-and-the-escalate-tool
+[openai-11-11-10]: openai-codex-solution-architect/11-context-management/README.md#1110-delegating-to-sub-agents-to-protect-context
 [capstone-01-requirements]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#requirements
-[openai-08-8-10]: openai-codex/08-task-decomposition-and-orchestration/README.md#810-verification-contracts-testing-and-tracing-an-orchestration
-[openai-10-10-7]: openai-codex/10-multi-agent-error-handling/README.md#107-coordinator-decisions-and-the-anti-patterns
-[openai-03-3-2]: openai-codex/03-agents-sdk-and-agents-api/README.md#32-agent-and-runner-the-sdk-agent-loop
-[openai-08-8-2]: openai-codex/08-task-decomposition-and-orchestration/README.md#82-fixed-pipelines-prompt-chaining-with-the-agents-sdk
-[openai-11-11-5]: openai-codex/11-context-management/README.md#115-long-runs-in-the-agents-sdk-limits-filters-trimmers-and-compacting-sessions
+[openai-08-8-10]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#810-verification-contracts-testing-and-tracing-an-orchestration
+[openai-10-10-7]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#107-coordinator-decisions-and-the-anti-patterns
+[openai-03-3-2]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#32-agent-and-runner-the-sdk-agent-loop
+[openai-08-8-2]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#82-fixed-pipelines-prompt-chaining-with-the-agents-sdk
+[openai-11-11-5]: openai-codex-solution-architect/11-context-management/README.md#115-long-runs-in-the-agents-sdk-limits-filters-trimmers-and-compacting-sessions
 [capstone-01-evaluation-plan]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#evaluation-plan
 [capstone-02-evaluation-plan]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#evaluation-plan
-[openai-08]: openai-codex/08-task-decomposition-and-orchestration/README.md
-[openai-10]: openai-codex/10-multi-agent-error-handling/README.md
-[openai-11-11-2]: openai-codex/11-context-management/README.md#112-conversation-state-for-long-running-work-who-can-edit-the-history
-[openai-03-3-1]: openai-codex/03-agents-sdk-and-agents-api/README.md#31-choosing-a-runtime-responses-api-agents-sdk-or-agents-api
-[openai-02-2-1]: openai-codex/02-function-calling-and-structured-outputs/README.md#21-the-function-calling-round-trip
-[openai-08-8-5]: openai-codex/08-task-decomposition-and-orchestration/README.md#85-dynamic-decomposition-orchestrator-workers
-[openai-03-3-5]: openai-codex/03-agents-sdk-and-agents-api/README.md#35-guardrails-and-tripwires
-[openai-10-10-3]: openai-codex/10-multi-agent-error-handling/README.md#103-agents-sdk-exceptions-and-run-level-handlers
-[openai-03-3-8]: openai-codex/03-agents-sdk-and-agents-api/README.md#38-tracing-and-lifecycle-hooks
-[openai-10-10-9]: openai-codex/10-multi-agent-error-handling/README.md#109-tracing-for-debugging-failures
-[openai-01-1-7]: openai-codex/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort
-[openai-02-2-6]: openai-codex/02-function-calling-and-structured-outputs/README.md#26-structured-outputs-textformat-and-responsesparse
+[openai-08]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md
+[openai-10]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md
+[openai-11-11-2]: openai-codex-solution-architect/11-context-management/README.md#112-conversation-state-for-long-running-work-who-can-edit-the-history
+[openai-03-3-1]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#31-choosing-a-runtime-responses-api-agents-sdk-or-agents-api
+[openai-02-2-1]: openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md#21-the-function-calling-round-trip
+[openai-08-8-5]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#85-dynamic-decomposition-orchestrator-workers
+[openai-03-3-5]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#35-guardrails-and-tripwires
+[openai-10-10-3]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#103-agents-sdk-exceptions-and-run-level-handlers
+[openai-03-3-8]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#38-tracing-and-lifecycle-hooks
+[openai-10-10-9]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#109-tracing-for-debugging-failures
+[openai-01-1-7]: openai-codex-solution-architect/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort
+[openai-02-2-6]: openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md#26-structured-outputs-textformat-and-responsesparse
 [capstone-01-openai-implementation]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#openai-implementation
-[openai-09-9-4]: openai-codex/09-escalation-human-in-the-loop/README.md#94-approval-gated-tools-in-the-agents-sdk
-[openai-04-4-3]: openai-codex/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag
-[openai-07-7-8]: openai-codex/07-batch-and-cost/README.md#78-rate-limits-usage-tiers-and-spend-controls
-[openai-07-7-10]: openai-codex/07-batch-and-cost/README.md#710-cost-modeling-per-request-and-per-workload
-[openai-07-7-1]: openai-codex/07-batch-and-cost/README.md#71-the-cost-levers
-[openai-10-10-2]: openai-codex/10-multi-agent-error-handling/README.md#102-openai-client-errors-retries-and-timeouts
-[openai-11-11-1]: openai-codex/11-context-management/README.md#111-what-fills-the-window-and-what-it-costs
-[openai-07-7-7]: openai-codex/07-batch-and-cost/README.md#77-prompt-caching
-[openai-07-7-11]: openai-codex/07-batch-and-cost/README.md#711-model-routing-and-cascades
-[openai-11-11-12]: openai-codex/11-context-management/README.md#1112-context-management-and-prompt-caching
-[openai-07-7-2]: openai-codex/07-batch-and-cost/README.md#72-batch-api-the-lifecycle
-[openai-10-10-1]: openai-codex/10-multi-agent-error-handling/README.md#101-error-categories-on-the-openai-platform
-[openai-05-5-12]: openai-codex/05-codex/README.md#512-scoping-completion-criteria-and-reviewer-evidence
-[openai-05-5-1]: openai-codex/05-codex/README.md#51-the-codex-surfaces
+[openai-09-9-4]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#94-approval-gated-tools-in-the-agents-sdk
+[openai-04-4-3]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#43-file-search-and-vector-stores-hosted-rag
+[openai-07-7-8]: openai-codex-solution-architect/07-batch-and-cost/README.md#78-rate-limits-usage-tiers-and-spend-controls
+[openai-07-7-10]: openai-codex-solution-architect/07-batch-and-cost/README.md#710-cost-modeling-per-request-and-per-workload
+[openai-07-7-1]: openai-codex-solution-architect/07-batch-and-cost/README.md#71-the-cost-levers
+[openai-10-10-2]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#102-openai-client-errors-retries-and-timeouts
+[openai-11-11-1]: openai-codex-solution-architect/11-context-management/README.md#111-what-fills-the-window-and-what-it-costs
+[openai-07-7-7]: openai-codex-solution-architect/07-batch-and-cost/README.md#77-prompt-caching
+[openai-07-7-11]: openai-codex-solution-architect/07-batch-and-cost/README.md#711-model-routing-and-cascades
+[openai-11-11-12]: openai-codex-solution-architect/11-context-management/README.md#1112-context-management-and-prompt-caching
+[openai-07-7-2]: openai-codex-solution-architect/07-batch-and-cost/README.md#72-batch-api-the-lifecycle
+[openai-10-10-1]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#101-error-categories-on-the-openai-platform
+[openai-05-5-12]: openai-codex-solution-architect/05-codex/README.md#512-scoping-completion-criteria-and-reviewer-evidence
+[openai-05-5-1]: openai-codex-solution-architect/05-codex/README.md#51-the-codex-surfaces
 [capstone-04-4-10]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#410-the-verification-contract-and-evidence
-[openai-08-8-9]: openai-codex/08-task-decomposition-and-orchestration/README.md#89-multi-pass-code-review-and-independent-reviewers
-[openai-05-5-2]: openai-codex/05-codex/README.md#52-agentsmd-discovery-hierarchy-and-override
+[openai-08-8-9]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#89-multi-pass-code-review-and-independent-reviewers
+[openai-05-5-2]: openai-codex-solution-architect/05-codex/README.md#52-agentsmd-discovery-hierarchy-and-override
 [capstone-04-4-5]: applied-ai-architect/capstones/04-coding-agents-for-a-team/README.md#45-permissions-sandbox-and-approvals
-[openai-08-8-4]: openai-codex/08-task-decomposition-and-orchestration/README.md#84-parallelization-fan-out-voting-and-parallel-tool-calls
-[openai-08-8-8]: openai-codex/08-task-decomposition-and-orchestration/README.md#88-hosted-subagents-responses-api-multi-agent-agents-api-codex
-[openai-01-1-1]: openai-codex/01-responses-api-fundamentals/README.md#11-anatomy-of-a-responses-api-request
-[openai-06-6-1]: openai-codex/06-prompt-engineering-and-evals/README.md#61-instructions-roles-and-message-formatting
-[openai-06-6-6]: openai-codex/06-prompt-engineering-and-evals/README.md#66-validation-and-retry-with-feedback
-[openai-08-8-6]: openai-codex/08-task-decomposition-and-orchestration/README.md#86-evaluator-optimizer-loops
-[openai-07-7-9]: openai-codex/07-batch-and-cost/README.md#79-retries-and-backoff
-[openai-05-5-4]: openai-codex/05-codex/README.md#54-sandbox-modes-and-approval-policies
-[openai-05-5-8]: openai-codex/05-codex/README.md#58-mcp-in-codex
-[openai-05-5-6]: openai-codex/05-codex/README.md#56-skills-and-why-custom-prompts-are-deprecated
-[openai-05-5-7]: openai-codex/05-codex/README.md#57-hooks-subagents-and-plugins-concept-level
-[openai-05-5-11]: openai-codex/05-codex/README.md#511-the-codex-sdk-python
-[openai-05-5-9]: openai-codex/05-codex/README.md#59-codex-exec-codex-in-ci-and-scripts
-[openai-05-5-10]: openai-codex/05-codex/README.md#510-github-openaicodex-actionv1-and-codex-review
-[prerequisites-step-8]: 00-prerequisites/README.md#step-8--jupyter-or-vs-code
-[prerequisites-step-5]: 00-prerequisites/README.md#step-5--get-an-openai-api-key
-[openai-11-11-6]: openai-codex/11-context-management/README.md#116-the-case-facts-block
-[openai-02-2-3]: openai-codex/02-function-calling-and-structured-outputs/README.md#23-strict-mode-schema-rules
-[openai-01-1-9]: openai-codex/01-responses-api-fundamentals/README.md#19-playground-to-code-sampling-and-non-determinism
-[openai-09]: openai-codex/09-escalation-human-in-the-loop/README.md
-[openai-03-3-3-2]: openai-codex/03-agents-sdk-and-agents-api/README.md#knowledge-and-behavior-where-rag-and-fine-tuned-models-plug-into-an-agent
-[openai-04-4-1]: openai-codex/04-built-in-tools-and-mcp/README.md#41-the-tool-landscape-hosted-client-executed-and-mcp
-[openai-04-4-2]: openai-codex/04-built-in-tools-and-mcp/README.md#42-web-search
-[openai-04-4-4]: openai-codex/04-built-in-tools-and-mcp/README.md#44-code-execution-hosted-shell-code-interpreter-local-shell-apply_patch
-[openai-04-4-5]: openai-codex/04-built-in-tools-and-mcp/README.md#45-computer-use-and-image-generation
-[openai-04-4-7]: openai-codex/04-built-in-tools-and-mcp/README.md#47-remote-mcp-servers-in-the-responses-api
-[openai-07-7-5]: openai-codex/07-batch-and-cost/README.md#75-sla-planning-and-choosing-sync-background-flex-or-batch
-[claude-10-10-8]: anthropic-claude/10-multi-agent-error-handling/README.md#108-timeouts-budgets-and-graceful-degradation-expanded-beyond-the-guide
-[claude-08-8-8]: anthropic-claude/08-task-decomposition/README.md#88-fan-out-in-code-orchestrator-workers-with-asyncio-and-the-messages-api
-[claude-01]: anthropic-claude/01-claude-api-fundamentals/README.md
-[claude-09-why-this-matters]: anthropic-claude/09-escalation-human-in-the-loop/README.md#why-this-matters-for-a-solution-architect
-[claude-07-7-11]: anthropic-claude/07-message-batches/README.md#711-operations-rate-limits-retention-privacy-and-platforms
-[anthropic-exam-prep-cpn-learning-path]: anthropic-claude/exam-prep/README.md#claude-partner-network-learning-path
-[claude-01-prerequisites]: anthropic-claude/01-claude-api-fundamentals/README.md#prerequisites
-[anthropic-exam-prep-course-checkpoints]: anthropic-claude/exam-prep/README.md#course-checkpoints
-[claude-01-1-2]: anthropic-claude/01-claude-api-fundamentals/README.md#12-message-roles-alternation-and-stateless-conversations
-[claude-01-1-4]: anthropic-claude/01-claude-api-fundamentals/README.md#14-the-system-prompt
-[claude-02]: anthropic-claude/02-tool-use/README.md
-[claude-01-self-check]: anthropic-claude/01-claude-api-fundamentals/README.md#self-check
-[claude-06-self-check]: anthropic-claude/06-prompt-engineering/README.md#self-check
-[claude-02-anthropic-schema-client-tools-]: anthropic-claude/02-tool-use/README.md#anthropic-schema-client-tools-in-brief
-[claude-02-server-tools-what-changes-in-t]: anthropic-claude/02-tool-use/README.md#server-tools-what-changes-in-the-loop
-[claude-02-self-check]: anthropic-claude/02-tool-use/README.md#self-check
-[claude-04-prerequisites]: anthropic-claude/04-model-context-protocol/README.md#prerequisites
-[claude-04-4-5-2]: anthropic-claude/04-model-context-protocol/README.md#resource-templates-mime-types-and-argument-completion
-[claude-04-4-5-3]: anthropic-claude/04-model-context-protocol/README.md#prompts-in-the-client-and-context-injection
-[claude-04-cheat-sheet]: anthropic-claude/04-model-context-protocol/README.md#architect-decision-cheat-sheet
-[claude-04-self-check]: anthropic-claude/04-model-context-protocol/README.md#self-check
-[claude-03-environment-inspection]: anthropic-claude/03-agent-sdk/README.md#environment-inspection-let-the-agent-see-what-its-actions-did
-[claude-05-5-7]: anthropic-claude/05-claude-code/README.md#57-compact-and-managing-the-context-window
-[claude-05-self-check]: anthropic-claude/05-claude-code/README.md#self-check
-[claude-04-why-this-matters]: anthropic-claude/04-model-context-protocol/README.md#why-this-matters-for-a-solution-architect
-[claude-04]: anthropic-claude/04-model-context-protocol/README.md
-[claude-02-the-batch-tool-pattern-legacy]: anthropic-claude/02-tool-use/README.md#the-batch-tool-pattern-legacy
-[anthropic-exam-prep-courses-each-certifi]: anthropic-claude/exam-prep/README.md#courses-each-certification-recommends
-[anthropic-exam-prep-on-demand-library]: anthropic-claude/exam-prep/README.md#partner-network-connect-on-demand-library
-[openai-07-7-6]: openai-codex/07-batch-and-cost/README.md#76-service-tiers-service_tier
-[openai-11-11-3]: openai-codex/11-context-management/README.md#113-truncation-the-blunt-instrument
-[openai-06-6-8]: openai-codex/06-prompt-engineering-and-evals/README.md#68-prompts-as-versioned-code
-[openai-06-6-5]: openai-codex/06-prompt-engineering-and-evals/README.md#65-prompt-chaining
-[openai-02-2-2]: openai-codex/02-function-calling-and-structured-outputs/README.md#22-defining-function-tools-responses-vs-chat-completions-shape
-[openai-10-10-4]: openai-codex/10-multi-agent-error-handling/README.md#104-tool-errors-as-data
-[claude-13-13-9]: anthropic-claude/13-claude-code-builtin-tools/README.md#139-other-current-built-in-tools-beyond-the-guide
+[openai-08-8-4]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#84-parallelization-fan-out-voting-and-parallel-tool-calls
+[openai-08-8-8]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#88-hosted-subagents-responses-api-multi-agent-agents-api-codex
+[openai-01-1-1]: openai-codex-solution-architect/01-responses-api-fundamentals/README.md#11-anatomy-of-a-responses-api-request
+[openai-06-6-1]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#61-instructions-roles-and-message-formatting
+[openai-06-6-6]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#66-validation-and-retry-with-feedback
+[openai-08-8-6]: openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#86-evaluator-optimizer-loops
+[openai-07-7-9]: openai-codex-solution-architect/07-batch-and-cost/README.md#79-retries-and-backoff
+[openai-05-5-4]: openai-codex-solution-architect/05-codex/README.md#54-sandbox-modes-and-approval-policies
+[openai-05-5-8]: openai-codex-solution-architect/05-codex/README.md#58-mcp-in-codex
+[openai-05-5-6]: openai-codex-solution-architect/05-codex/README.md#56-skills-and-why-custom-prompts-are-deprecated
+[openai-05-5-7]: openai-codex-solution-architect/05-codex/README.md#57-hooks-subagents-and-plugins-concept-level
+[openai-05-5-11]: openai-codex-solution-architect/05-codex/README.md#511-the-codex-sdk-python
+[openai-05-5-9]: openai-codex-solution-architect/05-codex/README.md#59-codex-exec-codex-in-ci-and-scripts
+[openai-05-5-10]: openai-codex-solution-architect/05-codex/README.md#510-github-openaicodex-actionv1-and-codex-review
+[prerequisites-step-8]: ai-architect-foundations/README.md#step-8--jupyter-or-vs-code
+[prerequisites-step-5]: ai-architect-foundations/README.md#step-5--get-an-openai-api-key
+[openai-11-11-6]: openai-codex-solution-architect/11-context-management/README.md#116-the-case-facts-block
+[openai-02-2-3]: openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md#23-strict-mode-schema-rules
+[openai-01-1-9]: openai-codex-solution-architect/01-responses-api-fundamentals/README.md#19-playground-to-code-sampling-and-non-determinism
+[openai-09]: openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md
+[openai-03-3-3-2]: openai-codex-solution-architect/03-agents-sdk-and-agents-api/README.md#knowledge-and-behavior-where-rag-and-fine-tuned-models-plug-into-an-agent
+[openai-04-4-1]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#41-the-tool-landscape-hosted-client-executed-and-mcp
+[openai-04-4-2]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#42-web-search
+[openai-04-4-4]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#44-code-execution-hosted-shell-code-interpreter-local-shell-apply_patch
+[openai-04-4-5]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#45-computer-use-and-image-generation
+[openai-04-4-7]: openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md#47-remote-mcp-servers-in-the-responses-api
+[openai-07-7-5]: openai-codex-solution-architect/07-batch-and-cost/README.md#75-sla-planning-and-choosing-sync-background-flex-or-batch
+[claude-10-10-8]: anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#108-timeouts-budgets-and-graceful-degradation-expanded-beyond-the-guide
+[claude-08-8-8]: anthropic-claude-solution-architect/08-task-decomposition/README.md#88-fan-out-in-code-orchestrator-workers-with-asyncio-and-the-messages-api
+[claude-01]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md
+[claude-09-why-this-matters]: anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#why-this-matters-for-a-solution-architect
+[claude-07-7-11]: anthropic-claude-solution-architect/07-message-batches/README.md#711-operations-rate-limits-retention-privacy-and-platforms
+[anthropic-exam-prep-cpn-learning-path]: anthropic-claude-solution-architect/exam-prep/README.md#claude-partner-network-learning-path
+[claude-01-prerequisites]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#prerequisites
+[anthropic-exam-prep-course-checkpoints]: anthropic-claude-solution-architect/exam-prep/README.md#course-checkpoints
+[claude-01-1-2]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#12-message-roles-alternation-and-stateless-conversations
+[claude-01-1-4]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#14-the-system-prompt
+[claude-02]: anthropic-claude-solution-architect/02-tool-use/README.md
+[claude-01-self-check]: anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#self-check
+[claude-06-self-check]: anthropic-claude-solution-architect/06-prompt-engineering/README.md#self-check
+[claude-02-anthropic-schema-client-tools-]: anthropic-claude-solution-architect/02-tool-use/README.md#anthropic-schema-client-tools-in-brief
+[claude-02-server-tools-what-changes-in-t]: anthropic-claude-solution-architect/02-tool-use/README.md#server-tools-what-changes-in-the-loop
+[claude-02-self-check]: anthropic-claude-solution-architect/02-tool-use/README.md#self-check
+[claude-04-prerequisites]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#prerequisites
+[claude-04-4-5-2]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#resource-templates-mime-types-and-argument-completion
+[claude-04-4-5-3]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#prompts-in-the-client-and-context-injection
+[claude-04-cheat-sheet]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#architect-decision-cheat-sheet
+[claude-04-self-check]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#self-check
+[claude-03-environment-inspection]: anthropic-claude-solution-architect/03-agent-sdk/README.md#environment-inspection-let-the-agent-see-what-its-actions-did
+[claude-05-5-7]: anthropic-claude-solution-architect/05-claude-code/README.md#57-compact-and-managing-the-context-window
+[claude-05-self-check]: anthropic-claude-solution-architect/05-claude-code/README.md#self-check
+[claude-04-why-this-matters]: anthropic-claude-solution-architect/04-model-context-protocol/README.md#why-this-matters-for-a-solution-architect
+[claude-04]: anthropic-claude-solution-architect/04-model-context-protocol/README.md
+[claude-02-the-batch-tool-pattern-legacy]: anthropic-claude-solution-architect/02-tool-use/README.md#the-batch-tool-pattern-legacy
+[anthropic-exam-prep-courses-each-certifi]: anthropic-claude-solution-architect/exam-prep/README.md#courses-each-certification-recommends
+[anthropic-exam-prep-on-demand-library]: anthropic-claude-solution-architect/exam-prep/README.md#partner-network-connect-on-demand-library
+[openai-07-7-6]: openai-codex-solution-architect/07-batch-and-cost/README.md#76-service-tiers-service_tier
+[openai-11-11-3]: openai-codex-solution-architect/11-context-management/README.md#113-truncation-the-blunt-instrument
+[openai-06-6-8]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#68-prompts-as-versioned-code
+[openai-06-6-5]: openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#65-prompt-chaining
+[openai-02-2-2]: openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md#22-defining-function-tools-responses-vs-chat-completions-shape
+[openai-10-10-4]: openai-codex-solution-architect/10-multi-agent-error-handling/README.md#104-tool-errors-as-data
+[claude-13-13-9]: anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#139-other-current-built-in-tools-beyond-the-guide
 [capstone-03-3-1]: applied-ai-architect/capstones/03-extraction-pipeline-at-scale/README.md#31-the-synthetic-corpus-and-its-labels
 [capstone-01-where-each-guarantee-lives]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#where-each-guarantee-lives
 [capstone-01-self-assessment-rubric]: applied-ai-architect/capstones/01-support-resolution-agent/README.md#self-assessment-rubric
-[openai-05-5-3]: openai-codex/05-codex/README.md#53-configtoml-layers-precedence-profiles-and-trust
-[claude-11-concepts]: anthropic-claude/11-context-management/README.md#concepts
+[openai-05-5-3]: openai-codex-solution-architect/05-codex/README.md#53-configtoml-layers-precedence-profiles-and-trust
+[claude-11-concepts]: anthropic-claude-solution-architect/11-context-management/README.md#concepts
 [capstone-02-claude-vs-openai-comparison]: applied-ai-architect/capstones/02-multi-agent-research-with-provenance/README.md#claude-vs-openai-comparison

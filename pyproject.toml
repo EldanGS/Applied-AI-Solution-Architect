@@ -1,0 +1,20 @@
+[project]
+name = "ai-solution-architect"
+version = "0.1.0"
+description = "Applied AI Solution Architect: Anthropic Claude and OpenAI Codex certification-prep journal"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.14,<3",
+    "claude-agent-sdk>=0.2.189",
+    "httpx>=0.28",
+    "httpx2>=2.13",
+    "ipykernel>=7.4",
+    "jupyterlab>=4.6",
+    "mcp>=2.3",
+    "openai>=3.53",
+    "openai-agents>=0.26",
+    "pydantic>=2.13",
+    "python-dotenv>=1.2",
+    "pyyaml>=6.0",
+]

@@ -19,7 +19,7 @@ The architect's job in one sentence: pick the **simplest shape that meets the re
 
 ## Prerequisites
 
-[00-prerequisites](../../00-prerequisites/README.md) (Python, `.env`) · Claude path chapters 01–04 or OpenAI path chapters 01–04 · strongly recommended: [Claude 08 — Task decomposition](../../anthropic-claude/08-task-decomposition/README.md) (the workflow pattern catalog) and [Claude 10 — Error handling](../../anthropic-claude/10-multi-agent-error-handling/README.md) (error categories and SDK retries).
+[ai-architect-foundations](../../ai-architect-foundations/README.md) (Python, `.env`) · Claude path chapters 01–04 or OpenAI path chapters 01–04 · strongly recommended: [Claude 08 — Task decomposition](../../anthropic-claude-solution-architect/08-task-decomposition/README.md) (the workflow pattern catalog) and [Claude 10 — Error handling](../../anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md) (error categories and SDK retries).
 
 ## Concepts
 
@@ -86,7 +86,7 @@ def handle(request: dict, llm: LLM, trace: list) -> dict:
 
 ### 4.2 Augmented LLM, workflow or agent
 
-[Claude 08 §8.6–8.7](../../anthropic-claude/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy) and [OpenAI 08 §8.1](../../openai-codex/08-task-decomposition-and-orchestration/README.md#81-workflows-vs-agents-choosing-a-decomposition-shape) teach the patterns. Here is the architect's question: **what does each level of autonomy cost the customer?**
+[Claude 08 §8.6–8.7](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy) and [OpenAI 08 §8.1](../../openai-codex-solution-architect/08-task-decomposition-and-orchestration/README.md#81-workflows-vs-agents-choosing-a-decomposition-shape) teach the patterns. Here is the architect's question: **what does each level of autonomy cost the customer?**
 
 | | Augmented LLM call | Workflow | Agent |
 |---|---|---|---|
@@ -103,7 +103,7 @@ Four questions settle most cases:
 
 1. Can you write the steps down before the request arrives? Yes → workflow.
 2. Does the number of steps depend on what tools return? Yes → agent.
-3. Are actions reversible and cheap to check? If not, keep a human approval in front of them, whatever the level ([Claude 09](../../anthropic-claude/09-escalation-human-in-the-loop/README.md)).
+3. Are actions reversible and cheap to check? If not, keep a human approval in front of them, whatever the level ([Claude 09](../../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md)).
 4. Does an augmented call already meet the success metric on the eval set? Then stop there.
 
 > **Exam trap:** "Use an agent so the system can handle anything" is rarely right. Autonomy adds cost, latency variance and new failure modes. Choose it only when the problem is **open-ended**, and justify it with an eval result, not with flexibility.
@@ -116,7 +116,7 @@ A **reference architecture** (blueprint) is a tested answer to a recurring probl
 |---|---|---|---|---|---|
 | **Grounded Q&A assistant** | Answer questions from the customer's documents | Augmented call | Retrieval (hybrid search, reranking), citations, refusal when nothing relevant is found | Answers only from retrieved sources | [Chapter 06](../06-rag-pipelines/README.md) (07 and capstone 05 planned) |
 | **Extraction pipeline** | Turn many documents into records | Workflow (often batched) | Strict schema, validation and repair, batch API, confidence routing | Nullable fields, not invented values | [Capstone 03](../capstones/03-extraction-pipeline-at-scale/README.md) |
-| **Triage and routing** | Sort requests into known queues | Workflow (router) | Cheap classifier model, `other` category, per-route handlers | An "unclear" route to a human | [Claude 08 §8.6](../../anthropic-claude/08-task-decomposition/README.md#86-the-workflow-pattern-catalog) |
+| **Triage and routing** | Sort requests into known queues | Workflow (router) | Cheap classifier model, `other` category, per-route handlers | An "unclear" route to a human | [Claude 08 §8.6](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#86-the-workflow-pattern-catalog) |
 | **Resolution agent** | Resolve a customer issue with account tools | Agent | Tool loop, preconditions in code, structured escalation | Policy enforced in code, not in the prompt | [Capstone 01](../capstones/01-support-resolution-agent/README.md) |
 | **Research system** | Broad questions across many sources | Orchestrator-workers | Coordinator, scoped subagents, provenance per claim | Coverage check and claim-to-source mapping | [Capstone 02](../capstones/02-multi-agent-research-with-provenance/README.md) |
 | **Coding agent for a team** | Change and review code | Agent in a harness | Claude Code or Codex, shared config, CI review | Sandbox, permissions and independent review | [Capstone 04](../capstones/04-coding-agents-for-a-team/README.md) |
@@ -145,14 +145,14 @@ An **entry point** is where people or code touch the vendor platform. Choose it 
 | **Coding agent** | Claude Code | Codex | Developers, CI | The work is in a repository or a terminal |
 | **Integration surface** | MCP servers and connectors; Claude Code and Cowork plugins | MCP servers; ChatGPT and Codex plugins (skills + MCP servers + optional UI) | Platform teams | One capability should be available in many of the entry points above |
 
-Rule of thumb: **start at the highest-level entry point that meets the requirement and move down only for control** you can name (custom UI, your own data store, a deterministic flow, strict latency). A "chat with our policies" request for 200 employees is usually a workspace project, not a custom app. Which cloud runs the model (Bedrock, Google Cloud, Microsoft Foundry, Azure) is a separate decision, taught in chapter 14 of this track; the API surface stays almost the same ([Claude 01 §1.8](../../anthropic-claude/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms)).
+Rule of thumb: **start at the highest-level entry point that meets the requirement and move down only for control** you can name (custom UI, your own data store, a deterministic flow, strict latency). A "chat with our policies" request for 200 employees is usually a workspace project, not a custom app. Which cloud runs the model (Bedrock, Google Cloud, Microsoft Foundry, Azure) is a separate decision, taught in chapter 14 of this track; the API surface stays almost the same ([Claude 01 §1.8](../../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#18-access-paths-sdks-raw-rest-async-clients-and-cloud-platforms)).
 
 ### 4.5 Integration mechanisms: MCP, API/CLI or agent-to-agent
 
 Every external system the solution touches needs a connection. There are three families:
 
 - **Direct API or CLI.** Your code calls the system (a REST endpoint behind a function tool, or a command such as `gh` or `aws` that a coding agent runs in its shell). No extra protocol.
-- **MCP (Model Context Protocol).** The system is wrapped once as an **MCP server** exposing tools, resources and prompts; any MCP client (Claude Code, Claude Agent SDK, the Messages API MCP connector, the Responses API remote MCP tool, the OpenAI Agents SDK, Codex) can use it ([Claude 04](../../anthropic-claude/04-model-context-protocol/README.md), [OpenAI 04](../../openai-codex/04-built-in-tools-and-mcp/README.md)).
+- **MCP (Model Context Protocol).** The system is wrapped once as an **MCP server** exposing tools, resources and prompts; any MCP client (Claude Code, Claude Agent SDK, the Messages API MCP connector, the Responses API remote MCP tool, the OpenAI Agents SDK, Codex) can use it ([Claude 04](../../anthropic-claude-solution-architect/04-model-context-protocol/README.md), [OpenAI 04](../../openai-codex-solution-architect/04-built-in-tools-and-mcp/README.md)).
 - **Agent-to-agent (A2A).** The other side is an **autonomous agent** owned by another team or vendor. The [A2A protocol](https://a2a-protocol.org/latest/) (v1.0; Google donated it to the Linux Foundation, which also hosts MCP) lets an agent publish an **Agent Card** (`/.well-known/agent-card.json`: skills, endpoint, auth) and accept **tasks** that move through states such as working, input-required, completed and failed. A2A's own summary: MCP connects an agent to its tools; A2A connects agents to each other.
 
 | Question | Direct API / CLI | MCP | Agent-to-agent |
@@ -175,7 +175,7 @@ def pick_integration(other_side_reasons: bool, clients: int,
     return "api"                      # one app: a function tool is enough
 ```
 
-- **CLI is often the cheapest choice for coding agents.** A well-known CLI costs no tool definitions in context and is already permissioned; an MCP server is worth it when it adds something the CLI cannot (an index, auth the agent should not hold, data outside the machine). See [Claude 13 §13.8](../../anthropic-claude/13-claude-code-builtin-tools/README.md#138-built-in-tools-vs-mcp-tools).
+- **CLI is often the cheapest choice for coding agents.** A well-known CLI costs no tool definitions in context and is already permissioned; an MCP server is worth it when it adds something the CLI cannot (an index, auth the agent should not hold, data outside the machine). See [Claude 13 §13.8](../../anthropic-claude-solution-architect/13-claude-code-builtin-tools/README.md#138-built-in-tools-vs-mcp-tools).
 - **Many MCP tools cost context.** Every connected tool's definition competes for the window; use tool search or deferred loading and keep tool sets small per agent.
 - **Same contract, three surfaces.** Define the capability once (name, description, JSON schema) and render it as a Claude tool, an OpenAI function tool or an MCP tool. The practice notebook does this.
 
@@ -187,7 +187,7 @@ LLM systems fail like any distributed system, plus two new ways: outputs that ar
 
 | Pattern | Protects against | Where it sits | Notes |
 |---|---|---|---|
-| **Retry with backoff and jitter** | 429, 5xx, 529 overloaded, timeouts | The SDK client | Both SDKs retry **twice by default** with backoff from 0.5 s (max 8 s) and honor `retry-after`. Let **one layer** own retries ([Claude 10 §10.2](../../anthropic-claude/10-multi-agent-error-handling/README.md#102-error-categories-and-the-retryable-flag), [OpenAI 10 §10.2](../../openai-codex/10-multi-agent-error-handling/README.md#102-openai-client-errors-retries-and-timeouts)) |
+| **Retry with backoff and jitter** | 429, 5xx, 529 overloaded, timeouts | The SDK client | Both SDKs retry **twice by default** with backoff from 0.5 s (max 8 s) and honor `retry-after`. Let **one layer** own retries ([Claude 10 §10.2](../../anthropic-claude-solution-architect/10-multi-agent-error-handling/README.md#102-error-categories-and-the-retryable-flag), [OpenAI 10 §10.2](../../openai-codex-solution-architect/10-multi-agent-error-handling/README.md#102-openai-client-errors-retries-and-timeouts)) |
 | **Timeouts and deadlines** | Hung calls, runaway loops | Per call, per step, per request | Default SDK timeout is 10 minutes: set your own. Cap agent turns and spend |
 | **Fallback** | A model or vendor is down or too slow | Around the model call | Another model tier, the other vendor (behind 4.7's interface), a cached answer, or a human queue. Each fallback path needs its own eval pass |
 | **Circuit breaker** | Hammering a failing dependency | Around each dependency | After N failures, fail fast for a cool-down, then let one trial call through (half-open) |

@@ -224,3 +224,6 @@ __marimo__/
 
 # Local publishing notes (YouTube/social copy), not part of the course
 presentations/**/publish-kit.md
+
+# CCAR-F drill progress (local, per learner)
+.ccar_f_progress.json

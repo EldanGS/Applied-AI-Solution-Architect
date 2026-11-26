@@ -1,17 +1,17 @@
 # Capstones: End-to-End Builds in Claude and OpenAI
 
-> **Serves:** CCAR-F (all six official scenarios and all four preparation exercises), CCAR-P (the "build one end-to-end solution" advice), OpenAI Academy course deliverables, and the role competency matrix · **Status:** capstones 01–04 in progress, 05–06 planned · **Facts checked:** 2026-10-03
+> **Serves:** CCAR-F (all six official scenarios and all four preparation exercises), CCAR-P (the "build one end-to-end solution" advice), OpenAI Academy course deliverables, and the role competency matrix · **Status:** capstones 01–04 in progress, 05–06 planned · **Facts checked:** 2026-11-26
 
 A chapter teaches one topic. A capstone gives you **one customer problem** and asks you to solve it the way an applied AI architect would. You scope it, design it, build it, measure it, make it safe, and explain the trade-offs. Each capstone pulls together several chapters from all three tracks. It is built **twice, once on Claude and once on OpenAI**, on the same data, tools and evals, so the comparison is fair. What you finish with is a portfolio piece you can walk an interviewer through.
 
 ```mermaid
 flowchart LR
-    subgraph CL["anthropic-claude/"]
+    subgraph CL["anthropic-claude-solution-architect/"]
         A1["02 Tool use · 03 Agent SDK<br/>04 MCP · 05 Claude Code"]
         A2["06 Prompting · 07 Batches<br/>08 Decomposition · 09 Escalation"]
         A3["10 Errors · 11 Context<br/>12 Provenance"]
     end
-    subgraph OA["openai-codex/"]
+    subgraph OA["openai-codex-solution-architect/"]
         O1["02 Function calling · 03 Agents SDK<br/>04 Tools and MCP · 05 Codex"]
         O2["06 Prompting and evals · 07 Batch<br/>08 Orchestration · 09 Escalation"]
         O3["10 Errors · 11 Context"]
@@ -74,7 +74,7 @@ Every capstone also covers a top-demanded role competency that no exam tests dir
 
 ## Mapping to the official CCAR-F scenarios and exercises
 
-The CCAR-F exam guide (v1.0) lists **six scenarios**. Each exam draws four of them at random. The guide also describes **four preparation exercises**. Capstones 01–04 cover every scenario and every exercise, so whichever four scenarios you get, you will have built a system like it.
+The CCAR-F exam guide (v1.1, effective November 2026; the scenarios are unchanged from v1.0) lists **six scenarios**. Each exam draws four of them at random. The guide also describes **four preparation exercises**. Capstones 01–04 cover every scenario and every exercise, so whichever four scenarios you get, you will have built a system like it.
 
 | Official item | Name in the exam guide | Primary domains | Capstone |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Each brief below is the short version. The capstone's own README has the full cu
 - **Claude stack:** `CLAUDE.md`, `.claude/rules/`, `.claude/skills/`, `.mcp.json`, plan mode, and headless `claude -p` in CI.
 - **OpenAI stack:** `AGENTS.md`, Codex skills, MCP in `config.toml`, approval and sandbox policies, and `codex exec` or `openai/codex-action@v1` in CI.
 - **Measure:** review precision (real issues vs noise), test pass rates, how well the config respects least privilege, and how fast a new teammate gets the same results.
-- **Note: changed since the guide.** The official exercise talks about "allowed-tools restrictions" on a skill. In current Claude Code, `allowed-tools` in a skill pre-approves tools but does not remove the others. Use `disallowed-tools` to take tools away (see [Claude 05](../../anthropic-claude/05-claude-code/README.md)).
+- **Note: changed since the guide.** The official exercise talks about "allowed-tools restrictions" on a skill. In current Claude Code, `allowed-tools` in a skill pre-approves tools but does not remove the others. Use `disallowed-tools` to take tools away (see [Claude 05](../../anthropic-claude-solution-architect/05-claude-code/README.md)).
 
 ### 05 · Enterprise RAG assistant (planned)
 
@@ -169,7 +169,7 @@ capstones/NN-<name>/
 
 ### `01_practice.ipynb`: the guided build
 
-- Runs **offline first.** Shared fixtures (customers, documents, repositories, labelled conversations) and simulated model clients let the whole build, the graders and the comparison run without API keys or cost. Simulated clients return scripted responses for the agent loop, in the same way as the `ScriptedModel` pattern in [OpenAI 10](../../openai-codex/10-multi-agent-error-handling/README.md).
+- Runs **offline first.** Shared fixtures (customers, documents, repositories, labelled conversations) and simulated model clients let the whole build, the graders and the comparison run without API keys or cost. Simulated clients return scripted responses for the agent loop, in the same way as the `ScriptedModel` pattern in [OpenAI 10](../../openai-codex-solution-architect/10-multi-agent-error-handling/README.md).
 - Builds the **shared layer first**: tool contracts, schemas, fixtures and the eval suite. Then it builds the Claude implementation, then the OpenAI implementation, both against the same eval suite.
 - **Live cells are opt-in.** Real API calls, cloud accounts, the `claude` and `codex` CLIs and paid sandboxes sit behind flags that default to `False`. Each such cell states its estimated cost. Capstones 01, 02 and 04 rely on agent runtimes or CLIs for their live parts, so their offline versions simulate those runtimes.
 - Ends with a **comparison table** produced by the eval suite (quality, cost, latency per stack) and a written recommendation.
@@ -237,7 +237,7 @@ Capstones are graded like a design review, not like a quiz. The rubric rewards *
 
 ## Certification coverage
 
-This overview page maps the six official CCAR-F scenarios to the capstones; it does not teach them on its own. The exercise steps (`CCAR-F/EX1/1` to `CCAR-F/EX4/5`), the OpenAI Academy deliverables and the role competencies are mapped in each capstone's own "Certification coverage" section, where the work is done. The primary home of every scenario is the CCAR-F study path in [`anthropic-claude/exam-prep/ccar-f`](../../anthropic-claude/exam-prep/ccar-f/README.md).
+This overview page maps the six official CCAR-F scenarios to the capstones; it does not teach them on its own. The exercise steps (`CCAR-F/EX1/1` to `CCAR-F/EX4/5`), the OpenAI Academy deliverables and the role competencies are mapped in each capstone's own "Certification coverage" section, where the work is done. The primary home of every scenario is the CCAR-F study path in [`anthropic-claude-solution-architect/exam-prep/ccar-f`](../../anthropic-claude-solution-architect/exam-prep/ccar-f/README.md).
 
 | Requirement ID | What it asks (short) | Where in this chapter | Depth (Primary/Supporting) |
 |---|---|---|---|

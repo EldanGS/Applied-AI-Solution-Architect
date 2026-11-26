@@ -1,7 +1,9 @@
 # Chapter 01 — AI fluency, prompting and output validation
 
-> **Serves:** CCAO-F D1 Prompting and Task Execution (**14%**), D2 Output Evaluation and Validation (**21%**), D7 Troubleshooting and Optimization (**10%**) · Anthropic Academy AI Fluency courses and AI Capabilities and Limitations · OpenAI Academy AI Foundations · groundwork for the PROMPT and SAFE role areas
+> **Serves:** CCAO-F D1 Prompting and Task Execution (**14%**), D2 Output Evaluation and Validation (**21%**), D7 Troubleshooting and Optimization (**10%**) · Claude Academy (formerly Anthropic Academy) AI Fluency courses and AI Capabilities and Limitations · OpenAI Academy AI Foundations · groundwork for the PROMPT and SAFE role areas
 > **Est. time:** 4–5 hours (reading + 2 notebooks) · **Status:** [ ] not started
+
+> **Note: changed since 2026-10-03.** The CCAO-F weights above are the blueprint for tests taken through 6 December 2026. From 7 December 2026 the exam has 70 items (60 scored) in 6 domains, including D1 Task Definition and Prompting (15%) and D2 Output Evaluation and Quality Control (20%); Troubleshooting is no longer a domain of its own. The skills in this chapter do not change, but the domain labels here follow the earlier blueprint.
 
 Every AI project starts with a person asking a model for something and deciding whether the answer is good enough. This chapter teaches that skill in a vendor-neutral way: how to decide what to hand to AI, how to describe it, how to judge the result, and how to take responsibility for what you ship. It works the same in Claude and ChatGPT. An architect needs it twice: to do their own work well, and to teach a customer's team to do the same.
 
@@ -15,7 +17,7 @@ Every AI project starts with a person asking a model for something and deciding 
 
 ## Prerequisites
 
-[00-prerequisites](../../00-prerequisites/README.md) (Python, `.env`; read [2.6 Hallucination](../../00-prerequisites/README.md#26-hallucination) and [2.9 Next-token generation](../../00-prerequisites/README.md#29-next-token-generation)). No API knowledge is needed: the API-level versions of these ideas are in [Claude 06](../../anthropic-claude/06-prompt-engineering/README.md) and [OpenAI 06](../../openai-codex/06-prompt-engineering-and-evals/README.md).
+[ai-architect-foundations](../../ai-architect-foundations/README.md) (Python, `.env`; read [2.6 Hallucination](../../ai-architect-foundations/README.md#26-hallucination) and [2.9 Next-token generation](../../ai-architect-foundations/README.md#29-next-token-generation)). No API knowledge is needed: the API-level versions of these ideas are in [Claude 06](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md) and [OpenAI 06](../../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md).
 
 ## Concepts
 
@@ -98,7 +100,7 @@ def render(brief: dict[str, str]) -> str:
                        for c in COMPONENTS if brief.get(c, "").strip())
 ```
 
-The API-level version (XML tags, system vs user, output constraints) is [Claude 06 §6.10](../../anthropic-claude/06-prompt-engineering/README.md#610-the-prompt-structure-toolkit-expanded-beyond-the-guide) and [OpenAI 06 §6.13](../../openai-codex/06-prompt-engineering-and-evals/README.md#613-the-prompt-structure-toolkit).
+The API-level version (XML tags, system vs user, output constraints) is [Claude 06 §6.10](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#610-the-prompt-structure-toolkit-expanded-beyond-the-guide) and [OpenAI 06 §6.13](../../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#613-the-prompt-structure-toolkit).
 
 ### 1.5 Adding useful context
 
@@ -128,7 +130,7 @@ The same structure adapts to the kind of work. Each type has its own most import
 | **Summarizing** | The source and what the reader needs | Key points in a set length | Every point is in the source; nothing important missing |
 | **Planning** | The goal, the deadline, the resources | Steps with owners and dates | Dependencies and dates are realistic |
 
-Two habits help across types. **Split mixed tasks** ("analyze these survey results, then draft an email to the team" is two requests, see [Claude 08 §8.11](../../anthropic-claude/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens)). **Separate generating from judging**: brainstorm first, then evaluate the list against your criteria. Asking for "the single best name" in one go tends to return one safe, average option.
+Two habits help across types. **Split mixed tasks** ("analyze these survey results, then draft an email to the team" is two requests, see [Claude 08 §8.11](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#811-decomposition-for-everyday-claude-use-associate-lens)). **Separate generating from judging**: brainstorm first, then evaluate the list against your criteria. Asking for "the single best name" in one go tends to return one safe, average option.
 
 ### 1.7 Discernment: accuracy, completeness, consistency and bias
 
@@ -163,7 +165,7 @@ def check_output(answer: str, source: str, required: list[str]) -> dict:
     }
 ```
 
-A clean result does not prove the output is right. It only tells you where to look first. Citations and claim-to-source mapping at scale are in [Claude 12](../../anthropic-claude/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide).
+A clean result does not prove the output is right. It only tells you where to look first. Citations and claim-to-source mapping at scale are in [Claude 12](../../anthropic-claude-solution-architect/12-provenance/README.md#1210-verifying-provenance-before-you-publish-expanded-beyond-the-guide).
 
 ### 1.8 When a human must verify
 
@@ -188,7 +190,7 @@ def review_level(stakes: str, external: bool, reversible: bool,
     return "self_check"             # a careful read by the author
 ```
 
-The architect's version of this decision, escalation inside an automated system, is [Claude 09 §9.1](../../anthropic-claude/09-escalation-human-in-the-loop/README.md#91-when-to-escalate) and [OpenAI 09 §9.1](../../openai-codex/09-escalation-human-in-the-loop/README.md#91-when-to-escalate).
+The architect's version of this decision, escalation inside an automated system, is [Claude 09 §9.1](../../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate) and [OpenAI 09 §9.1](../../openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#91-when-to-escalate).
 
 ### 1.9 Editing, comparing and formatting for the audience
 
@@ -209,7 +211,7 @@ def best(drafts: dict[str, str], **rubric) -> str:
     return max(drafts, key=lambda k: score(drafts[k], **rubric))
 ```
 
-**Choose the format for how it will be used.** Inline text for a quick answer you read once; a document (Claude artifacts, ChatGPT canvas) for something you will edit and share; a table for comparisons; structured data (CSV, JSON) for anything another tool or person will process. Rendering rules per content type are in [Claude 12 §12.4](../../anthropic-claude/12-provenance/README.md#124-render-by-content-type).
+**Choose the format for how it will be used.** Inline text for a quick answer you read once; a document (Claude artifacts, ChatGPT canvas) for something you will edit and share; a table for comparisons; structured data (CSV, JSON) for anything another tool or person will process. Rendering rules per content type are in [Claude 12 §12.4](../../anthropic-claude-solution-architect/12-provenance/README.md#124-render-by-content-type).
 
 ### 1.10 The Description-Discernment loop: diagnosing weak output
 
@@ -237,7 +239,7 @@ def promote(corrections: list[str], threshold: int = 3) -> list[str]:
     return [c for c, n in counts.most_common() if n >= threshold]
 ```
 
-Making a whole workflow efficient (shared context, formats and checks promoted into it) is [Chapter 02](../02-workflow-design-and-delegation/README.md); measuring prompt changes with evals is [Claude 06 §6.9](../../anthropic-claude/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide) and Chapter 08 (planned).
+Making a whole workflow efficient (shared context, formats and checks promoted into it) is [Chapter 02](../02-workflow-design-and-delegation/README.md); measuring prompt changes with evals is [Claude 06 §6.9](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide) and Chapter 08 (planned).
 
 ### 1.11 Diligence: own it, disclose it, deploy it carefully
 
@@ -369,8 +371,8 @@ def ask_openai(system: str, prompt: str) -> str:
 
 ## Official documentation
 
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy): the 4D framework and the three modes
-- [AI Capabilities and Limitations](https://anthropic.skilljar.com/ai-capabilities-and-limitations) (Anthropic Academy): the four model properties
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations) (Anthropic Academy): the 4D framework and the three modes
+- [AI Capabilities and Limitations](https://academy.claude.com/courses/ai-capabilities-and-limitations) (Anthropic Academy): the four model properties
 - [The AI Fluency Framework](https://aifluencyframework.org/) (Dakan and Feller): the framework and its licence
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (Claude docs): clear instructions, context, examples
 - [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) (Claude docs): grounding, quotes, "I don't know"

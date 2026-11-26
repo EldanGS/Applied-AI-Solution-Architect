@@ -6,21 +6,23 @@
 #   python -m pip install --upgrade pip
 #   pip install -r requirements.txt
 #
-# Pins are lower bounds checked against PyPI on 2026-10-03.
-# Upper bounds are left open on purpose so you get fixes; if a notebook
+# Pins are lower bounds checked against PyPI on 2026-11-26.
+# Upper bounds are left open on purpose so you get fixes, with one exception:
+# `anthropic` is capped below 3 because a new major can change the API version it
+# sends (2.x sends 2026-10-21, which rejects temperature/top_p/top_k). If a notebook
 # breaks after an upgrade, freeze a known-good set with `pip freeze > requirements.lock`.
 #
 # Optional per-chapter extras (embeddings, vector store, agent framework) live in
 # requirements-extras.txt; install them only when a chapter asks you to.
 
 # --- Anthropic (Claude) -------------------------------------------------------
-anthropic>=1.11            # Claude API client SDK (Messages, token counting, batches, files)
-claude-agent-sdk>=0.2.163  # Claude Agent SDK; bundles the Claude Code CLI binary, no Node.js needed
+anthropic>=2.14,<3        # Claude API client SDK (Messages, token counting, batches, files); sends API version 2026-10-21
+claude-agent-sdk>=0.2.189  # Claude Agent SDK; bundles the Claude Code CLI binary, no Node.js needed
 mcp>=2.3                   # Model Context Protocol Python SDK (servers + clients)
 
 # --- OpenAI -------------------------------------------------------------------
-openai>=3.24               # OpenAI API client SDK (Responses API, token counting)
-openai-agents>=0.23        # OpenAI Agents SDK (import name: `agents`)
+openai>=3.53               # OpenAI API client SDK (Responses API, token counting; GPT-6.2 IDs typed from 3.53)
+openai-agents>=0.26        # OpenAI Agents SDK (import name: `agents`)
 
 # --- Shared utilities ---------------------------------------------------------
 python-dotenv>=1.2         # load API keys from .env

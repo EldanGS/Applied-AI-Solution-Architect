@@ -1,6 +1,6 @@
 # Chapter 05 — Model strategy and customization trade-offs
 
-> **Serves:** OpenAI Academy Scope AI Solutions, Build with RAG and Optimize AI Application Performance; the OpenAI AI application development track; the model-choice side of CCAR-P solution design · **Role areas:** ARCH, TUNE, COMM · **Est. time:** 5–7 hours (reading + 2 notebooks) · **Status:** [ ] not started · **Facts checked:** 2026-11-06
+> **Serves:** OpenAI Academy Scope AI Solutions, Build with RAG and Optimize AI Application Performance; the OpenAI AI application development track; the model-choice side of CCAR-P solution design · **Role areas:** ARCH, TUNE, COMM · **Est. time:** 5–7 hours (reading + 2 notebooks) · **Status:** [ ] not started · **Facts checked:** 2026-11-26
 
 Customers ask an architect three model questions in almost every engagement: *which model should we use, should we fine-tune, and how do we avoid getting locked in?* This chapter gives you a repeatable way to answer all three with evidence instead of opinion. You start from the cheapest change that could fix the problem, measure every option on the customer's own eval set, and only pay for model training when the numbers say it is worth it. Everything here is vendor-neutral; where Claude and OpenAI differ, the chapter says how.
 
@@ -16,11 +16,11 @@ Customers ask an architect three model questions in almost every engagement: *wh
 
 ## Prerequisites
 
-[Claude 01 §1.7](../../anthropic-claude/01-claude-api-fundamentals/README.md#17-model-selection-basics) or [OpenAI 01 §1.7](../../openai-codex/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort) (model lineups, effort) · [OpenAI 06 §6.12](../../openai-codex/06-prompt-engineering-and-evals/README.md#612-error-analysis-judge-calibration-and-accuracy-targets) or [Claude 06 §6.9](../../anthropic-claude/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide) (prompting first, error analysis) · [Claude 08 §8.6](../../anthropic-claude/08-task-decomposition/README.md#86-the-workflow-pattern-catalog) (routing) · [OpenAI 07 §7.11](../../openai-codex/07-batch-and-cost/README.md#711-model-routing-and-cascades) (cascades). No ML background needed.
+[Claude 01 §1.7](../../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#17-model-selection-basics) or [OpenAI 01 §1.7](../../openai-codex-solution-architect/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort) (model lineups, effort) · [OpenAI 06 §6.12](../../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#612-error-analysis-judge-calibration-and-accuracy-targets) or [Claude 06 §6.9](../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#69-matching-the-strategy-to-the-task-and-iterating-expanded-beyond-the-guide) (prompting first, error analysis) · [Claude 08 §8.6](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#86-the-workflow-pattern-catalog) (routing) · [OpenAI 07 §7.11](../../openai-codex-solution-architect/07-batch-and-cost/README.md#711-model-routing-and-cascades) (cascades). No ML background needed.
 
 ## Concepts
 
-Snippets are plain Python. The notebooks run every one of them offline; the few live cells call `claude-sonnet-5-5`, `claude-haiku-4-5` or `gpt-6-luna` and are marked.
+Snippets are plain Python. The notebooks run every one of them offline; the few live cells call `claude-sonnet-5-5`, `claude-haiku-5-5` or `gpt-6-luna` and are marked.
 
 ### 5.1 The customization ladder: knowledge vs behavior
 
@@ -82,7 +82,7 @@ One model for everything is the baseline. A multi-model design must **beat that 
 | Pattern | How it works | Pays off when | Watch out for |
 |---|---|---|---|
 | **Static routing** | Each step or task type gets the cheapest model that passes *its* eval | Steps differ a lot in difficulty | One eval per step |
-| **Classifier routing** | A small model labels the request; code dispatches | Inputs fall into distinct groups ([Claude 08 §8.6](../../anthropic-claude/08-task-decomposition/README.md#86-the-workflow-pattern-catalog)) | Router errors; always keep an "other" route |
+| **Classifier routing** | A small model labels the request; code dispatches | Inputs fall into distinct groups ([Claude 08 §8.6](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#86-the-workflow-pattern-catalog)) | Router errors; always keep an "other" route |
 | **Cascade** | Cheap model first; a code gate (schema, business rules) escalates failures | Most items are easy and failures are **detectable** | Valid-looking wrong answers never escalate |
 | **Advisor** | A smaller model runs the loop and consults a frontier model on hard turns | Long serial work that is hard in a few places | Adds prompt tokens on every call; helps only if consulted |
 | **Orchestrator** | A frontier model plans and delegates bulk work to cheaper workers | Work fans out or is larger than one context | Coordination cost; loses on one dependent chain |
@@ -115,11 +115,12 @@ class Reply:
     truncated: bool
 
 class ClaudeChat:
-    def __init__(self, client, model): self.c, self.m = client, model
+    def __init__(self, client, model, **extra):  # per-model settings,
+        self.c, self.m, self.x = client, model, extra  # e.g. thinking
     def complete(self, system: str, user: str, max_tokens=1024) -> Reply:
         r = self.c.messages.create(
             model=self.m, max_tokens=max_tokens, system=system,
-            messages=[{"role": "user", "content": user}])
+            messages=[{"role": "user", "content": user}], **self.x)
         text = "".join(b.text for b in r.content if b.type == "text")
         return Reply(text, r.usage.input_tokens, r.usage.output_tokens,
                      r.stop_reason == "max_tokens")
@@ -144,6 +145,8 @@ What stays vendor-specific, from least to most lock-in:
 | Caching, batch, effort settings | Low: different APIs and prices | Configure per adapter; compare cost per successful task |
 | Hosted tools (file search, code execution, MCP connectors) | Low | Use them knowingly, or wrap your own tool |
 | Fine-tuned weights | None: they live on one platform and one base model | Keep the **training data and eval** portable instead |
+
+Per-model settings belong in the adapter, not in shared code. For example, Claude Haiku 5.5 thinks by default, so a classifier that allows only a few output tokens builds `ClaudeChat(client, "claude-haiku-5-5", thinking={"type": "disabled"})`, while Sonnet 5.5 rejects `disabled` and needs no such setting.
 
 Your most portable asset is the **eval suite**: with it, a vendor switch is a re-run and a diff, not a rewrite. For a full two-adapter build see [capstone 03](../capstones/03-extraction-pipeline-at-scale/README.md#architecture); a central LLM gateway (auth, routing, budgets) is planned for chapter 13.
 
@@ -248,13 +251,13 @@ class TunedModel:
 
 **Total cost of ownership** is more than the training bill: data labeling, training runs, evaluation, hosting (a dedicated endpoint or GPU for open-weight models), monitoring, and **re-tuning every time the base model is retired**. A fine-tune pays off when it lets you serve a cheaper model or a much shorter prompt at high volume and still clear the bar. Compare monthly savings with the one-off and recurring costs before you start.
 
-**Platform status (checked 2026-11-06):**
+**Platform status (checked 2026-11-26):**
 
 | Platform | Status | What it means |
 |---|---|---|
 | Claude API | No fine-tuning | Customize with prompts, retrieval, tools, skills and model choice |
 | Claude on Amazon Bedrock | Fine-tuning was offered for Claude 3 Haiku only | Check Bedrock's customization pages before promising it |
-| OpenAI self-serve fine-tuning | Closed to orgs that never fine-tuned (2026-05-07); closed to orgs with no fine-tuned-model inference in 60 days (2026-07-02); no new jobs for anyone from 2027-01-06 | Existing fine-tuned models keep serving until their base model is deprecated |
+| OpenAI self-serve fine-tuning | Closed to orgs that never fine-tuned (2026-05-07); closed to orgs with no fine-tuned-model inference in 60 days (2026-07-02); no new jobs for any org from **2026-12-15** (moved up from 2027-01-06) | Existing fine-tuned models keep serving until their base model is deprecated |
 | Open-weight models | Full control with PEFT/LoRA | You own hosting, scaling, security and upgrades |
 
 > **Exam trap:** For a new organization in late 2026, "fine-tune a GPT model on OpenAI" is not an available option. The answer is prompting, retrieval and model choice, or open-weight tuning if the case truly needs it.
@@ -268,7 +271,7 @@ Models change faster than projects. Turn that into a routine, not a surprise:
 - **Trigger** an eval run on every relevant event: a new model in a tier you use, a deprecation, a price change, or an API change.
 - **Recommend** in writing within a fixed time (say two weeks): eval results, cost per successful task, migration effort, risk, and a date.
 
-Real signals on 2026-11-06: Claude Haiku 5.5 (`claude-haiku-5-5`) is now listed as the current Haiku model, while Haiku 4.5's "not sooner than" date (2026-10-15) has passed, so a deprecation could now arrive with 60 days' notice. Claude Sonnet 4.5 retires on **2026-11-30**. Claude API version `2026-10-21` removed `temperature`, `top_p` and `top_k` (they return a 400). Each is a radar item with an owner.
+Real signals on 2026-11-06: Claude Haiku 5.5 (`claude-haiku-5-5`) is now listed as the current Haiku model, while Haiku 4.5's "not sooner than" date (2026-10-15) has passed, so a deprecation could now arrive with 60 days' notice. Claude Sonnet 4.5 retires on **2026-11-30**. Claude API version `2026-10-21` removed `temperature`, `top_p` and `top_k` (they return a 400). Since then (checked 2026-11-26): Claude Fable 5.2 launched on 2026-11-09 at a lower price than Fable 5.1; Claude Opus 4.5 was deprecated on 2026-11-23 and retires on 2027-01-22; OpenAI launched `gpt-6.2-astra` and `gpt-6.2-sol` on 2026-11-17 and moved the end of self-serve fine-tuning to 2026-12-15. Each is a radar item with an owner.
 
 ```python
 def radar(in_use: dict, today: date, window_days=90) -> list[str]:

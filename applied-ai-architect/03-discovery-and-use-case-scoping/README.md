@@ -16,7 +16,7 @@ Most AI projects that fail were scoped badly before any code was written: the wr
 
 ## Prerequisites
 
-[00-prerequisites](../../00-prerequisites/README.md) (Python, Pydantic) · Claude [01 §1.7](../../anthropic-claude/01-claude-api-fundamentals/README.md#17-model-selection-basics) or OpenAI [01 §1.7](../../openai-codex/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort) (model tiers) · Claude [08 §8.7](../../anthropic-claude/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy) (augmented call vs workflow vs agent) · Claude [07 §7.9](../../anthropic-claude/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice) or OpenAI [07 §7.10](../../openai-codex/07-batch-and-cost/README.md#710-cost-modeling-per-request-and-per-workload) (token cost modeling)
+[ai-architect-foundations](../../ai-architect-foundations/README.md) (Python, Pydantic) · Claude [01 §1.7](../../anthropic-claude-solution-architect/01-claude-api-fundamentals/README.md#17-model-selection-basics) or OpenAI [01 §1.7](../../openai-codex-solution-architect/01-responses-api-fundamentals/README.md#17-model-selection-and-reasoning-effort) (model tiers) · Claude [08 §8.7](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy) (augmented call vs workflow vs agent) · Claude [07 §7.9](../../anthropic-claude-solution-architect/07-message-batches/README.md#79-cost-modeling-batch-discount-prompt-caching-and-model-choice) or OpenAI [07 §7.10](../../openai-codex-solution-architect/07-batch-and-cost/README.md#710-cost-modeling-per-request-and-per-workload) (token cost modeling)
 
 ## Concepts
 
@@ -89,7 +89,7 @@ def extract_notes(vendor: str, transcript: str) -> DiscoveryNotes:
     return r.output_parsed
 ```
 
-The notebook adds the `stop_reason` and status checks (Claude [02](../../anthropic-claude/02-tool-use/README.md), OpenAI [02](../../openai-codex/02-function-calling-and-structured-outputs/README.md) explain structured outputs).
+The notebook adds the `stop_reason` and status checks (Claude [02](../../anthropic-claude-solution-architect/02-tool-use/README.md), OpenAI [02](../../openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md) explain structured outputs).
 
 ### 3.3 Finding AI opportunities in a real workflow
 
@@ -156,7 +156,7 @@ Map each use case to the value pillar it moves and the metric that proves it:
 | **Cost** | Unit economics of running it | Cost per successful task | Model + review cost per claim |
 | **Performance SLAs** | Turnaround and reliability | p95 latency, % within SLA | 95% opened within 1 business hour |
 
-Cost and SLA math are taught in Claude [07 §7.8–7.9](../../anthropic-claude/07-message-batches/README.md#78-sla-planning-and-submission-cadence) and OpenAI [07 §7.5](../../openai-codex/07-batch-and-cost/README.md#75-sla-planning-and-choosing-sync-background-flex-or-batch). Here you only need to know which pillar you are claiming.
+Cost and SLA math are taught in Claude [07 §7.8–7.9](../../anthropic-claude-solution-architect/07-message-batches/README.md#78-sla-planning-and-submission-cadence) and OpenAI [07 §7.5](../../openai-codex-solution-architect/07-batch-and-cost/README.md#75-sla-planning-and-choosing-sync-background-flex-or-batch). Here you only need to know which pillar you are claiming.
 
 ### 3.6 The problem statement
 
@@ -191,7 +191,7 @@ The IR column is where platform choice gets decided later: data residency in cha
 Scoping ends with a sketch, not a design. Make four decisions and write one sentence of reasoning for each. The [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) rule applies: pick the simplest shape that meets the requirements.
 
 1. **Entry point:** where users meet it. Is it a chat app for knowledge workers, an integration inside an existing system, an embedded agent, developer tooling, or a tool server that other clients use?
-2. **Pattern:** augmented call, workflow or agent ([chapter 04 §4.2](../04-solution-architecture-patterns/README.md#42-augmented-llm-workflow-or-agent), [Claude 08 §8.7](../../anthropic-claude/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy)).
+2. **Pattern:** augmented call, workflow or agent ([chapter 04 §4.2](../04-solution-architecture-patterns/README.md#42-augmented-llm-workflow-or-agent), [Claude 08 §8.7](../../anthropic-claude-solution-architect/08-task-decomposition/README.md#87-workflow-or-agent-choosing-the-level-of-autonomy)).
 3. **Model tier:** the smallest tier that passes the eval, chosen by measurement, not by brand.
 4. **Context strategy:** prompt only, tools that look things up, retrieval over documents, or long context.
 
@@ -265,7 +265,7 @@ def decide(results: dict, criteria: list[tuple]) -> str:
     return "iterate" if failed else "go"
 ```
 
-The quality thresholds become the eval suite. How to build representative datasets and graders is in [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), OpenAI [06 §6.9](../../openai-codex/06-prompt-engineering-and-evals/README.md#69-building-your-own-eval-harness) and chapter 08 (planned).
+The quality thresholds become the eval suite. How to build representative datasets and graders is in [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), OpenAI [06 §6.9](../../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#69-building-your-own-eval-harness) and chapter 08 (planned).
 
 ### 3.11 Domain fluency: what changes by industry
 

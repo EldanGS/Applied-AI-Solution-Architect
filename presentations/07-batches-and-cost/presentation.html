@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch API with Claude and OpenAI in Python (Applied AI Engineer, Lesson 8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     DECK ENGINE v2.3 · Applied AI series
+     Stage 1280x720 (scaled to fit). Recorded at 1080p = 1.5x.
+     ===================================================================== */
+  :root {
+    --ivory: #ffffff;
+    --paper: #faf9f5;
+    --oat: #e8e6dc;
+    --cloud: #f5f4ef;
+    --slate: #141413;
+    --slate-2: #3d3d3a;
+    --gray: #87867f;
+    --clay: #d97757;
+    --clay-deep: #c6613f;
+    --olive: #788c5d;
+    --sky: #6a9bcc;
+    --fig: #c46686;
+    --serif: "Tiempos Headline", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --sans: "Styrene A", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    /* editor: "Mirage-Video" (Ayu Mirage tuned for YouTube 4:2:0; every token >= 5.8:1) */
+    --ed-bg: #1f2430;
+    --ed-bar: #191e2a;
+    --ed-edge: rgba(255,255,255,.07);
+    --ed-num: #707a8c;
+    --ed-fg: #cccac2;
+    --ed-band: #2a3142;
+    --focus: #ffcc66;
+    --sel: #274364;
+    --term-bg: #151922;
+    --term-fg: #eceae3;
+
+    --sx-kw: #ffa659;    /* keywords */
+    --sx-str: #d5ff80;   /* strings */
+    --sx-num: #dfbfff;   /* numbers, None/True/False */
+    --sx-com: #939fb2;   /* comments (no italics) */
+    --sx-fn: #ffcd66;    /* calls, defs, builtins */
+    --sx-arg: #95e6cb;   /* keyword arguments, f-string braces */
+    --sx-cls: #73d0ff;   /* Classes and types */
+    --sx-pun: #a6aebd;   /* operators, punctuation */
+
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1b1b1a; overflow: hidden; font-family: var(--sans); }
+  body.hide-cursor, body.hide-cursor * { cursor: none !important; }
+
+  /* ---------- stage ---------- */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform-origin: center center;
+    background: var(--ivory);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 60px 80px 60px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; z-index: 1;
+    /* leaving slide stays opaque underneath for .5s, then vanishes: crossfades never dip to the stage colour */
+    transition: opacity 0s .5s, visibility 0s .5s;
+    color: var(--slate);
+    background: var(--ivory);
+  }
+  .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .45s var(--ease), visibility 0s 0s; }
+  .slide.dark { background: var(--slate); color: var(--ivory); }
+  .slide.paper { background: var(--paper); }
+  .slide.clay { background: var(--clay); color: var(--ivory); }
+
+  /* entrance: direct children with .rise stagger in (JS sets --i) */
+  .rise { opacity: 0; }
+  .slide.active .rise { animation: rise .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .slide.active .rise.fx-zoom { animation-name: zoomin; }
+  @keyframes zoomin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+  /* ---------- type ---------- */
+  .eyebrow {
+    font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--clay-deep); margin-bottom: 16px;
+  }
+  .dark .eyebrow { color: var(--clay); }
+  .clay .eyebrow { color: rgba(255,255,255,.85); }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
+  h1 { font-size: 80px; }
+  h2 { font-size: 46px; max-width: 1100px; }
+  h1 em, h2 em { font-style: italic; color: var(--clay-deep); }
+  .dark h1 em, .dark h2 em { color: var(--clay); }
+  h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+  p, li { font-size: 22px; line-height: 1.45; color: var(--slate-2); }
+  .dark p, .dark li { color: #c9c8c0; }
+  .lede { font-size: 26px; line-height: 1.4; max-width: 900px; margin-top: 20px; }
+  .small { font-size: 17px; line-height: 1.4; }
+  .muted { color: var(--gray); }
+  strong { color: var(--slate); font-weight: 600; }
+  .dark strong { color: var(--ivory); }
+  code.i, .slide p code, .slide li code, .slide td code, .callout code, .card code {
+    font-family: var(--mono); font-size: .84em; background: var(--oat); padding: 1px 7px; border-radius: 5px; color: var(--slate);
+  }
+  .dark p code, .dark li code, .dark td code, .dark .card code { background: #2a2a28; color: var(--ivory); }
+
+  .body { flex: 1; display: flex; flex-direction: column; margin-top: 30px; min-height: 0; }
+  .cols { display: grid; gap: 24px; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--cloud); border: 1px solid var(--oat); border-radius: 18px; padding: 24px 26px; }
+  .card p, .card li { font-size: 19px; }
+  .card.hl { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(217,119,87,.14); }
+  .dark .card { background: #1f1f1d; border-color: #33332f; }
+  .card .num { font-family: var(--serif); font-size: 44px; color: var(--clay-deep); line-height: 1; margin-bottom: 10px; display: block; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; background: var(--oat); color: var(--slate-2);
+  }
+  .tag.claude, .tag.clay { background: var(--clay); color: #fff; }
+  .tag.openai, .tag.slate { background: var(--slate); color: var(--ivory); }
+  .dark .tag.openai { background: var(--ivory); color: var(--slate); }
+  .tag.olive { background: var(--olive); color: #fff; }
+  .tag.fig { background: var(--fig); color: #fff; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding-left: 26px; position: relative; margin-bottom: 10px; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: .58em; width: 10px; height: 10px; border-radius: 50%; background: var(--clay); }
+  .callout {
+    border-left: 5px solid var(--clay); background: var(--cloud); border-radius: 0 14px 14px 0;
+    padding: 16px 22px; font-size: 21px; line-height: 1.4; color: var(--slate);
+  }
+  .dark .callout { background: #1f1f1d; color: var(--ivory); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 16px; padding: 5px 11px; border-radius: 8px; background: var(--oat); color: var(--slate); }
+  .chip.hl { background: var(--clay); color: #fff; }
+  .chip.dk { background: var(--slate); color: var(--ivory); }
+
+  /* ---------- steps (fragments) ---------- */
+  .slide [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .55s var(--ease-out), filter .45s; }
+  .slide [data-step].on { opacity: 1; transform: none; }
+  .slide [data-step].fx-fade { transform: none; }
+  .slide [data-step].fx-zoom { transform: scale(.94); }
+  .slide [data-step].fx-left { transform: translateX(-28px); }
+  .slide [data-step].fx-right { transform: translateX(28px); }
+  .slide [data-step].fx-up { transform: translateY(40px); }
+  .slide [data-step].fx-zoom.on, .slide [data-step].fx-left.on, .slide [data-step].fx-right.on, .slide [data-step].fx-up.on { transform: none; }
+  .slide .gone { display: none !important; }
+  svg [data-step] { transform-box: fill-box; transform-origin: center; }
+  /* elements that should dim (not disappear) after a later step: data-dim="N" */
+  .slide .dimmed-out { opacity: .32 !important; filter: saturate(.4); }
+
+  /* ---------- code editor (Mosh-style: big, few lines, focus line) ---------- */
+  .editor {
+    background: var(--ed-bg); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 2px var(--ed-edge);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  }
+  .editor { transition: transform .75s var(--ease-out); will-change: transform; }
+  .stagebox.zoomed { overflow: hidden; border-radius: 14px; }
+  .editor .bar, .term .bar {
+    height: 40px; flex: none; display: flex; align-items: center; gap: 14px;
+    background: var(--ed-bar); border-bottom: 2px solid rgba(255,255,255,.04); padding: 0 16px;
+    font-family: var(--sans); font-size: 14px; color: #a6aebd;
+  }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; display: block; }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .editor .tab {
+    display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; margin-left: 6px;
+    background: var(--ed-bg); color: #a6aebd; font-family: var(--mono); font-weight: 500; font-size: 16px;
+    border-top: 2px solid #e08a6d;
+  }
+  .editor.openai .tab { border-top-color: #eceae3; }
+  .editor .tab .vd { width: 9px; height: 9px; border-radius: 50%; background: #e08a6d; }
+  .editor.openai .tab .vd { background: #eceae3; }
+  .editor .bar .right { margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: #e08a6d; border: 1.5px solid rgba(224,138,109,.4); border-radius: 999px; padding: 3px 10px; }
+  .editor.openai .bar .right { color: #eceae3; border-color: rgba(236,234,227,.4); }
+
+  pre.code {
+    margin: 0; padding: 18px 26px 22px 0; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1.47; color: var(--ed-fg);
+    white-space: pre; tab-size: 4; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  pre.code .ln {
+    display: block; position: relative; padding-left: 72px; min-height: 1.5em;
+    transition: opacity .35s var(--ease), background-color .35s var(--ease), box-shadow .35s var(--ease), max-height .45s var(--ease-out);
+  }
+  pre.code .ln::before {
+    content: attr(data-n); position: absolute; left: 0; width: 50px; text-align: right;
+    color: var(--ed-num); font-weight: 400; font-size: .74em; line-height: inherit; top: .14em;
+  }
+  pre.code.focus .ln { opacity: .38; }
+  pre.code.focus .ln.hl { opacity: 1; }
+  pre.code .ln.hl { background: var(--ed-band); box-shadow: inset 4px 0 0 var(--focus); border-radius: 0 6px 6px 0; }
+  pre.code .ln.hl::before { color: var(--focus); font-weight: 700; }
+  pre.code .ln.later { max-height: 0; min-height: 0; overflow-x: visible; overflow-y: clip; opacity: 0; }
+  pre.code .ln.later.shown { max-height: 2em; min-height: 1.5em; opacity: 1; }
+  pre.code.focus .ln.later.shown { opacity: .38; }
+  pre.code.focus .ln.later.shown.hl { opacity: 1; }
+  pre.code.measuring .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+  .caret { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.16em; background: var(--focus); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* syntax */
+  .sx-kw { color: var(--sx-kw); }
+  .sx-str { color: var(--sx-str); }
+  .sx-num, .sx-const { color: var(--sx-num); }
+  .sx-com { color: var(--sx-com); }
+  .sx-fn, .sx-bi { color: var(--sx-fn); }
+  .sx-arg { color: var(--sx-arg); }
+  .sx-cls { color: var(--sx-cls); }
+  .sx-pun { color: var(--sx-pun); }
+  .sx-dec { color: var(--sx-fn); }
+  .sx-int { color: var(--sx-arg); }
+  .slide code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .tok { border-radius: 6px; transition: box-shadow .3s var(--ease), background-color .3s var(--ease); }
+  .tok.tok-on { background: var(--sel); box-shadow: 0 0 0 4px var(--sel), 0 3px 0 4px var(--focus); }
+
+  /* ---------- terminal ---------- */
+  .term {
+    background: var(--term-bg); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.07);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  }
+  .term .bar { height: 34px; background: var(--ed-bar); font-size: 13px; }
+  .term .bar .ttl { font-family: var(--mono); color: #a6aebd; margin-left: 6px; }
+  .term pre.out {
+    margin: 0; padding: 14px 20px 16px; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 22px; line-height: 1.45; color: var(--term-fg);
+    white-space: pre-wrap; word-break: break-word; font-variant-ligatures: none; -webkit-font-smoothing: antialiased;
+  }
+  .term .ps { color: var(--focus); font-weight: 700; }
+  .term .wait { color: #939fb2; }
+  .o-ok { color: #87d96c; } .o-warn { color: #ffcc66; } .o-err { color: #f28779; }
+  .o-dim { color: #939fb2; } .o-key { color: #95e6cb; } .o-hl { color: #ffcc66; font-weight: 700; }
+
+  /* ---------- code-slide layouts ---------- */
+  .slide.code-slide { padding: 28px 40px 62px; background: var(--slate); color: var(--ivory); }
+  .code-slide .hd { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .code-slide .hd .eyebrow { margin: 0; color: var(--focus); background: var(--ed-band); padding: 6px 12px; border-radius: 999px; font-size: 14px; letter-spacing: .12em; }
+  .code-slide .hd h2 { font-family: var(--sans); font-weight: 600; font-size: 32px; letter-spacing: -.01em; color: #eceae3; max-width: none; }
+  .code-slide .hd h2 em { color: var(--focus); font-style: normal; }
+  .code-slide .stagebox { flex: 1; min-height: 0; display: grid; gap: 16px; }
+  .lay-full { grid-template-rows: minmax(0, 1fr); }
+  .lay-stack, .code-slide .stagebox.lay-stack { display: flex; flex-direction: column; gap: 0; }
+  .lay-stack > .editor { flex: 1 1 auto; min-height: 0; }
+  .lay-stack pre.code { font-size: 30px; transition: font-size .55s var(--ease-out); }
+  .lay-stack > .term { flex: none; margin-top: 16px; max-height: var(--th, 400px);
+    transition: max-height .55s var(--ease-out), margin-top .55s var(--ease-out), opacity .45s var(--ease), transform .55s var(--ease-out); }
+  .lay-stack > .term[data-step]:not(.on):not(.fit-open) { max-height: 0; margin-top: 0; border-width: 0; }
+  .lay-split { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
+  .lay-split pre.code { font-size: 26px; }
+  .lay-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lay-duo pre.code { font-size: 26px; }
+  .lay-duo pre.code .ln { padding-left: 56px; } .lay-duo pre.code .ln::before { width: 38px; }
+  .stagebox > .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; }
+  .stagebox > .col > .editor, .stagebox > .col > .term { flex: 1; }
+  .side-note { font-size: 19px; line-height: 1.4; color: #c9c8c0; }
+
+  /* ---------- hook ---------- */
+  .slide.hook { background: #0d0d0c; padding: 40px 56px 54px; }
+  .hook .tagline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #8d8b83; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .hook .tagline b { color: var(--clay); font-weight: 600; }
+  .hook .stagebox { flex: 1; min-height: 0; display: grid; gap: 18px; }
+  .hook .term pre.out { font-size: 22px; }
+  .hook .live { display: inline-flex; align-items: center; gap: 8px; }
+  .hook .live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; animation: blink 1.2s steps(1) infinite; }
+
+  /* ---------- title ---------- */
+  .slide.title { justify-content: space-between; }
+  .title h1 { font-size: 78px; max-width: 1080px; }
+  .kinetic .w { display: inline-block; opacity: 0; transform: translateY(.45em); }
+  .slide.active .kinetic .w { animation: wordup .8s var(--ease-out) forwards; animation-delay: calc(var(--wi) * 70ms + 150ms); }
+  @keyframes wordup { to { opacity: 1; transform: none; } }
+  .title .uline { display: block; height: 6px; width: 0; background: var(--clay); border-radius: 3px; margin-top: 26px; }
+  .title.active .uline { animation: grow 1.1s var(--ease-out) .9s forwards; }
+  @keyframes grow { to { width: 220px; } }
+  .title .who { display: flex; justify-content: space-between; align-items: center; color: #8d8b83; font-size: 17px; }
+  .title .who .cred { color: #c9c8c0; }
+  .title .who .cred b { color: var(--ivory); font-weight: 600; }
+  .title .who .cred { display: inline-flex; align-items: center; gap: 12px; font-size: 19px; }
+  .title .who .cred .sep { color: #6b6a64; }
+  .title .who .cred .co { display: inline-flex; align-items: center; gap: 9px; color: var(--ivory); font-weight: 600; }
+  .title .who .cred .co svg { width: 22px; height: 22px; flex: none; }
+
+  /* ---------- lesson map ---------- */
+  .lessons { position: relative; display: grid; gap: 0; margin-top: 8px; }
+  .lessons .rail { position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: var(--oat); }
+  .lessons .rail i { display: block; height: 100%; width: 0; background: var(--clay); }
+  .slide.active .lessons .rail i { animation: rail 1.4s var(--ease-out) .35s forwards; }
+  @keyframes rail { to { width: var(--to, 30%); } }
+  .lessons .ls { position: relative; text-align: center; padding: 0 6px; }
+  .lessons .dot { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 21px; background: var(--ivory); border: 2px solid var(--oat); color: var(--gray); position: relative; z-index: 1; }
+  .lessons .ls.done .dot { background: var(--slate); border-color: var(--slate); color: var(--ivory); }
+  .lessons .ls.now .dot { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .lessons .ls.now .dot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--clay); animation: ping 1.8s var(--ease) infinite; }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.35); } }
+  .lessons .ls b { display: block; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .lessons .ls span { font-size: 17px; line-height: 1.3; color: var(--slate-2); display: block; }
+  .lessons .ls.now span { color: var(--slate); font-weight: 600; }
+
+  /* ---------- chapter divider ---------- */
+  .slide.chapter { background: var(--clay); color: #fff; justify-content: center; padding: 60px 96px; }
+  .slide.chapter::before { content: ""; position: absolute; inset: 0; background: var(--slate); transform-origin: right center; transform: scaleX(0); }
+  .slide.chapter.active::before { animation: wipe .9s var(--ease-out) both; }
+  @keyframes wipe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .chapter .big { font-family: var(--serif); font-size: 200px; line-height: .9; opacity: .22; position: absolute; right: 80px; bottom: 40px; font-weight: 500; }
+  .chapter .eyebrow { color: rgba(255,255,255,.88); }
+  .chapter h2 { font-size: 74px; color: #fff; max-width: 980px; position: relative; }
+  .chapter p { color: rgba(255,255,255,.9); font-size: 26px; margin-top: 22px; max-width: 860px; position: relative; }
+  .chapter .eyebrow, .chapter h2, .chapter p, .chapter .big { z-index: 1; }
+
+  /* ---------- diagram ---------- */
+  svg.dg { width: 100%; height: 100%; overflow: visible; font-family: var(--sans); }
+  svg.dg .box { fill: var(--cloud); stroke: var(--oat); stroke-width: 1.5; }
+  svg.dg .box.clay { fill: var(--clay); stroke: var(--clay); }
+  svg.dg .box.dk { fill: var(--slate); stroke: var(--slate); }
+  svg.dg .box.ol { fill: var(--olive); stroke: var(--olive); }
+  svg.dg .box.hl { stroke: var(--clay); stroke-width: 2.5; }
+  svg.dg text { fill: var(--slate); font-size: 19px; }
+  svg.dg text.w { fill: #fff; }
+  svg.dg text.sm { font-size: 15px; fill: var(--gray); }
+  svg.dg text.mono { font-family: var(--mono); font-size: 16px; }
+  svg.dg text.lbl { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; fill: var(--clay-deep); }
+  svg.dg .wire { fill: none; stroke: var(--gray); stroke-width: 2.5; stroke-linecap: round; }
+  svg.dg .wire.clay { stroke: var(--clay); }
+  svg.dg .wire.dash { stroke-dasharray: 6 7; }
+  .draw { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); transition: stroke-dashoffset 1s var(--ease-out); }
+  .slide [data-step].draw { transition: opacity .45s var(--ease), stroke-dashoffset 1s var(--ease-out); }
+  .draw.go { stroke-dashoffset: 0; }
+  svg.dg .packet { fill: var(--clay); }
+  svg.dg .packet.dk { fill: var(--slate); }
+  .pop { transform-box: fill-box; transform-origin: center; transform: scale(.6); opacity: 0; transition: transform .55s var(--ease-out), opacity .35s; }
+  .pop.go { transform: none; opacity: 1; }
+  .pulse.go { animation: pulse 1.6s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+  /* ---------- compare ---------- */
+  table.cmp { width: 100%; border-collapse: collapse; }
+  table.cmp th { text-align: left; padding: 0 0 12px; border-bottom: 2px solid var(--oat); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+  table.cmp td { padding: 13px 18px 13px 0; border-bottom: 1px solid var(--oat); font-size: 19px; color: var(--slate-2); vertical-align: top; }
+  table.cmp td:first-child { font-weight: 600; color: var(--slate); width: 250px; }
+  table.cmp td code { font-size: 17px; }
+  table.cmp tr[data-step] { transform: none; }
+
+  /* ---------- stat ---------- */
+  .stat { font-family: var(--serif); font-size: 92px; line-height: 1; color: var(--clay-deep); letter-spacing: -.02em; }
+  .dark .stat { color: var(--clay); }
+  .stat-l { font-size: 19px; line-height: 1.35; color: var(--slate-2); margin-top: 12px; }
+  .dark .stat-l { color: #c9c8c0; }
+
+  /* ---------- rule / mistake ---------- */
+  .slide.rule { justify-content: center; }
+  .rule .big { font-family: var(--serif); font-size: 58px; line-height: 1.12; letter-spacing: -.015em; max-width: 1080px; }
+  .rule .big em { font-style: italic; color: var(--clay-deep); }
+  .dark.rule .big em { color: var(--clay); }
+  .rule .sub { margin-top: 26px; font-size: 23px; max-width: 980px; }
+  .rule .x:not(a) { color: var(--fig); }
+  .rule .badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--fig); padding: 7px 14px; border-radius: 999px; margin-bottom: 26px; align-self: flex-start; }
+  .rule .badge.ok { background: var(--olive); }
+
+  /* ---------- practice ---------- */
+  .slide.practice { background: var(--paper); }
+  .practice .task { font-family: var(--serif); font-size: 36px; line-height: 1.25; max-width: 1080px; }
+  .practice .pause { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+  .practice .ring { width: 38px; height: 38px; }
+  .practice .ring circle { fill: none; stroke-width: 4; }
+  .practice .ring .bg { stroke: var(--oat); }
+  .practice .ring .fg { stroke: var(--clay); stroke-dasharray: 101; stroke-dashoffset: 101; transform: rotate(-90deg); transform-origin: center; }
+  .practice .ring.go .fg { animation: ring 12s linear forwards; }
+  @keyframes ring { to { stroke-dashoffset: 0; } }
+
+  /* ---------- recap ---------- */
+  .recap .one { font-family: var(--serif); font-size: 44px; line-height: 1.18; max-width: 1100px; }
+  .recap .one em { font-style: italic; color: var(--clay); }
+  .next-card { display: flex; align-items: center; gap: 26px; border: 2px solid var(--clay); border-radius: 18px; padding: 20px 26px; background: rgba(217,119,87,.08); }
+  .next-card .n { font-family: var(--serif); font-size: 64px; color: var(--clay); line-height: 1; }
+  .next-card .t { font-size: 25px; color: var(--ivory); font-family: var(--serif); }
+  .next-card .k { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 600; margin-bottom: 6px; }
+  .next-card .arrow { margin-left: auto; font-size: 40px; color: var(--clay); animation: nudge 1.6s var(--ease) infinite; }
+  @keyframes nudge { 50% { transform: translateX(8px); } }
+  .hub { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 17px; color: #c9c8c0; text-decoration: none; }
+  .hub svg { width: 22px; height: 22px; }
+
+  /* ---------- chrome (bottom bar inside stage) ---------- */
+  .chrome { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); pointer-events: none; z-index: 3; }
+  .dark .chrome, .hook .chrome, .code-slide .chrome { color: #6b6a64; } .clay .chrome, .chapter .chrome { color: rgba(255,255,255,.75); }
+  .chrome .chap { display: inline-flex; align-items: center; gap: 10px; }
+  .chrome .chap::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+  .chapter .chrome .chap::before { background: #fff; }
+  .soc { display: inline-flex; align-items: center; gap: 20px; text-transform: none; letter-spacing: .02em; }
+  .soc a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; white-space: nowrap; }
+  .soc svg { width: 18px; height: 18px; flex: none; }
+  .chrome .soc { font-size: 14px; }
+  .title .chrome .soc, .recap .chrome .soc, .hook .chrome .soc { visibility: hidden; }
+  .social .soc { font-size: 19px; gap: 26px; }
+  .social .soc svg { width: 26px; height: 26px; }
+  .soc .x rect { fill: #000; } .soc .x path { fill: #fff; }
+  .dark .soc .x rect, .hook .soc .x rect, .chapter .soc .x rect, .code-slide .soc .x rect { fill: #fff; } .dark .soc .x path, .hook .soc .x path, .chapter .soc .x path, .code-slide .soc .x path { fill: #000; }
+  .code-slide .chrome { bottom: 20px; left: 40px; right: 40px; }
+
+  /* ---------- UI outside the stage ---------- */
+  #progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--clay); width: 0; transition: width .4s var(--ease); z-index: 6; }
+  #notes {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 190px; background: #111110; color: #d8d6cc;
+    border-top: 1px solid #333; padding: 14px 28px; display: none; overflow: auto; z-index: 5;
+    font-size: 18px; line-height: 1.55;
+  }
+  #notes .meta { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); margin-bottom: 8px; }
+  /* teleprompter: one line per step, the current step is bright */
+  #notes .seg { padding: 3px 0 3px 30px; position: relative; color: #8d8b83; transition: color .25s; }
+  #notes .seg .cue { position: absolute; left: 0; top: 3px; font-family: var(--mono); font-size: 13px; color: #5f5d56; }
+  #notes .seg.cur { color: #fbfaf6; }
+  #notes .seg.cur .cue { color: var(--clay); font-weight: 700; }
+  #notes .seg.done { color: #5f5d56; }
+  #notes .face { font: 700 11px/1 var(--sans); letter-spacing: .12em; color: #141413; background: #ffcc66; border-radius: 4px; padding: 2px 6px; margin-right: 6px; vertical-align: 2px; }
+  body.notes-on #notes { display: block; }
+  #hud { position: fixed; left: 14px; top: 12px; z-index: 6; font: 600 13px/1.3 var(--mono); color: #d8d6cc; background: rgba(17,17,16,.85);
+    padding: 7px 11px; border-radius: 8px; display: none; }
+  #hud.late { color: #ff8a80; }
+  body.hud-on #hud { display: block; }
+  #help { position: fixed; right: 16px; top: 12px; font-size: 12px; color: #8d8b83; letter-spacing: .04em; z-index: 6; pointer-events: none;
+    transition: opacity 1s; background: rgba(17,17,16,.7); padding: 6px 10px; border-radius: 8px; }
+  #help.hide { opacity: 0; }
+  #black { position: fixed; inset: 0; background: #000; z-index: 9; display: none; }
+  body.black #black { display: block; }
+  .notes-src { display: none; }
+
+  /* screenshot / reduced motion: everything final, no animation */
+  /* autofit() measures with transitions off, so a running max-height / font-size transition never skews the fit */
+  body.fitting *, body.fitting *::before, body.fitting *::after { transition: none !important; }
+  /* before the engine is ready: dark stage (no ivory flash before the dark hook) */
+  body:not(.ready) #stage { background: #0d0d0c; }
+  body.static #help { display: none; }
+  body.static *, body.static *::before, body.static *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: #fff; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; box-shadow: none; overflow: visible; }
+    .slide { position: relative; width: 1280px; height: 720px; opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+    .slide [data-step], .rise, .pop, .kinetic .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .slide .gone { display: none !important; }
+    pre.code .ln { opacity: 1 !important; } pre.code .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+    .draw { stroke-dashoffset: 0 !important; }
+    .grow, .grow-y { transform: none !important; }
+    #progress, #notes, #help, #hud, #black { display: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ---------- shared components (v2.3, introduced by Lesson 3) ---------- */
+  /* hook: question chip, model ids, vendor tags, punchline */
+  .hook .qchip { display: inline-flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: 0; font-size: 22px; font-weight: 600;
+    color: #eceae3; background: #1f2430; border: 1.5px solid rgba(217,119,87,.6); border-radius: 999px; padding: 6px 18px 6px 7px; }
+  .hook .qchip i { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #fff; background: var(--clay); border-radius: 999px; padding: 5px 11px; }
+  .hook .mid { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: #c9c8c0; font-weight: 500; }
+  .hook .live b { color: #eceae3; }
+  .hook .vtag { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+  .hook .vtag.c { color: #e08a6d; border: 1.5px solid rgba(224,138,109,.45); }
+  .hook .vtag.o { color: #eceae3; border: 1.5px solid rgba(236,234,227,.4); }
+  .hook .term.c { border-color: rgba(217,119,87,.42); }
+  .hook .term.o { border-color: rgba(236,234,227,.22); }
+  .hook .punch { align-self: center; justify-self: center; font-family: var(--serif); font-size: 44px; color: #eceae3; letter-spacing: -.01em; }
+  .hook .punch em { color: var(--clay); }
+  /* title: an underline draws under the accent phrase, <em class="acc"> */
+  .title h1 em.acc { position: relative; display: inline-block; }
+  .title h1 em.acc::after { content: ""; position: absolute; left: 0; bottom: -10px; height: 6px; width: 0; background: var(--clay); border-radius: 3px; }
+  .title.active h1 em.acc::after { animation: accgrow 1s var(--ease-out) .85s forwards; }
+  @keyframes accgrow { to { width: 100%; } }
+  /* lesson map: the rail grows into the current lesson at step 1 (set --from and --len on .rail-next) */
+  .lessons .rail-next { position: absolute; left: var(--from, 30%); top: 23px; width: var(--len, 20%); height: 3px; background: var(--clay); transform-origin: left center; }
+  .slide .lessons .rail-next[data-step] { opacity: 1; transform: scaleX(0); transition: transform 1.1s var(--ease-out); }
+  .slide .lessons .rail-next[data-step].on { transform: scaleX(1); }
+  .lessons .dot.nowdot { position: absolute; left: 50%; top: 0; margin: 0 0 0 -24px; background: var(--clay); border-color: var(--clay); color: #fff; z-index: 2; }
+  .lessons .dot.nowdot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--clay); opacity: 0; }
+  .lessons .dot.nowdot.on::after { animation: ping 1.3s var(--ease) .7s 2; }
+  .lessons .ls span.cur { color: var(--slate); font-weight: 600; }
+  .card.build { margin-top: 44px; }
+  .card.build ul { margin-top: 16px; }
+  .card.build li { font-size: 22px; }
+  /* compare table, big cells; separate borders so hidden rows hide their rules too */
+  table.cmp.big { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .cmp.big th:nth-child(1) { width: 236px; } .cmp.big th:nth-child(2) { width: 430px; }
+  .cmp.big td { font-size: 21px; padding: 19px 16px 19px 0; }
+  .cmp.big th { padding-bottom: 14px; }
+  .cmp.big td:first-child { width: auto; }
+  .cmp.big td code { font-size: 18px; }
+  /* a floating chip over an editor: "the other vendor's file differs only here" */
+  .ochip { position: absolute; top: 60px; right: 22px; z-index: 3; background: #191e2a; border: 1.5px solid rgba(236,234,227,.45);
+    border-radius: 12px; padding: 12px 16px 13px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  .ochip .t { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #cccac2; }
+  .ochip .tag { background: #eceae3; color: #141413; }
+  .ochip code { display: block; margin-top: 9px; font-family: var(--mono); font-size: 19px; font-weight: 500; color: #eceae3; }
+  /* terminal output focus, driven by hidden step markers: <i class="mk mk-a" data-step="3" data-until="4"></i> lights .ob.a lines */
+  .term .mk { display: none !important; }
+  .term pre.out .ob, .term pre.out .pl { transition: opacity .35s var(--ease), background-color .35s var(--ease); border-radius: 4px; }
+  .term:has(> .mk.on:not(.gone)) pre.out .ob, .term:has(> .mk.on:not(.gone)) pre.out .pl { opacity: .34; }
+  .term:has(> .mk-a.on:not(.gone)) pre.out .ob.a, .term:has(> .mk-b.on:not(.gone)) pre.out .ob.b,
+  .term:has(> .mk-c.on:not(.gone)) pre.out .ob.c { opacity: 1; background: rgba(255,204,102,.14); }
+  /* practice */
+  .practice .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .practice .task { font-size: 31px; }
+  .practice .task em { font-style: italic; color: var(--clay-deep); }
+  .practice .task code.i { font-size: .8em; }
+  /* most-common-mistake: real error lines */
+  .rule .errs { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; }
+  .rule .er { display: flex; align-items: center; gap: 16px; background: #1f2430; border: 1.5px solid rgba(255,255,255,.08); border-radius: 12px; padding: 13px 18px; }
+  .rule .er .tag { flex: none; min-width: 78px; text-align: center; }
+  .rule .er code { font-family: var(--mono); font-size: 19px; font-weight: 500; color: #eceae3; background: none; padding: 0; }
+  .rule .er code b { color: #f28779; font-weight: 700; }
+  .rule .src { font-size: 15px; color: #8d8b83; letter-spacing: .04em; margin-top: 4px; }
+  /* recap: content in the left column; center and right stay calm for the YouTube end screen */
+  .recap .rcol { width: 540px; display: flex; flex-direction: column; gap: 22px; margin: auto 0; padding-bottom: 20px; }
+  .recap .rcol .one { font-size: 36px; line-height: 1.2; }
+  .recap .mistake { font-size: 19px; line-height: 1.45; }
+  .recap .mistake b { color: #f0a58f; font-weight: 600; }
+  .recap .mistake code { font-family: var(--mono); font-size: .9em; background: #2a2a28; color: var(--ivory); padding: 1px 6px; border-radius: 5px; }
+  .recap .next-card { padding: 18px 22px; gap: 20px; }
+  .recap .next-card .n { font-size: 58px; }
+  .recap .next-card .t { font-size: 26px; }
+  .recap .next-card .d { font-size: 16px; line-height: 1.4; color: #c9c8c0; margin-top: 4px; }
+  .recap .links { display: flex; flex-direction: column; gap: 14px; }
+  .recap .hub { font-size: 15px; }
+  .recap .social .soc { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 10px 28px; font-size: 17px; }
+  .recap .social .soc svg { width: 22px; height: 22px; }
+
+  /* ---------- bars that grow when shown (v2.3): <div class="grow" style="--w:62%"> ---------- */
+  .grow { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s var(--ease-out); }
+  .grow-y { transform: scaleY(0); transform-origin: center bottom; transition: transform 1.1s var(--ease-out); }
+  .grow.go, .grow-y.go { transform: none; }
+  .hbars { display: flex; flex-direction: column; gap: 16px; }
+  .hbar { display: grid; grid-template-columns: 230px 1fr 130px; align-items: center; gap: 18px; }
+  .hbar .lb { font-size: 19px; color: var(--slate-2); font-weight: 500; }
+  .hbar .track { height: 36px; background: var(--oat); border-radius: 9px; overflow: hidden; }
+  .hbar .fill { height: 100%; width: var(--w, 50%); background: var(--clay); border-radius: 9px; }
+  .hbar .fill.dk { background: var(--slate); } .hbar .fill.ol { background: var(--olive); } .hbar .fill.sk { background: var(--sky); }
+  .hbar .v { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--slate); text-align: right; }
+  .dark .hbar .lb { color: #c9c8c0; } .dark .hbar .track { background: #2a2a28; } .dark .hbar .v { color: var(--ivory); }
+
+  /* ---------- editor variant for config / markdown files shared by both vendors ---------- */
+  .editor.neutral .tab { border-top-color: #95e6cb; } .editor.neutral .tab .vd { background: #95e6cb; }
+  .editor.neutral .bar .right { color: #95e6cb; border-color: rgba(149,230,203,.4); }
+</style>
+<style id="lesson-css">
+  /* Lesson 8 additions (engine v2.3 above is shared with every deck) */
+  /* hook: the bill lines get a little more air */
+  .hook .l8-bill { color: #eceae3; }
+  /* where the money goes: formula row + bars */
+  .l8-formula { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 30px; font-weight: 500; color: var(--slate); margin-top: 6px; }
+  .l8-formula .eq { color: var(--gray); }
+  .l8-formula .t { padding: 8px 16px; border-radius: 12px; background: var(--cloud); border: 1.5px solid var(--oat); transition: background-color .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease); position: relative; }
+  .l8-formula .x { color: var(--gray); }
+  .l8-formula .t small { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--clay-deep); opacity: 0; transition: opacity .45s var(--ease); }
+  .l8-money:has(.l8-k1.on) .t.tier, .l8-money:has(.l8-k2.on) .t.tok { background: #fbeee8; border-color: var(--clay); color: var(--clay-deep); }
+  .l8-money:has(.l8-k1.on) .t.tier small, .l8-money:has(.l8-k2.on) .t.tok small { opacity: 1; }
+  .l8-money .mk { display: none !important; }
+  .l8-money .hbars { margin-top: 62px; gap: 20px; }
+  .l8-money .hbar { grid-template-columns: 200px 1fr 150px; }
+  .l8-money .hbar .lb { font-size: 21px; color: var(--slate); }
+  .l8-money .hbar .lb small { display: block; font-size: 15px; color: var(--gray); font-weight: 500; margin-top: 2px; }
+  .l8-money .hbar .track { height: 44px; }
+  .l8-money .hbar .v { font-size: 24px; }
+  .l8-money .src { font-size: 16px; color: var(--gray); margin-top: 18px; }
+  .l8-money .scale { margin-top: 14px; font-size: 21px; color: var(--slate); }
+  .l8-money .scale b { color: var(--clay-deep); font-weight: 700; }
+  /* batch diagram: result cards arrive shuffled, then snap into custom_id order */
+  .slide svg .l8-sort[data-step] { opacity: 1; transform: none; }
+  svg .l8-c { transition: transform 1s var(--ease-out); }
+  svg .l8-sort.on .l8-c { transform: translate(var(--dx), 0px); }
+  svg .l8-c rect { transition: fill .5s var(--ease), stroke .5s var(--ease); }
+  svg .l8-sort.on .l8-c rect { fill: #788c5d; stroke: #788c5d; }
+  svg .l8-sort.on .l8-c text { fill: #fff; }
+  /* cache diagram */
+  svg .l8-hit[data-step] { transition: opacity .5s var(--ease); transform: none; }
+  /* usage duo: field names */
+  .l8-cap { font-size: 19px; color: #c9c8c0; margin-top: 14px; text-align: center; }
+  .l8-cap code { font-family: var(--mono); font-size: 18px; color: var(--focus); }
+  /* code chip that names a helper defined off screen */
+  .l8-chip { position: absolute; top: 58px; right: 22px; z-index: 3; background: #191e2a; border: 1.5px solid rgba(149,230,203,.45); border-radius: 12px; padding: 11px 16px 12px; box-shadow: 0 14px 34px rgba(0,0,0,.45); max-width: 520px; }
+  .l8-chip .t { font-size: 16px; color: #cccac2; display: flex; align-items: center; gap: 10px; }
+  .l8-chip .t .tag { background: #95e6cb; color: #141413; }
+  .l8-chip code { display: block; margin-top: 8px; font-family: var(--mono); font-size: 18px; color: #eceae3; line-height: 1.45; white-space: pre; }
+  /* mistake: two result rows */
+  .rule .er .pos { color: #8d8b83; }
+  /* run output: a terminal card floats over the editor on its step, and leaves on the last step so the full code shows */
+  .l8-float { position: absolute; right: 26px; bottom: 24px; width: 800px; z-index: 4;
+    box-shadow: 0 28px 70px rgba(0,0,0,.62), 0 0 0 2px rgba(255,204,102,.2); }
+  .l8-float pre.out { font-size: 21px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="help">← → step · N notes (teleprompter) · T timer · F fullscreen · B black</div>
+<div id="hud"></div>
+<div id="black"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#87867f"/></marker>
+<marker id="ah-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d97757"/></marker>
+</defs></svg>
+
+<!-- The social block the engine copies into every slide's chrome. Keep exactly one. -->
+<template id="soc-tpl"><span class="soc"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></template>
+
+
+<div id="stage" data-deck="Lesson 8">
+
+<section class="slide hook" data-min="0.41" data-chapter="See where the money goes">
+  <div class="tagline rise"><span class="qchip"><i>JOB</i>Triage 100 support emails</span><span class="live"><b>Real output</b>&nbsp;·&nbsp;<span class="mid">claude-sonnet-5-5 + gpt-6-luna</span></span></div>
+  <div class="stagebox" style="grid-template-rows:auto auto 1fr">
+    <div class="term c rise"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">claude_batches.py · PENDING real run</span><span class="vtag c">Claude</span></div>
+<pre class="out"  style="font-size:24px"><span class="o-warn">PENDING real Claude run</span>
+<span class="o-dim">the three-line bill for 100 emails on claude-sonnet-5-5 goes here</span>
+<span class="o-dim">capture: uv run --env-file .env python presentations/07-batches-and-cost/code/claude_batches.py</span></pre></div>
+    <div class="term o rise"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">python openai_batches.py</span><span class="vtag o">OpenAI</span></div>
+<pre class="out" data-cmd="python openai_batches.py" data-wait="1050" style="font-size:24px"><span class="o-dim">…</span>
+standard, no cache  $0.0141
+batch, no cache     $0.0071
+<span class="o-hl">batch + cache       $0.0023</span></pre></div>
+    <div class="punch rise" style="animation-delay:4.2s">Same tokens. <em>A fraction of the bill.</em></div>
+  </div>
+  <div class="notes-src">A hundred support emails, triaged into tickets by Claude and by OpenAI. Same tokens, three prices: list price, half price through the batch API, and less again with prompt caching. I'm Eldan: I built search ranking at Bing and AI features at Apple. By the end, you'll run a whole job at half price on both APIs, then stack caching on top.</div>
+</section>
+
+<section class="slide dark title" data-min="0.11" data-chapter="See where the money goes">
+  <div class="eyebrow rise">Applied AI series · Lesson 8</div>
+  <div>
+    <h1 class="kinetic">Pay <em class="acc">half price</em> for the same tokens</h1>
+    <p class="lede rise" style="color:#c9c8c0; margin-top:34px">Batch APIs and prompt caching on Claude and OpenAI, priced from real usage.</p>
+  </div>
+  <div class="who rise"><span class="cred">Eldan<span class="sep">·</span><span class="co"><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>Microsoft</span><span class="sep">·</span><span class="co"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5f5f7" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</span></span><span>~13 min · Claude + OpenAI</span></div>
+  <div class="notes-src">[FACE] This is Lesson 8: batch APIs and prompt caching. Same tokens, half the price, then less.</div>
+</section>
+
+<section class="slide " data-min="0.3" data-chapter="See where the money goes">
+  <div class="eyebrow rise">Where this fits</div>
+  <h2 class="rise">Lesson 8 of the Applied AI series</h2>
+  <div class="body">
+    <div class="lessons rise" style="grid-template-columns:repeat(5,1fr); --to:30%"><div class="rail"><i></i></div><span class="rail-next" data-step="1" style="--from:30%; --len:20%"></span>
+      <div class="ls done"><div class="dot">6</div><b>Lesson 6</b><span>Claude Code + Codex</span></div>
+      <div class="ls done"><div class="dot">7</div><b>Lesson 7</b><span>Prompts + evals</span></div>
+      <div class="ls"><div class="dot">8</div><div class="dot nowdot fx-zoom" data-step="1">8</div><b>Lesson 8</b><span class="cur">Batches + cost</span></div>
+      <div class="ls"><div class="dot">9</div><b>Lesson 9</b><span>Task decomposition</span></div>
+      <div class="ls"><div class="dot">10</div><b>Lesson 10</b><span>Human in the loop</span></div>
+    </div>
+    <div class="card hl build" data-step="1"><span class="tag claude">Today you build</span>
+      <ul class="clean">
+        <li data-step="1">A batch job that triages 100 support emails into tickets</li>
+        <li data-step="1" style="transition-delay:.06s">The same job on Claude and OpenAI, matched by <code>custom_id</code></li>
+        <li data-step="1" style="transition-delay:.12s">Prompt caching on top, with the bill priced from real usage</li>
+      </ul></div>
+  </div>
+  <div class="notes-src">In Lesson 7 you wrote a prompt that turns support emails into tickets, and scored it with an eval.
+[→] Today you run it on a whole inbox: a hundred emails in one batch job, on Claude and OpenAI. Then you add prompt caching.</div>
+</section>
+
+<section class="slide l8-money" data-min="0.63" data-chapter="See where the money goes">
+  <div class="eyebrow rise">Chapter 01 · The bill</div>
+  <h2 class="rise">Where the <em>money</em> goes</h2>
+  <div class="body" style="margin-top:26px">
+    <div class="l8-formula rise"><span>cost</span><span class="eq">=</span><span class="t">requests</span><span class="x">×</span><span class="t tok">tokens<small>cached input: 0.1×</small></span><span class="x">×</span><span class="t">price</span><span class="x">×</span><span class="t tier">tier<small>batch: 0.5×</small></span></div>
+    <i class="mk l8-k1" data-step="2"></i><i class="mk l8-k2" data-step="3"></i>
+    <div class="hbars">
+      <div class="hbar" data-step="1"><div class="lb">Standard<small>same tokens, no cache</small></div><div class="track"><div class="fill dk grow" style="--w:100%"></div></div><div class="v"><span class="count" data-to="0.0141" data-dec="4" data-prefix="$">$0.0000</span></div></div>
+      <div class="hbar" data-step="2"><div class="lb">Batch<small>half price, no cache</small></div><div class="track"><div class="fill grow" style="--w:50%"></div></div><div class="v"><span class="count" data-to="0.0071" data-dec="4" data-prefix="$">$0.0000</span></div></div>
+      <div class="hbar" data-step="3"><div class="lb">Batch + cache<small>real cache hits</small></div><div class="track"><div class="fill ol grow" style="--w:16%"></div></div><div class="v"><span class="count" data-to="0.0023" data-dec="4" data-prefix="$">$0.0000</span></div></div>
+    </div>
+    <p class="src rise">Real usage: 100 emails on gpt-6-luna, priced at list prices as of October 2026</p>
+    <p class="scale" data-step="4">At 100,000 emails a month: <b>$14.12</b> at list price, <b>$2.26</b> batched and cached.</p>
+  </div>
+  <div class="notes-src">Every LLM bill is one formula: requests, times tokens, times price, times a tier multiplier.
+[→] Our hundred emails on Luna, real tokens, at list price: 1.4 cents.
+[→] Through the batch API, the tier multiplier is one half, on input and output: 0.71 of a cent.
+[→] Now cache the policy that every request repeats. On Luna, a cached read costs a tenth of the input price: 0.23 of a cent.
+[→] At a hundred thousand emails a month, that's $14.12 versus $2.26. Same model, same prompt.</div>
+</section>
+
+<section class="slide " data-min="0.7" data-chapter="See where the money goes">
+  <div class="eyebrow rise">Chapter 01 · The one concept</div>
+  <h2 class="rise">A batch is a <em>job</em>, not a call</h2>
+  <div class="body" style="margin-top:14px">
+    <svg class="dg" viewBox="0 0 1120 470" role="img" aria-label="A batch: one create call, polling, parallel workers, a shuffled results file, matched by custom_id">
+      <defs>
+        <filter id="l8sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#141413" flood-opacity=".18"/></filter>
+      </defs>
+
+      <!-- nodes -->
+      <g class="pop" filter="url(#l8sh)" style="transition-delay:.10s">
+        <rect class="box dk" x="0" y="50" width="210" height="120" rx="18"/>
+        <text class="w" x="105" y="104" text-anchor="middle" style="font-size:22px;font-weight:600">Your script</text>
+        <text x="105" y="136" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:17px;fill:#a6aebd">100 emails</text>
+      </g>
+      <g class="pop" filter="url(#l8sh)" style="transition-delay:.20s">
+        <rect class="box clay" x="430" y="50" width="250" height="120" rx="18"/>
+        <text class="w" x="555" y="104" text-anchor="middle" style="font-size:22px;font-weight:600">Batch API</text>
+        <text x="555" y="136" text-anchor="middle" style="font-size:17px;font-weight:600;fill:rgba(255,255,255,.96)">queue · up to 24 h</text>
+      </g>
+      <g class="pop" style="transition-delay:.30s">
+        <rect class="box" x="890" y="20" width="230" height="48" rx="12"/><text x="1005" y="50" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:17px;fill:#3d3d3a">worker</text>
+        <rect class="box" x="890" y="86" width="230" height="48" rx="12"/><text x="1005" y="116" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:17px;fill:#3d3d3a">worker</text>
+        <rect class="box" x="890" y="152" width="230" height="48" rx="12"/><text x="1005" y="182" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:17px;fill:#3d3d3a">worker</text>
+      </g>
+
+      <!-- step 1: one create call, every request named -->
+      <path id="l8b1" class="wire clay draw" d="M218 84 H422" marker-end="url(#ah-clay)" data-step="1"/>
+      <circle r="7.5" fill="#d97757" data-step="1" data-until="2"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8b1"/></animateMotion></circle>
+      <g class="fx-fade" data-step="1"><circle cx="244" cy="58" r="11" fill="#d97757"/><text x="244" y="62.6" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">1</text><text x="262" y="64" style="font-family:'JetBrains Mono',monospace;font-size:17px;fill:#c6613f">create()</text></g>
+      <g class="pop" data-step="1">
+        <rect x="10" y="186" width="190" height="34" rx="9" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/>
+        <text x="24" y="209" style="font-family:'JetBrains Mono',monospace;font-size:15px;fill:#141413">id: email-000</text>
+        <rect x="10" y="228" width="190" height="34" rx="9" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/>
+        <text x="24" y="251" style="font-family:'JetBrains Mono',monospace;font-size:15px;fill:#141413">id: email-001</text>
+        <text x="105" y="284" text-anchor="middle" style="font-size:15px;fill:#87867f">… 100 custom_ids</text>
+      </g>
+
+      <!-- step 2: poll -->
+      <path id="l8b2" class="wire dash draw" d="M422 140 H218" marker-end="url(#ah)" data-step="2"/>
+      <circle r="7" fill="#ffffff" stroke="#87867f" stroke-width="3" data-step="2" data-until="3"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8b2"/></animateMotion></circle>
+      <g class="fx-fade" data-step="2"><circle cx="244" cy="166" r="11" fill="#d97757"/><text x="244" y="170.6" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">2</text><text x="262" y="172" style="font-size:17px;font-weight:500;fill:#3d3d3a">poll: in_progress</text></g>
+
+      <!-- step 3: workers run in parallel, any order -->
+      <path id="l8b3a" class="wire draw" d="M688 92 C 790 92 790 44 882 44" marker-end="url(#ah)" data-step="3"/>
+      <path id="l8b3b" class="wire draw" d="M688 110 H882" marker-end="url(#ah)" data-step="3"/>
+      <path id="l8b3c" class="wire draw" d="M688 128 C 790 128 790 176 882 176" marker-end="url(#ah)" data-step="3"/>
+      <circle r="6.5" fill="#d97757" data-step="3" data-until="4"><animateMotion dur="1.1s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8b3a"/></animateMotion></circle>
+      <circle r="6.5" fill="#d97757" data-step="3" data-until="4"><animateMotion dur="1.7s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8b3b"/></animateMotion></circle>
+      <circle r="6.5" fill="#d97757" data-step="3" data-until="4"><animateMotion dur="0.8s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8b3c"/></animateMotion></circle>
+      <g class="fx-fade" data-step="3"><circle cx="732" cy="226" r="11" fill="#d97757"/><text x="732" y="230.6" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">3</text><text x="750" y="232" style="font-size:17px;font-weight:500;fill:#3d3d3a">parallel · any order</text></g>
+
+      <!-- step 4: one results file, shuffled -->
+      <path id="l8b4" class="wire draw" d="M1005 204 V 284" marker-end="url(#ah)" data-step="4"/>
+      <g class="pop" data-step="4"><rect class="box" x="240" y="296" width="880" height="104" rx="16"/></g>
+      <g class="fx-fade" data-step="4"><circle cx="252" cy="270" r="11" fill="#d97757"/><text x="252" y="274.6" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">4</text><text class="lbl" x="270" y="276">results file · arrival order</text></g>
+      <g class="l8-sort" data-step="5">
+        <g data-step="4" class="fx-fade" style="transition-delay:0.00s"><g class="l8-c" style="--dx:510px"><rect x="262" y="320" width="156" height="56" rx="12" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/><text x="340" y="355" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:18px;fill:#141413">email-057</text></g></g>
+        <g data-step="4" class="fx-fade" style="transition-delay:0.12s"><g class="l8-c" style="--dx:0px"><rect x="432" y="320" width="156" height="56" rx="12" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/><text x="510" y="355" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:18px;fill:#141413">email-003</text></g></g>
+        <g data-step="4" class="fx-fade" style="transition-delay:0.24s"><g class="l8-c" style="--dx:340px"><rect x="602" y="320" width="156" height="56" rx="12" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/><text x="680" y="355" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:18px;fill:#141413">email-091</text></g></g>
+        <g data-step="4" class="fx-fade" style="transition-delay:0.36s"><g class="l8-c" style="--dx:-510px"><rect x="772" y="320" width="156" height="56" rx="12" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/><text x="850" y="355" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:18px;fill:#141413">email-000</text></g></g>
+        <g data-step="4" class="fx-fade" style="transition-delay:0.48s"><g class="l8-c" style="--dx:-340px"><rect x="942" y="320" width="156" height="56" rx="12" fill="#ffffff" stroke="#e8e6dc" stroke-width="1.5"/><text x="1020" y="355" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:18px;fill:#141413">email-042</text></g></g>
+      </g>
+      <text class="sm fx-fade" data-step="4" x="1120" y="462" text-anchor="end">illustrative order: neither API promises any order</text>
+
+      <!-- step 5: match by custom_id -->
+      <path id="l8b5" class="wire clay draw" d="M236 348 H214" marker-end="url(#ah-clay)" data-step="5"/>
+      <g class="pop" data-step="5" filter="url(#l8sh)">
+        <rect class="box ol" x="0" y="306" width="206" height="84" rx="16"/>
+        <text class="w" x="103" y="342" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600">tickets</text>
+        <text x="103" y="370" text-anchor="middle" style="font-size:15px;font-weight:600;fill:rgba(255,255,255,.96)">keyed by custom_id</text>
+      </g>
+      <g class="fx-fade" data-step="5"><circle cx="252" cy="430" r="11" fill="#d97757"/><text x="252" y="434.6" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">5</text><text x="270" y="436" style="font-size:19px;font-weight:600;fill:#c6613f">match by custom_id, never by position</text></g>
+
+      <!-- step 6: the price -->
+      <g class="pop" data-step="6">
+        <rect x="455" y="186" width="200" height="42" rx="21" fill="#fbeee8" stroke="#d97757" stroke-width="2"/>
+        <text x="555" y="213" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#c6613f">50% off every token</text>
+      </g>
+    </svg>
+  </div>
+  <div class="notes-src">A batch is a job, not a call.
+[→] One create call sends all hundred requests, each with a custom_id you choose.
+[→] The batch waits in a queue, so you poll its status, about once a minute.
+[→] Workers run your requests in parallel, in any order. Most finish within an hour. The limit is 24, with no latency guarantee.
+[→] Then you get one results file, and neither API promises its order.
+[→] So you match each result by custom_id, never by position.
+[→] The reward: half price on every token, on both vendors.</div>
+</section>
+
+
+<section class="slide " data-min="0.52" data-chapter="See where the money goes">
+  <div class="eyebrow rise">Claude vs OpenAI</div>
+  <h2 class="rise">Same batch, <em>different plumbing</em></h2>
+  <div class="body">
+    <table class="cmp big rise">
+      <tr><th>Concept</th><th><span class="tag claude">Claude</span></th><th><span class="tag openai">OpenAI</span></th></tr>
+      <tr data-step="1"><td>You send</td><td>a list of <code>{custom_id, params}</code></td><td>a JSONL file, one line per request</td></tr>
+      <tr data-step="2"><td>Submit with</td><td><code>messages.batches.create()</code></td><td><code>files.create()</code>, then <code>batches.create()</code></td></tr>
+      <tr data-step="3"><td>Done when</td><td><code>processing_status</code> is <code>ended</code></td><td><code>status</code> is <code>completed</code> (or failed, expired, cancelled)</td></tr>
+      <tr data-step="4"><td>Results</td><td>one stream: <code>batches.results(id)</code></td><td>an output file and an error file</td></tr>
+      <tr data-step="5"><td>Price, window</td><td>50% off · up to 24 h</td><td>50% off · up to 24 h</td></tr>
+    </table>
+  </div>
+  <div class="notes-src">Same idea on both vendors. Different plumbing.
+[→] Claude takes a list: custom_id plus params. OpenAI takes a JSONL file.
+[→] Claude submits in one call. OpenAI uploads the file, then creates the batch.
+[→] Claude is done at ended. OpenAI at completed, or failed, expired, cancelled.
+[→] Claude streams the results. OpenAI gives you two files: outputs and errors.
+[→] Same deal on both: half price, within 24 hours.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Batch it on Claude">
+  <div class="eyebrow">Chapter 02</div>
+  <h2>Batch it on Claude</h2>
+  <p>Build the requests, submit once, read results by ID.</p>
+  <div class="big">02</div>
+  <div class="notes-src">Chapter two: batch it on Claude.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.69" data-chapter="Batch it on Claude">
+  <div class="hd rise"><span class="eyebrow">Claude · step 1</span><h2>One request = custom_id + params</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_batches.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="5" data-hl="1:6-9 2:10 3:12 4:13-15 5:16 6:all" data-tok="1:cache_control 2:output_config 3:custom_id 5:EMAILS"><code>client = Anthropic()
+SYSTEM = [{
+    "type": "text", "text": POLICY,
+    "cache_control": {"type": "ephemeral", "ttl": "1h"},
+}]
+FORMAT = {"format": {"type": "json_schema", "schema": SCHEMA}}
+
+requests = [{"custom_id": cid, "params": {
+    "model": "claude-sonnet-5-5", "max_tokens": 1024,
+    "system": SYSTEM, "output_config": FORMAT,
+    "messages": [{"role": "user", "content": email}],
+}} for cid, email in EMAILS.items()]</code></pre></div>
+    <div class="l8-chip fx-fade" data-until="1"><div class="t"><span class="tag">emails.py</span>shared by both files</div><code>Ticket   # Lesson 3's model
+SCHEMA   # its JSON schema
+POLICY   # 1,100-token triage guide
+EMAILS   # email-000 … email-099</code></div>
+  </div>
+  <div class="notes-src">emails.py holds the job for both files: Lesson 3's Ticket, its schema, an 1,100-token triage policy, and a hundred emails.
+[→] The policy is the system prompt. Every request repeats it, so it gets a cache marker: chapter four.
+[→] A batch has no parse helper, so the schema goes in raw, in output_config.
+[→] Each request has two keys. custom_id: a name you choose. Here, the email's key.
+[→] And params: exactly what you'd pass to messages dot create.
+[→] One request per email. A hundred.
+[→] No API call yet. Only data.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.6" data-chapter="Batch it on Claude">
+  <div class="hd rise"><span class="eyebrow">Claude · step 2</span><h2>Submit once, then poll</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_batches.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="18" data-hl="1:18-19 2:21-24 3:21-24 4:25 5:all" data-tok="1:create 2:retrieve"><code>batch = client.messages.batches.create(requests=requests)
+print(batch.id, batch.processing_status)
+
+while batch.processing_status != "ended":
+    time.sleep(60)
+    batch = client.messages.batches.retrieve(batch.id)
+    print(batch.processing_status)
+print(batch.request_counts)</code></pre></div>
+    <div class="term l8-float fx-up" data-step="3" data-until="5"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">claude_batches.py · PENDING real run</span></div>
+<pre class="out" ><span class="o-warn">PENDING real Claude run</span>
+<span class="o-dim">batch ID, in_progress … ended, then MessageBatchRequestCounts(…)</span>
+<span class="o-dim">capture: uv run --env-file .env python presentations/07-batches-and-cost/code/claude_batches.py</span></pre></div>
+  </div>
+  <div class="notes-src">Submit it.
+[→] One call sends the whole list. You get an ID back at once, in_progress. Save that ID: after a crash, you poll it again instead of paying twice.
+[→] Then poll every minute, until it says ended.
+[→] Run it. [PENDING real Claude run: minutes until ended] Most finish within an hour, but plan for 24.
+[→] The four outcome counts stay at zero until the batch ends. [PENDING real Claude run: final counts]
+[→] One call, one loop.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.59" data-chapter="Batch it on Claude">
+  <div class="hd rise"><span class="eyebrow">Claude · step 3</span><h2>Read results by custom_id</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_batches.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="27" data-hl="1:28 2:29-31 3:32-34 4:35 5:37-38 6:all" data-tok="1:results 2:type 3:custom_id"><code>tickets, usage, failed = {}, [], []
+for r in client.messages.batches.results(batch.id):
+    if r.result.type != "succeeded":
+        failed.append(r.custom_id)
+        continue
+    msg = r.result.message
+    ticket = Ticket.model_validate_json(msg.content[-1].text)
+    tickets[r.custom_id] = ticket
+    usage.append(msg.usage)
+
+print(list(tickets)[:3])
+print(tickets.get("email-008"))</code></pre></div>
+    <div class="term l8-float fx-up" data-step="5" data-until="6"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">claude_batches.py · PENDING real run</span></div>
+<pre class="out" ><span class="o-warn">PENDING real Claude run</span>
+<span class="o-dim">the first three custom_ids, then email-008's Ticket</span>
+<span class="o-dim">capture: uv run --env-file .env python presentations/07-batches-and-cost/code/claude_batches.py</span></pre></div>
+  </div>
+  <div class="notes-src">Now the results.
+[→] batches dot results streams them back, one per request.
+[→] Check the type. Errored, canceled or expired: no message, and not billed. Keep the custom_id to resend it.
+[→] Succeeded: thinking comes first, so the JSON is the last block. Validate it into a Ticket, under its custom_id.
+[→] Keep the usage for the bill.
+[→] Run it. [PENDING real Claude run: first three IDs and email-008's ticket]
+[→] Every answer under its own ID.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Batch it on OpenAI">
+  <div class="eyebrow">Chapter 03</div>
+  <h2>Batch it on OpenAI</h2>
+  <p>One JSONL file, one upload, two result files.</p>
+  <div class="big">03</div>
+  <div class="notes-src">Chapter three: batch it on OpenAI.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.47" data-chapter="Batch it on OpenAI">
+  <div class="hd rise"><span class="eyebrow">OpenAI · step 1</span><h2>One JSON line per request</h2></div>
+  <div class="stagebox lay-full rise fx-zoom">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_batches.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="7" data-hl="1:8-9 2:12 3:13-14 4:15 5:all" data-tok="1:strict 2:custom_id,url 3:body"><code>client = OpenAI()
+FORMAT = {"format": {"type": "json_schema", "name": "ticket",
+                     "schema": SCHEMA, "strict": True}}
+
+jsonl = "\n".join(json.dumps({
+    "custom_id": cid, "method": "POST", "url": "/v1/responses",
+    "body": {"model": "gpt-6-luna", "instructions": POLICY,
+             "input": email, "text": FORMAT},
+}) for cid, email in EMAILS.items()).encode()</code></pre></div>
+  </div>
+  <div class="notes-src">OpenAI. Same emails, same policy, same schema.
+[→] The format is raw JSON schema here too: a name, the schema, strict.
+[→] Each line: the custom_id, method POST, and the endpoint URL.
+[→] The body is exactly what responses dot create takes. One model per file.
+[→] Join the lines with newlines: that's a JSONL file, as bytes.
+[→] Still no API call.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.48" data-chapter="Batch it on OpenAI">
+  <div class="hd rise"><span class="eyebrow">OpenAI · step 2</span><h2>Upload, create, poll</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_batches.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="17" data-hl="1:17-18 2:19-20 3:23-27 4:23-27 5:all" data-tok="1:purpose 2:endpoint,completion_window 3:DONE"><code>file = client.files.create(file=("emails.jsonl", jsonl),
+                           purpose="batch")
+batch = client.batches.create(input_file_id=file.id,
+    endpoint="/v1/responses", completion_window="24h")
+print(batch.id, batch.status)
+
+DONE = ("completed", "failed", "expired", "cancelled")
+while batch.status not in DONE:
+    time.sleep(60)
+    batch = client.batches.retrieve(batch.id)
+    print(batch.status)
+print(batch.request_counts)</code></pre></div>
+    <div class="term l8-float fx-up" data-step="4" data-until="5"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">python openai_batches.py</span></div>
+<pre class="out" data-cmd="python openai_batches.py" data-wait="700"><span class="o-key">batch_6aca2442151c8190a1b3fec2958f0a6d</span> validating
+validating
+in_progress
+<span class="o-dim">…</span>
+<span class="o-ok">completed</span>
+<span class="ob a">BatchRequestCounts(completed=100, failed=0, total=100)</span></pre></div>
+  </div>
+  <div class="notes-src">Upload, then submit.
+[→] files dot create, with purpose batch.
+[→] batches dot create points at the file. The endpoint must match every line's url, and 24 hours is the only window.
+[→] Then poll until one of four final statuses.
+[→] Run it. Validating first: OpenAI checks the whole file before it starts. Then in_progress, and completed after 12 minutes.
+[→] Upload, create, poll.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.54" data-chapter="Batch it on OpenAI">
+  <div class="hd rise"><span class="eyebrow">OpenAI · step 3</span><h2>Two files back, joined by custom_id</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_batches.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="34" data-hl="1:34-35 2:38 3:39-41 4:43-44 5:all" data-tok="1:output_file_id,error_file_id 2:model_validate 3:custom_id"><code>results = read_jsonl(batch.output_file_id)
+errors = read_jsonl(batch.error_file_id)
+tickets, usage = {}, []
+for r in results:
+    resp = Response.model_validate(r["response"]["body"])
+    ticket = Ticket.model_validate_json(resp.output_text)
+    tickets[r["custom_id"]] = ticket
+    usage.append(resp.usage)
+
+print(list(tickets)[:3])
+print(tickets.get("email-008"))</code></pre></div>
+    <div class="l8-chip fx-fade" data-step="1" data-until="2"><div class="t"><span class="tag">lines 30–32</span>read_jsonl(file_id)</div><code>download the file, one dict per line,
+[] when there is no file</code></div>
+    <div class="term l8-float fx-up" data-step="4" data-until="5"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">python openai_batches.py</span></div>
+<pre class="out" data-cmd="python openai_batches.py" data-wait="700"><span class="o-dim">…</span>
+<span class="ob a">[&#x27;email-000&#x27;, &#x27;email-001&#x27;, &#x27;email-002&#x27;]</span>
+<span class="ob b o-hl">category=&#x27;billing&#x27; order_id=&#x27;A-1009&#x27; urgent=True</span></pre></div>
+  </div>
+  <div class="notes-src">Two files come back.
+[→] Outputs and errors. read_jsonl turns one into a list of dicts.
+[→] Each body is a normal Responses API response. Response dot model_validate turns it back into the object from Lesson 2.
+[→] output_text works again. Validate the Ticket, keyed by custom_id.
+[→] Run it. First three: 000, 001, 002. In order, this time. And email-008, the double charge: billing, A-1009, urgent.
+[→] Two files, joined by ID.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Stack prompt caching">
+  <div class="eyebrow">Chapter 04</div>
+  <h2>Stack prompt caching</h2>
+  <p>Pay full price for the shared prefix once, not a hundred times.</p>
+  <div class="big">04</div>
+  <div class="notes-src">Chapter four: stack prompt caching.</div>
+</section>
+
+<section class="slide " data-min="0.83" data-chapter="Stack prompt caching">
+  <div class="eyebrow rise">Chapter 04 · Prompt caching</div>
+  <h2 class="rise">Pay for the shared prefix <em>once</em></h2>
+  <div class="body" style="margin-top:14px">
+    <svg class="dg" viewBox="0 0 1120 470" role="img" aria-label="Prompt caching: the first request writes the shared policy to the cache, later requests read it">
+      <defs>
+        <filter id="l8sh2" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#141413" flood-opacity=".18"/></filter>
+        <marker id="ah-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6a9bcc"/></marker>
+      </defs>
+
+      <!-- three requests: same policy, different email -->
+      <g class="pop" style="transition-delay:.10s">
+        <text x="0" y="87" style="font-size:17px;fill:#3d3d3a">request 1</text>
+        <rect class="box clay" x="100" y="50" width="460" height="60" rx="12"/>
+        <text class="w" x="330" y="87" text-anchor="middle" style="font-size:18px;font-weight:600">POLICY · 1,100 tokens</text>
+        <rect class="box ol" x="568" y="50" width="92" height="60" rx="12"/>
+        <text class="w" x="614" y="86" text-anchor="middle" style="font-size:16px;font-weight:600">email</text>
+      </g>
+      <g class="pop" style="transition-delay:.20s">
+        <text x="0" y="187" style="font-size:17px;fill:#3d3d3a">request 2</text>
+        <rect class="box clay" x="100" y="150" width="460" height="60" rx="12"/>
+        <text class="w" x="330" y="187" text-anchor="middle" style="font-size:18px;font-weight:600">POLICY · 1,100 tokens</text>
+        <rect class="box ol" x="568" y="150" width="92" height="60" rx="12"/>
+        <text class="w" x="614" y="186" text-anchor="middle" style="font-size:16px;font-weight:600">email</text>
+      </g>
+      <g class="pop" style="transition-delay:.30s">
+        <text x="0" y="287" style="font-size:17px;fill:#3d3d3a">request 3</text>
+        <rect class="box clay" x="100" y="250" width="460" height="60" rx="12"/>
+        <text class="w" x="330" y="287" text-anchor="middle" style="font-size:18px;font-weight:600">POLICY · 1,100 tokens</text>
+        <rect class="box ol" x="568" y="250" width="92" height="60" rx="12"/>
+        <text class="w" x="614" y="286" text-anchor="middle" style="font-size:16px;font-weight:600">email</text>
+        <text x="330" y="348" text-anchor="middle" style="font-size:17px;fill:#87867f">… 100 requests</text>
+      </g>
+      <g class="pop" filter="url(#l8sh2)" style="transition-delay:.40s">
+        <rect class="box dk" x="860" y="120" width="250" height="120" rx="18"/>
+        <text class="w" x="985" y="172" text-anchor="middle" style="font-size:22px;font-weight:600">Prompt cache</text>
+        <text x="985" y="204" text-anchor="middle" style="font-size:16px;fill:#a6aebd">Claude 1 h · OpenAI 30 min</text>
+      </g>
+
+      <!-- step 1: request 1 writes the prefix -->
+      <path id="l8c1" class="wire clay draw" d="M668 80 C 770 80 790 150 852 158" marker-end="url(#ah-clay)" data-step="1"/>
+      <circle r="7.5" fill="#d97757" data-step="1" data-until="2"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8c1"/></animateMotion></circle>
+      <g class="fx-fade" data-step="1"><text x="712" y="52" style="font-size:18px;font-weight:700;fill:#c6613f">write once</text></g>
+      <g class="fx-fade" data-step="1"><rect x="0" y="392" width="20" height="20" rx="5" fill="#d97757"/><text x="32" y="408" style="font-size:18px;fill:#3d3d3a"><tspan style="font-weight:700;fill:#141413">write</tspan> 2× input (Claude, 1 h) · 1.25× (OpenAI)</text></g>
+
+      <!-- step 2: later requests read it -->
+      <path id="l8c2" class="wire draw" d="M852 196 C 780 196 760 180 668 180" style="stroke:#6a9bcc" marker-end="url(#ah-sky)" data-step="2"/>
+      <path id="l8c3" class="wire draw" d="M852 222 C 770 232 760 280 668 280" style="stroke:#6a9bcc" marker-end="url(#ah-sky)" data-step="2"/>
+      <circle r="7" fill="#6a9bcc" data-step="2" data-until="3"><animateMotion dur="1.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8c2"/></animateMotion></circle>
+      <circle r="7" fill="#6a9bcc" data-step="2" data-until="3"><animateMotion dur="1.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#l8c3"/></animateMotion></circle>
+      <g class="l8-hit fx-fade" data-step="2">
+        <rect x="100" y="150" width="460" height="60" rx="12" fill="#6a9bcc"/>
+        <text class="w" x="330" y="187" text-anchor="middle" style="font-size:18px;font-weight:600">cache hit</text>
+        <rect x="100" y="250" width="460" height="60" rx="12" fill="#6a9bcc"/>
+        <text class="w" x="330" y="287" text-anchor="middle" style="font-size:18px;font-weight:600">cache hit</text>
+      </g>
+      <g class="fx-fade" data-step="2"><rect x="0" y="426" width="20" height="20" rx="5" fill="#6a9bcc"/><text x="32" y="442" style="font-size:18px;fill:#3d3d3a"><tspan style="font-weight:700;fill:#141413">read</tspan> 0.05× (Sonnet 5.5) · 0.1× (Luna)</text>
+        <rect x="560" y="426" width="20" height="20" rx="5" fill="#788c5d"/><text x="592" y="442" style="font-size:18px;fill:#3d3d3a"><tspan style="font-weight:700;fill:#141413">email</tspan> full input price</text></g>
+
+      <!-- step 3: where the prefix ends -->
+      <path class="wire clay dash draw" d="M564 30 V 326" data-step="3" style="stroke-width:3"/>
+      <g class="fx-fade" data-step="3">
+        <rect x="604" y="330" width="506" height="64" rx="12" fill="#fbeee8" stroke="#d97757" stroke-width="1.5"/>
+        <text x="620" y="356" style="font-size:17px;fill:#141413"><tspan style="font-weight:700;fill:#c6613f">Claude:</tspan> <tspan style="font-family:'JetBrains Mono',monospace">cache_control</tspan> marks the end</text>
+        <text x="620" y="382" style="font-size:17px;fill:#141413"><tspan style="font-weight:700">OpenAI:</tspan> automatic for prompts ≥ 1,024 tokens</text>
+      </g>
+
+      <!-- step 4: best-effort in a batch, real hit counts -->
+      <g class="pop" data-step="4">
+        <rect x="820" y="4" width="300" height="104" rx="14" fill="#141413"/>
+        <text x="970" y="34" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#d97757">In a batch, hits are best-effort</text>
+        <text x="970" y="62" text-anchor="middle" style="font-size:17px;fill:#eceae3">Claude: PENDING real run</text>
+        <text x="970" y="90" text-anchor="middle" style="font-size:17px;fill:#eceae3">OpenAI: 98 of 100 hit the cache</text>
+      </g>
+    </svg>
+  </div>
+  <div class="notes-src">All hundred requests start with the same 1,100-token policy. Only the email changes.
+[→] The first request writes that prefix to a cache. That costs extra: double the input price on Claude's one-hour cache, a quarter more on OpenAI.
+[→] Later requests read it: five percent of the input price on Sonnet 5.5, ten on Luna. Only the email pays full price.
+[→] On Claude, cache_control marks where the prefix ends, with a one-hour TTL, because batches outlive five minutes. OpenAI caches automatically above 1,024 tokens. Keep the prefix identical, and first.
+[→] In a batch, hits are best-effort, because requests run in parallel. Ours: 98 of a hundred on OpenAI. [PENDING real Claude run: Claude hit count]</div>
+</section>
+
+
+<section class="slide code-slide" data-min="0.53" data-chapter="Stack prompt caching">
+  <div class="hd rise"><span class="eyebrow">Claude · step 4</span><h2>Read the hits, price the bill</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_batches.py</span><span class="right">Claude</span></div>
+<pre class="code" data-start="40" data-hl="1:41-42 2:40 3:47 4:48 5:all" data-tok="1:cache_creation_input_tokens,cache_read_input_tokens 2:input_tokens"><code>inp = sum(u.input_tokens for u in usage)
+write = sum(u.cache_creation_input_tokens or 0 for u in usage)
+read = sum(u.cache_read_input_tokens or 0 for u in usage)
+out = sum(u.output_tokens for u in usage)
+print(f"in={inp} write={write} read={read} out={out}")
+
+# $ per 1M tokens, Oct 2026: in 2, 1h write 4, read 0.20, out 10
+std = ((inp + write + read) * 2 + out * 10) / 1e6
+cost = (inp * 2 + write * 4 + read * 0.2 + out * 10) / 2e6
+print(f"standard, no cache  ${std:.4f}")
+print(f"batch, no cache     ${std / 2:.4f}")
+print(f"batch + cache       ${cost:.4f}")</code></pre></div>
+    <div class="term l8-float fx-up" data-step="4" data-until="5"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">claude_batches.py · PENDING real run</span></div>
+<pre class="out" ><span class="o-warn">PENDING real Claude run</span>
+<span class="o-dim">in= write= read= out=, then the three-line bill</span>
+<span class="o-dim">capture: uv run --env-file .env python presentations/07-batches-and-cost/code/claude_batches.py</span></pre></div>
+  </div>
+  <div class="notes-src">Every result carries its usage. Add it up.
+[→] Claude calls writes cache_creation_input_tokens, and hits cache_read_input_tokens.
+[→] input_tokens is only what comes after the cache marker. The full input is all three.
+[→] List price: two dollars per million tokens in, ten out.
+[→] Batch plus cache: writes at double, reads at a tenth, all halved. Run it: [PENDING real Claude run: the three prices]
+[→] Priced from what the API reported.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.57" data-chapter="Stack prompt caching">
+  <div class="hd rise"><span class="eyebrow">OpenAI · step 4</span><h2>Same bill, one trap</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>openai_batches.py</span><span class="right">OpenAI</span></div>
+<pre class="code" data-start="53" data-hl="1:55 2:54 3:56-57 4:all" data-tok="1:fresh"><code># $ per 1M, Oct 2026: in 0.10, write 0.125, read 0.01, out 0.50
+std = (inp * 0.1 + out * 0.5) / 1e6
+fresh = inp - write - read
+cost = (fresh * 0.1 + write * 0.125 + read * 0.01
+        + out * 0.5) / 2e6
+print(f"standard, no cache  ${std:.4f}")
+print(f"batch, no cache     ${std / 2:.4f}")
+print(f"batch + cache       ${cost:.4f}")
+print(len(errors), "errors")</code></pre></div>
+    <div class="l8-chip fx-fade" data-until="1"><div class="t"><span class="tag">lines 46–50</span>usage.input_tokens_details</div><code>write = cache_write_tokens
+read  = cached_tokens</code></div>
+    <div class="term l8-float fx-up" data-step="3" data-until="4"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">python openai_batches.py</span></div>
+<pre class="out" data-cmd="python openai_batches.py" data-wait="700"><span class="o-dim">…</span>
+in=112044 write=3926 read=107818 out=5830
+standard, no cache  $0.0141
+batch, no cache     $0.0071
+<span class="o-hl">batch + cache       $0.0023</span>
+0 errors</pre></div>
+  </div>
+  <div class="notes-src">OpenAI calls them cache_write_tokens and cached_tokens.
+[→] The trap: OpenAI's input_tokens already includes them. Claude's doesn't. Subtract them to get the fresh input, or your cost report is wrong.
+[→] List price: ten cents per million tokens in, fifty out.
+[→] Batch plus cache. Run it: 1.4 cents, 0.71 of a cent, 0.23 of a cent. Zero errors.
+[→] Luna costs a twentieth of Sonnet per token. Model choice is the next lever, once an eval says it's good enough.</div>
+</section>
+
+<section class="slide dark rule" data-min="0.31" data-chapter="Stack prompt caching">
+  <span class="badge ok rise">Rule</span>
+  <div class="big rise">Batch only when <em>nobody is waiting</em>.</div>
+  <p class="sub rise">A pre-merge check, a chat reply, a live triage: someone is blocked, so call the API directly. Even one hour is too slow, and a batch can take 24.</p>
+  <p class="sub rise" style="margin-top:12px"><strong>Nightly reports, evals, backfills, inbox triage: batch them.</strong></p>
+  <div class="notes-src">[FACE] One rule before you batch everything: batch only when nobody is waiting. A blocking pre-merge check, a chat reply, live triage: someone is stuck, and a batch can take 24 hours. Call the API directly there, with caching. Nightly reports, evals, backfills, yesterday's inbox: batch them.</div>
+</section>
+
+<section class="slide practice" data-min="0.53" data-chapter="Stack prompt caching" style="padding:46px 80px 58px">
+  <div class="top rise"><div class="eyebrow" style="margin:0">Your turn: resubmit only the failures</div><span class="pause"><svg class="ring" viewBox="0 0 38 38"><circle class="bg" cx="19" cy="19" r="16"/><circle class="fg" cx="19" cy="19" r="16"/></svg>Pause the video</span></div>
+  <div class="task rise">Three of your 100 requests came back <code class="i">errored</code>. Send those three again, and nothing else. <em>Why not rerun all 100?</em></div>
+  <div class="stagebox lay-full fx-up" data-step="1" style="margin-top:22px; flex:1; min-height:0; display:grid">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>claude_batches.py</span><span class="right">Solution</span></div>
+<pre class="code" data-start="53" data-hl="2:53 3:54-55 4:all" data-tok="2:failed"><code>retry = [q for q in requests if q["custom_id"] in failed]
+if retry:
+    batch = client.messages.batches.create(requests=retry)
+print(len(retry), "to resubmit")</code></pre></div>
+  </div>
+  <div class="notes-src">Your turn. Three requests came back errored. Resend those three, nothing else. And predict: why not rerun all hundred? Pause and try it.
+[→] Here's mine.
+[→] Keep the requests whose custom_id is in failed.
+[→] Submit only those. When nothing failed, it prints zero to resubmit.
+[→] A full rerun pays again for ninety-seven good answers, and can file duplicate tickets. On OpenAI, write only the failed lines to a new file.</div>
+</section>
+
+<section class="slide dark rule" data-min="0.39" data-chapter="Stack prompt caching">
+  <span class="badge rise">Most common mistake</span>
+  <div class="big rise">Matching batch results <em>by position</em>.</div>
+  <div class="errs" data-step="1">
+    <div class="er"><span class="tag claude">Claude</span><code><b>PENDING real Claude run:</b> results[0].custom_id</code></div>
+    <div class="er" style="transition-delay:.12s"><span class="tag openai">OpenAI</span><code>output line 1 → email-000 · in order this time; the docs promise no order</code></div>
+    <div class="src">Real batch output, captured 2026-10-10</div>
+  </div>
+  <div class="notes-src">[FACE] The most common batch mistake: matching results by position.
+[→] Our OpenAI file came back in order this time, so zipping by position would pass your test. The docs promise no order, so it breaks on a later run, with no error. Only wrong tickets. [PENDING real Claude run: Claude's first result ID] Key everything by custom_id.</div>
+</section>
+
+<section class="slide dark recap" data-min="0.38" data-chapter="Stack prompt caching">
+  <div class="eyebrow rise">One line to remember</div>
+  <div class="rcol">
+    <div class="one rise">Name every request with a custom_id, batch the job for half price, match results by ID, and cache the shared prefix.</div>
+    <p class="mistake rise"><b>Most common mistake:</b> matching results by position instead of <code>custom_id</code></p>
+    <div class="links" data-step="1">
+      <a class="hub" href="https://github.com/EldanGS/Applied-AI-Solution-Architect/tree/main/presentations/07-batches-and-cost/code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#c9c8c0" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/EldanGS/Applied-AI-Solution-Architect</a>
+      <span class="social" style="color:#c9c8c0"></span>
+    </div>
+    <div class="next-card" data-step="2"><div class="n">9</div><div><div class="k">Next · Lesson 9</div><div class="t">Task decomposition</div><div class="d">Break one big job into subtasks and orchestrate agents to run them.</div></div><div class="arrow">→</div></div>
+  </div>
+  <div class="notes-src">[FACE] Name every request with a custom_id, batch the job for half price, match results by ID, and cache the shared prefix.
+[→] Today's code is in the free hub, linked below.
+[→] In Lesson 9, one job gets too big for one prompt. You break it into subtasks, and orchestrate agents to run them.</div>
+</section>
+
+
+</div><!-- /stage -->
+
+<div id="notes"><div class="meta"></div><div class="text"></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > .slide'));
+  var bar = document.getElementById('progress');
+  var notes = document.getElementById('notes');
+  var hud = document.getElementById('hud');
+  var help = document.getElementById('help');
+  var NOTES_H = 190;
+  var DECK = stage.dataset.deck || '';
+  var params = new URLSearchParams(location.search);
+  var STATIC = params.has('static');
+  if (STATIC) document.body.classList.add('static');
+  if (params.has('notes')) document.body.classList.add('notes-on');
+  var REDUCED = STATIC || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var total = slides.reduce(function (a, s) { return a + parseFloat(s.dataset.min || 1); }, 0);
+  var cur = 0, step = 0, t0 = null;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ================= Python highlighter ================= */
+  var KW = 'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(' ');
+  var CONSTS = ['True', 'False', 'None'];
+  var BI = 'print len sum min max range enumerate zip dict list set str int float bool isinstance type open sorted any all repr round next iter map filter getattr hasattr tuple super abs format input id hash vars'.split(' ');
+  var RE = /(#[^\n]*)|((?:[rRbBuUfF]{1,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''))|((?:[rRbBuUfF]{1,2})?(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))|(@[A-Za-z_][\w.]*)|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)|(\s+)|([^\sA-Za-z_\d#"']+|.)/g;
+
+  function tokenize(src) {
+    var out = [], m, prevSig = '';
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src)) !== null) {
+      var t = m[0], c = '';
+      if (m[1]) c = 'com';
+      else if (m[2] || m[3]) c = 'str';
+      else if (m[4]) c = 'dec';
+      else if (m[5]) c = 'num';
+      else if (m[6]) {
+        var after = src.slice(RE.lastIndex), nextCh = after.replace(/^[ \t]*/, '').charAt(0);
+        if (CONSTS.indexOf(t) >= 0) c = 'const';
+        else if (KW.indexOf(t) >= 0) c = 'kw';
+        else if (prevSig === 'def') c = 'fn';
+        else if (prevSig === 'class') c = 'cls';
+        else if (after.charAt(0) === '=' && after.charAt(1) !== '=') c = 'arg';
+        else if (nextCh === '(') c = (BI.indexOf(t) >= 0 && prevSig !== '.') ? 'bi' : (/^[A-Z]/.test(t) ? 'cls' : 'fn');
+        else if (/^[A-Z][A-Z0-9_]+$/.test(t)) c = 'const';
+        else if (/^[A-Z]/.test(t)) c = 'cls';
+      }
+      else if (m[7]) c = 'ws';
+      else c = 'pun';
+      if (c !== 'ws') prevSig = m[6] ? t : (c === 'pun' ? t.trim().slice(-1) : '#');
+      out.push({ t: t, c: c });
+    }
+    return out;
+  }
+  function strHTML(t) {
+    if (!/^[rRbBuU]?[fF]|^[fF]/.test(t)) return esc(t);
+    return t.split(/(\{[^{}]*\})/).map(function (p) {
+      return /^\{[^{}]*\}$/.test(p) ? '<span class="sx-int">' + esc(p) + '</span>' : esc(p);
+    }).join('');
+  }
+  /* ================= other languages (v2.3): data-lang="sh|json|toml|yaml|md" ================= */
+  // each rule: [sticky regex, class]; whitespace first, then the first rule that matches; other words stay plain
+  var LANGS = {
+    sh: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/^\$(?= )/my, 'pun'],
+      [/\$\{?[A-Za-z_]\w*\}?/y, 'arg'],
+      [/(?<=\s)--?[A-Za-z][\w-]*/y, 'arg'],
+      [/(?<=^|^\$ |\| |&& |; )[A-Za-z_.\/~][\w.\-\/~]*/my, 'fn'],
+      [/\b\d+(?:\.\d+)?\b/y, 'num'],
+      [/[|&;<>=\\]+/y, 'pun']
+    ],
+    json: [
+      [/"(?:[^"\\\n]|\\.)*"(?=\s*:)/y, 'arg'],
+      [/"(?:[^"\\\n]|\\.)*"/y, 'str'],
+      [/\b(?:true|false|null)\b/y, 'const'],
+      [/-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/y, 'num'],
+      [/\/\/[^\n]*/y, 'com'],
+      [/[{}\[\],:]/y, 'pun']
+    ],
+    toml: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/(?<=^[ \t]*)\[\[?[^\]\n]+\]\]?/my, 'cls'],
+      [/(?<=^[ \t]*)[A-Za-z0-9_.\-"]+(?=[ \t]*=)/my, 'arg'],
+      [/"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/\b(?:true|false)\b/y, 'const'],
+      [/\b\d[\d_]*(?:\.\d+)?\b/y, 'num'],
+      [/[=\[\]{},]/y, 'pun']
+    ],
+    yaml: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/(?<=^[ \t]*(?:- )?)[A-Za-z_][\w.\-]*(?=:(?:\s|$))/my, 'arg'],
+      [/"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/\$\{\{[^}\n]*\}\}/y, 'int'],
+      [/\b(?:true|false|null)\b/y, 'const'],
+      [/\b\d+(?:\.\d+)?\b/y, 'num'],
+      [/[|>:\-\[\]{},]/y, 'pun']
+    ],
+    md: [
+      [/^---[ \t]*$/my, 'pun'],
+      [/^#{1,6} [^\n]*/my, 'kw'],
+      [/(?<=^)[a-z_][\w-]*(?=:\s)/my, 'arg'],
+      [/`[^`\n]+`/y, 'str'],
+      [/\*\*[^*\n]+\*\*/y, 'fn'],
+      [/(?<=^[ \t]*)(?:[-*+]|\d+\.)(?= )/my, 'pun'],
+      [/(?<=^|\s)@[\w.\/~-]+/my, 'cls'],
+      [/\$ARGUMENTS\b|\$\d\b/y, 'int']
+    ]
+  };
+  var WS = /\s+/y, WORD = /[A-Za-z_.\/~][\w.\-\/~]*/y;
+  function ruleTokenize(src, rules) {
+    var out = [], i = 0, m;
+    while (i < src.length) {
+      var hit = null;
+      WS.lastIndex = i;
+      if ((m = WS.exec(src))) hit = { t: m[0], c: 'ws' };
+      for (var r = 0; !hit && r < rules.length; r++) {
+        rules[r][0].lastIndex = i;
+        if ((m = rules[r][0].exec(src)) && m[0]) hit = { t: m[0], c: rules[r][1] };
+      }
+      if (!hit) { WORD.lastIndex = i; m = WORD.exec(src); hit = { t: m ? m[0] : src.charAt(i), c: 'plain' }; }
+      out.push(hit);
+      i += hit.t.length;
+    }
+    return out;
+  }
+  function highlight(pre) {
+    var codeEl = pre.querySelector('code') || pre;
+    var src = codeEl.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var lang = pre.dataset.lang || 'py';
+    var lines = [''];
+    function push(html) { lines[lines.length - 1] += html; }
+    if (lang === 'py') {
+      tokenize(src).forEach(function (tok) {
+        tok.t.split('\n').forEach(function (p, i) {
+          if (i > 0) lines.push('');
+          if (!p) return;
+          if (tok.c === 'ws') push(esc(p));
+          else if (tok.c === 'str') push('<span class="tok sx-str" data-t="' + esc(p) + '">' + strHTML(p) + '</span>');
+          else push('<span class="tok sx-' + tok.c + '" data-t="' + esc(p) + '">' + esc(p) + '</span>');
+        });
+      });
+    } else if (LANGS[lang]) {
+      ruleTokenize(src, LANGS[lang]).forEach(function (tok) {
+        tok.t.split('\n').forEach(function (p, i) {
+          if (i > 0) lines.push('');
+          if (!p) return;
+          if (tok.c === 'ws') push(esc(p));
+          else push('<span class="tok sx-' + tok.c + '" data-t="' + esc(p) + '">' + esc(p) + '</span>');
+        });
+      });
+    } else {
+      src.split('\n').forEach(function (l, i) { if (i) lines.push(''); push(esc(l)); });
+    }
+    var start = parseInt(pre.dataset.start || '1', 10);
+    codeEl.innerHTML = lines.map(function (l, i) {
+      return '<span class="ln" data-n="' + (start + i) + '"><span class="lc">' + l + '</span></span>';
+    }).join('');
+  }
+
+  /* ================= specs ================= */
+  function parseSpec(s) { // "1:3-4 2:6,8 3:all" -> [{k:1,v:'3-4'}, ...]
+    if (!s) return [];
+    return s.trim().split(/\s+/).map(function (part) {
+      var i = part.indexOf(':');
+      return { k: parseInt(part.slice(0, i), 10), v: part.slice(i + 1) };
+    }).sort(function (a, b) { return a.k - b.k; });
+  }
+  function lineSet(v) {
+    var set = {};
+    if (!v || v === 'all' || v === 'none') return set;
+    v.split(',').forEach(function (r) {
+      var ab = r.split('-'), a = parseInt(ab[0], 10), b = parseInt(ab[1] || ab[0], 10);
+      for (var i = a; i <= b; i++) set[i] = true;
+    });
+    return set;
+  }
+
+  /* ================= typing ================= */
+  function textNodes(el) {
+    var arr = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) arr.push(w.currentNode);
+    return arr;
+  }
+  function capture(el) { if (!el._full) el._full = textNodes(el).map(function (n) { return n.nodeValue; }); return el._full; }
+  function restore(el) { if (!el._full) return; textNodes(el).forEach(function (n, i) { n.nodeValue = el._full[i] || ''; }); }
+  function stopTyping(el) {
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (el._timer) clearTimeout(el._timer);
+    if (el._iv) clearInterval(el._iv);
+    el._raf = el._timer = el._iv = null;
+  }
+  function typeInto(el, opts) {
+    opts = opts || {};
+    stopTyping(el);
+    var full = capture(el), nodes = textNodes(el);
+    var totalChars = full.reduce(function (a, s) { return a + s.length; }, 0);
+    if (REDUCED || totalChars === 0) { restore(el); if (opts.done) opts.done(); return; }
+    nodes.forEach(function (n) { n.nodeValue = ''; });
+    var cps = opts.cps || Math.max(60, totalChars / ((opts.dur || 1600) / 1000));
+    var t1 = null, shown = 0;
+    function frame(ts) {
+      if (t1 === null) t1 = ts;
+      var want = Math.min(totalChars, Math.floor((ts - t1) / 1000 * cps) + 1);
+      if (want > shown) {
+        var left = want;
+        for (var i = 0; i < nodes.length; i++) {
+          var take = Math.min(full[i].length, Math.max(0, left));
+          nodes[i].nodeValue = full[i].slice(0, take);
+          left -= take;
+        }
+        shown = want;
+      }
+      if (shown < totalChars) el._raf = requestAnimationFrame(frame);
+      else { el._raf = null; if (opts.done) opts.done(); }
+    }
+    el._raf = requestAnimationFrame(frame);
+  }
+
+  /* ================= terminal ================= */
+  var SPIN = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  function runTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out) return;
+    stopTyping(out);
+    if (out._orig === undefined) out._orig = out.innerHTML;
+    var cmd = out.dataset.cmd, wait = parseInt(out.dataset.wait || '0', 10);
+    var promptHTML = cmd ? '<span class="pl"><span class="ps">$</span> <span class="cmd">' + esc(cmd) + '</span></span>\n' : '';
+    if (REDUCED) { out.innerHTML = promptHTML + out._orig; return; }
+    out.innerHTML = promptHTML + '<span class="holder"></span><span class="caret"></span>';
+    var holder = out.querySelector('.holder');
+    function body() {
+      holder.innerHTML = out._orig;
+      holder._full = null;
+      typeInto(holder, { dur: Math.min(2600, 450 + holder.textContent.length * 5) });
+      out._holder = holder;
+    }
+    function spin() {
+      if (wait <= 0) return body();
+      var f = 0;
+      holder.innerHTML = '<span class="wait"></span>';
+      var w = holder.firstChild;
+      w.textContent = SPIN[0] + ' waiting for the model…';
+      out._iv = setInterval(function () { w.textContent = SPIN[++f % SPIN.length] + ' waiting for the model…'; }, 80);
+      out._timer = setTimeout(function () { clearInterval(out._iv); out._iv = null; body(); }, wait);
+    }
+    if (cmd) {
+      var c = out.querySelector('.cmd');
+      typeInto(c, { cps: 34, done: function () { out._timer = setTimeout(spin, 260); } });
+      out._cmd = c;
+    } else spin();
+  }
+  function resetTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out || out._orig === undefined) return;
+    stopTyping(out);
+    if (out._cmd) stopTyping(out._cmd);
+    if (out._holder) stopTyping(out._holder);
+    out.innerHTML = '';
+  }
+
+  /* ================= count-up ================= */
+  function runCount(el) {
+    var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10);
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    function fmt(v) { return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; }
+    stopTyping(el);
+    if (REDUCED) { el.textContent = fmt(to); return; }
+    var d = parseInt(el.dataset.dur || '1300', 10), s0 = null;
+    function f(ts) {
+      if (s0 === null) s0 = ts;
+      var p = Math.min(1, (ts - s0) / d), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e);
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    }
+    el._raf = requestAnimationFrame(f);
+  }
+
+  /* ================= setup ================= */
+  var SOC = (document.getElementById('soc-tpl') || { innerHTML: '' }).innerHTML;
+  slides.forEach(function (s, i) {
+    var chrome = document.createElement('div');
+    chrome.className = 'chrome';
+    chrome.innerHTML = SOC + '<span class="chap">' + esc(DECK) + (s.dataset.chapter ? ' · ' + esc(s.dataset.chapter) : '') + ' · ' + (i + 1) + ' / ' + slides.length + '</span>';
+    s.appendChild(chrome);
+    s.querySelectorAll('.social').forEach(function (x) { if (!x.innerHTML.trim()) x.innerHTML = SOC; });
+    s.querySelectorAll('.rise').forEach(function (el, j) { el.style.setProperty('--i', j); });
+    s.querySelectorAll('.kinetic').forEach(function (h) {
+      var wi = 0;
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.nodeValue.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--wi', wi++); w.textContent = part; frag.appendChild(w);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+        });
+      })(h);
+    });
+    s.querySelectorAll('pre.code').forEach(highlight);
+    s.querySelectorAll('pre.code[data-add]').forEach(function (pre) {
+      parseSpec(pre.dataset.add).forEach(function (sp) {
+        var set = lineSet(sp.v);
+        pre.querySelectorAll('.ln').forEach(function (ln) {
+          if (set[parseInt(ln.dataset.n, 10)]) { ln.classList.add('later'); ln.dataset.addAt = sp.k; capture(ln.querySelector('.lc')); }
+        });
+      });
+    });
+    s.querySelectorAll('.draw').forEach(function (p) {
+      try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2); } catch (e) {}
+    });
+    var mx = 0;
+    s.querySelectorAll('[data-step]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.step, 10) || 0); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.until, 10) || 0); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.dim, 10) || 0); });
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      ['hl', 'add', 'tok', 'zoom'].forEach(function (k) { parseSpec(pre.dataset[k]).forEach(function (sp) { mx = Math.max(mx, sp.k); }); });
+    });
+    s._max = mx;
+  });
+
+  /* shrink code/terminal fonts until the content fits, then lock heights (no layout jumps while typing) */
+  function fitBox(el, min) {
+    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+    while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && size > min && guard++ < 80) {
+      size -= 0.5; el.style.fontSize = size + 'px';
+    }
+    return size;
+  }
+  function autofit() {
+    document.body.classList.add('fitting');
+    slides.forEach(function (s) {
+      // 1) terminals: open state, fit, lock height (typing never moves the layout)
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.add('fit-open'); });
+      s.querySelectorAll('.term pre.out').forEach(function (out) {
+        var saved = out.innerHTML, cmd = out.dataset.cmd;
+        if (cmd) out.innerHTML = '<span class="ps">$</span> ' + esc(cmd) + '\n' + saved + '<span class="caret"></span>';
+        fitBox(out, 13);
+        out.style.height = out.offsetHeight + 'px';
+        out.style.flex = 'none';
+        out.innerHTML = saved;
+        var t = out.closest('.term');
+        t.style.setProperty('--th', (t.offsetHeight + 4) + 'px');
+      });
+      // 2) code: largest size that fits, with terminals open ("with") and, in stacks, collapsed ("alone")
+      s.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.classList.add('measuring');
+        var start = parseFloat(getComputedStyle(pre).fontSize);
+        pre.dataset.fitWith = fitBox(pre, 16);
+        var stack = pre.closest('.lay-stack'), term = stack && stack.querySelector(':scope > .term[data-step]');
+        if (term) {
+          term.classList.remove('fit-open');
+          pre.style.fontSize = start + 'px';
+          pre.dataset.fitAlone = fitBox(pre, 16);
+          term.classList.add('fit-open');
+        } else pre.dataset.fitAlone = pre.dataset.fitWith;
+        pre.style.fontSize = pre.dataset.fitAlone + 'px';
+        pre.classList.remove('measuring');
+      });
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.remove('fit-open'); });
+    });
+    void document.body.offsetHeight; // flush final sizes before transitions come back
+    document.body.classList.remove('fitting');
+  }
+  function stackSizes(s, k, active) {
+    s.querySelectorAll('.lay-stack').forEach(function (st) {
+      var term = st.querySelector(':scope > .term[data-step]');
+      var open = !term || (active && shownAt(term, s, k));
+      st.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.style.fontSize = (open ? pre.dataset.fitWith : pre.dataset.fitAlone) + 'px';
+      });
+    });
+  }
+  function currentScale() { var r = stage.getBoundingClientRect(); return r.width / 1280 || 1; }
+
+  /* ================= steps ================= */
+  function stepOf(el) { return el.hasAttribute('data-step') ? parseInt(el.dataset.step, 10) : 0; }
+  function shownAt(el, s, k) {
+    for (var n = el; n && n !== s; n = n.parentElement || n.parentNode) {
+      if (!n.hasAttribute) continue;
+      if (n.hasAttribute('data-step') && k < stepOf(n)) return false;
+      if (n.hasAttribute('data-until') && k >= parseInt(n.dataset.until, 10)) return false;
+    }
+    return true;
+  }
+  function isSmil(el) { return el.tagName === 'animateMotion' || el.tagName === 'animate' || el.tagName === 'animateTransform'; }
+  function setGo(el, on) {
+    var smil = isSmil(el), was = smil ? !!el._go : el.classList.contains('go');
+    if (on === was) return;
+    if (smil) el._go = on; else el.classList.toggle('go', on);
+    if (on) {
+      if (el.classList && el.classList.contains('term')) runTerm(el);
+      if (el.classList && el.classList.contains('count')) runCount(el);
+      if (smil) { try { el.beginElement(); } catch (e) {} }
+    } else {
+      if (el.classList && el.classList.contains('term')) resetTerm(el);
+      if (smil) { try { el.endElement(); } catch (e) {} }
+    }
+  }
+  var ANIM = '.term, .count, .draw, .pop, .pulse, .ring, .grow, .grow-y, animateMotion[begin="indefinite"], animate[begin="indefinite"], animateTransform[begin="indefinite"]';
+
+  function apply(s, k, active, forward) {
+    s.querySelectorAll('[data-step]').forEach(function (el) { el.classList.toggle('on', active && k >= stepOf(el)); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { el.classList.toggle('gone', active && k >= parseInt(el.dataset.until, 10)); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { el.classList.toggle('dimmed-out', active && k >= parseInt(el.dataset.dim, 10)); });
+    s.querySelectorAll(ANIM).forEach(function (el) { setGo(el, active && shownAt(el, s, k)); });
+    stackSizes(s, k, active);
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      var curSpec = null;
+      parseSpec(pre.dataset.hl).forEach(function (sp) { if (sp.k <= k) curSpec = sp; });
+      var set = curSpec ? lineSet(curSpec.v) : {};
+      var focus = !!(active && curSpec && Object.keys(set).length);
+      pre.classList.toggle('focus', focus);
+      zoom(pre, k, active);
+      var delay = 120;
+      pre.querySelectorAll('.ln').forEach(function (ln) {
+        ln.classList.toggle('hl', focus && !!set[parseInt(ln.dataset.n, 10)]);
+        if (!ln.dataset.addAt) return;
+        var at = parseInt(ln.dataset.addAt, 10), show = active && k >= at, lc = ln.querySelector('.lc');
+        ln.classList.toggle('shown', show);
+        stopTyping(lc);
+        if (show && forward && k === at && !REDUCED) {
+          // type newly added lines one after another
+          var len = lc._full.join('').length, dur = Math.max(260, Math.min(1100, len * 24));
+          textNodes(lc).forEach(function (n) { n.nodeValue = ''; });
+          lc._timer = setTimeout(function () { typeInto(lc, { dur: dur }); }, delay);
+          delay += dur + 80;
+        } else restore(lc);
+      });
+      var words = [];
+      parseSpec(pre.dataset.tok).forEach(function (sp) { if (sp.k === k) words = words.concat(sp.v.split(',')); });
+      pre.querySelectorAll('.tok').forEach(function (t) {
+        var txt = t.dataset.t;
+        t.classList.toggle('tok-on', active && words.some(function (w) { return w === txt || '"' + w + '"' === txt || "'" + w + "'" === txt; }));
+      });
+    });
+  }
+
+  function zoom(pre, k, active) {
+    if (!pre.dataset.zoom) return;
+    var ed = pre.closest('.editor'), box = pre.closest('.stagebox');
+    if (!ed) return;
+    var sp = null;
+    parseSpec(pre.dataset.zoom).forEach(function (x) { if (x.k <= k) sp = x; });
+    var v = sp ? sp.v : 'none', parts = v.split('@'), set = lineSet(parts[0]);
+    var nums = Object.keys(set).map(Number);
+    if (!active || !nums.length) { ed.style.transform = ''; if (box) box.classList.remove('zoomed'); return; }
+    var lines = Array.prototype.slice.call(pre.querySelectorAll('.ln')).filter(function (ln) { return set[parseInt(ln.dataset.n, 10)]; });
+    if (!lines.length) return;
+    var top = lines[0].offsetTop - ed.offsetTop, last = lines[lines.length - 1];
+    var bottom = last.offsetTop + last.offsetHeight - ed.offsetTop;
+    var sc = parseFloat(parts[1] || '1.25');
+    ed.style.transformOrigin = '60px ' + ((top + bottom) / 2) + 'px';
+    ed.style.transform = 'scale(' + sc + ')';
+    if (box) box.classList.add('zoomed');
+  }
+
+  function fit() {
+    var availH = window.innerHeight - (document.body.classList.contains('notes-on') ? NOTES_H : 0);
+    var sc = Math.min(window.innerWidth / 1280, availH / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + sc + ')';
+    stage.style.top = (availH / 2) + 'px';
+  }
+  function words(t) { return (t.trim().match(/\S+/g) || []).length; }
+  function plannedBefore(i) { var e = 0; for (var j = 0; j < i; j++) e += parseFloat(slides[j].dataset.min || 1); return e; }
+  function mmss(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  function show(prev, entering, forward) {
+    var s = slides[cur];
+    if (prev !== null && prev !== cur) { slides[prev].classList.remove('active'); apply(slides[prev], -1, false, false); }
+    if (entering) { s.classList.remove('active'); void s.offsetWidth; }
+    s.classList.add('active');
+    apply(s, step, true, forward);
+    bar.style.width = ((cur + (s._max ? step / (s._max + 1) : 0) + 1) / slides.length * 100) + '%';
+    var src = s.querySelector('.notes-src'), txt = src ? src.textContent.trim() : '';
+    var segs = txt.split('[→]').map(function (x) { return x.trim(); });
+    notes.querySelector('.meta').textContent = 'Slide ' + (cur + 1) + '/' + slides.length + ' · step ' + step + '/' + s._max +
+      ' · ' + (s.dataset.chapter || '') + ' · ~' + s.dataset.min + ' min (' + words(txt.replace(/\[→\]|\[FACE\]/g, '')) + ' words) · planned start ' + mmss(plannedBefore(cur)) + ' of ' + mmss(total);
+    var box = notes.querySelector('.text');
+    box.innerHTML = segs.map(function (sg, i) {
+      var cls = 'seg' + (i === step ? ' cur' : (i < step ? ' done' : ''));
+      return '<div class="' + cls + '"><span class="cue">' + (i ? '→' + i : '▶') + '</span>' +
+        esc(sg).replace(/\[FACE\]\s*/g, '<span class="face">FACE</span>') + '</div>';
+    }).join('');
+    var curSeg = box.querySelector('.seg.cur');
+    if (curSeg && document.body.classList.contains('notes-on')) notes.scrollTop = Math.max(0, curSeg.offsetTop - 40);
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1) + (step ? '.' + step : '')); } catch (e) {}
+    updateHud();
+  }
+  function go(n, k) {
+    var prev = cur;
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    var entering = n !== cur;
+    var forward = n > cur;
+    cur = n;
+    step = (k === 'max') ? slides[n]._max : (k || 0);
+    if (t0 === null && (n > 0 || step > 0)) t0 = Date.now();
+    show(entering ? prev : null, entering, forward);
+  }
+  function next() {
+    if (step < slides[cur]._max) { step++; if (t0 === null) t0 = Date.now(); show(null, false, true); }
+    else if (cur < slides.length - 1) go(cur + 1, 0);
+  }
+  function back() {
+    if (step > 0) { step--; show(null, false, false); }
+    else if (cur > 0) go(cur - 1, 'max');
+  }
+  function replay() {
+    var s = slides[cur];
+    apply(s, -1, false, false);
+    show(null, true, true);
+  }
+
+  function updateHud() {
+    if (!document.body.classList.contains('hud-on')) return;
+    var el = t0 ? (Date.now() - t0) / 60000 : 0, plan = plannedBefore(cur);
+    hud.textContent = mmss(el) + ' elapsed · plan ' + mmss(plan) + ' · total ' + mmss(total);
+    hud.classList.toggle('late', el - plan > 0.5);
+  }
+  setInterval(updateHud, 1000);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    help.classList.add('hide');
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); back(); break;
+      case 'Home': go(0, 0); break;
+      case 'End': go(slides.length - 1, 0); break;
+      case 'r': case 'R': replay(); break;
+      case 'n': case 'N': document.body.classList.toggle('notes-on'); fit(); break;
+      case 't': case 'T': document.body.classList.toggle('hud-on'); if (t0 === null) t0 = Date.now(); updateHud(); break;
+      case 'b': case 'B': case '.': document.body.classList.toggle('black'); break;
+      case 'f': case 'F':
+        if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+        else document.exitFullscreen();
+        break;
+    }
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var r = stage.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.25) back(); else next();
+  });
+  var tx = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else back(); }
+    tx = null;
+  });
+  var idle = null;
+  document.addEventListener('mousemove', function () {
+    document.body.classList.remove('hide-cursor'); clearTimeout(idle);
+    idle = setTimeout(function () { document.body.classList.add('hide-cursor'); }, 1800);
+  });
+  setTimeout(function () { help.classList.add('hide'); }, 4000);
+  window.addEventListener('resize', fit);
+
+  function start() {
+    fit();
+    autofit();
+    var m = (location.hash || '').slice(1).split('.');
+    var h = parseInt(m[0], 10), k = parseInt(m[1] || '0', 10);
+    if (h >= 1 && h <= slides.length) { cur = h - 1; step = Math.max(0, Math.min(k || 0, slides[cur]._max)); }
+    show(null, true, true);
+    document.body.classList.add('ready');
+  }
+  fit();
+  var started = false;
+  function once() { if (!started) { started = true; start(); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(once);
+  window.addEventListener('load', once);
+  setTimeout(once, 2500);
+})();
+
+</script>
+</body>
+</html>

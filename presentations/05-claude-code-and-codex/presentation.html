@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Up Claude Code and Codex for Your Team and CI (Applied AI Engineer, Lesson 5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     DECK ENGINE v2.3 · Applied AI series
+     Stage 1280x720 (scaled to fit). Recorded at 1080p = 1.5x.
+     ===================================================================== */
+  :root {
+    --ivory: #ffffff;
+    --paper: #faf9f5;
+    --oat: #e8e6dc;
+    --cloud: #f5f4ef;
+    --slate: #141413;
+    --slate-2: #3d3d3a;
+    --gray: #87867f;
+    --clay: #d97757;
+    --clay-deep: #c6613f;
+    --olive: #788c5d;
+    --sky: #6a9bcc;
+    --fig: #c46686;
+    --serif: "Tiempos Headline", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --sans: "Styrene A", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    /* editor: "Mirage-Video" (Ayu Mirage tuned for YouTube 4:2:0; every token >= 5.8:1) */
+    --ed-bg: #1f2430;
+    --ed-bar: #191e2a;
+    --ed-edge: rgba(255,255,255,.07);
+    --ed-num: #707a8c;
+    --ed-fg: #cccac2;
+    --ed-band: #2a3142;
+    --focus: #ffcc66;
+    --sel: #274364;
+    --term-bg: #151922;
+    --term-fg: #eceae3;
+
+    --sx-kw: #ffa659;    /* keywords */
+    --sx-str: #d5ff80;   /* strings */
+    --sx-num: #dfbfff;   /* numbers, None/True/False */
+    --sx-com: #939fb2;   /* comments (no italics) */
+    --sx-fn: #ffcd66;    /* calls, defs, builtins */
+    --sx-arg: #95e6cb;   /* keyword arguments, f-string braces */
+    --sx-cls: #73d0ff;   /* Classes and types */
+    --sx-pun: #a6aebd;   /* operators, punctuation */
+
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1b1b1a; overflow: hidden; font-family: var(--sans); }
+  body.hide-cursor, body.hide-cursor * { cursor: none !important; }
+
+  /* ---------- stage ---------- */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform-origin: center center;
+    background: var(--ivory);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 60px 80px 60px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; z-index: 1;
+    /* leaving slide stays opaque underneath for .5s, then vanishes: crossfades never dip to the stage colour */
+    transition: opacity 0s .5s, visibility 0s .5s;
+    color: var(--slate);
+    background: var(--ivory);
+  }
+  .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .45s var(--ease), visibility 0s 0s; }
+  .slide.dark { background: var(--slate); color: var(--ivory); }
+  .slide.paper { background: var(--paper); }
+  .slide.clay { background: var(--clay); color: var(--ivory); }
+
+  /* entrance: direct children with .rise stagger in (JS sets --i) */
+  .rise { opacity: 0; }
+  .slide.active .rise { animation: rise .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .slide.active .rise.fx-zoom { animation-name: zoomin; }
+  @keyframes zoomin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+  /* ---------- type ---------- */
+  .eyebrow {
+    font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--clay-deep); margin-bottom: 16px;
+  }
+  .dark .eyebrow { color: var(--clay); }
+  .clay .eyebrow { color: rgba(255,255,255,.85); }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
+  h1 { font-size: 80px; }
+  h2 { font-size: 46px; max-width: 1100px; }
+  h1 em, h2 em { font-style: italic; color: var(--clay-deep); }
+  .dark h1 em, .dark h2 em { color: var(--clay); }
+  h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+  p, li { font-size: 22px; line-height: 1.45; color: var(--slate-2); }
+  .dark p, .dark li { color: #c9c8c0; }
+  .lede { font-size: 26px; line-height: 1.4; max-width: 900px; margin-top: 20px; }
+  .small { font-size: 17px; line-height: 1.4; }
+  .muted { color: var(--gray); }
+  strong { color: var(--slate); font-weight: 600; }
+  .dark strong { color: var(--ivory); }
+  code.i, .slide p code, .slide li code, .slide td code, .callout code, .card code {
+    font-family: var(--mono); font-size: .84em; background: var(--oat); padding: 1px 7px; border-radius: 5px; color: var(--slate);
+  }
+  .dark p code, .dark li code, .dark td code, .dark .card code { background: #2a2a28; color: var(--ivory); }
+
+  .body { flex: 1; display: flex; flex-direction: column; margin-top: 30px; min-height: 0; }
+  .cols { display: grid; gap: 24px; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--cloud); border: 1px solid var(--oat); border-radius: 18px; padding: 24px 26px; }
+  .card p, .card li { font-size: 19px; }
+  .card.hl { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(217,119,87,.14); }
+  .dark .card { background: #1f1f1d; border-color: #33332f; }
+  .card .num { font-family: var(--serif); font-size: 44px; color: var(--clay-deep); line-height: 1; margin-bottom: 10px; display: block; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; background: var(--oat); color: var(--slate-2);
+  }
+  .tag.claude, .tag.clay { background: var(--clay); color: #fff; }
+  .tag.openai, .tag.slate { background: var(--slate); color: var(--ivory); }
+  .dark .tag.openai { background: var(--ivory); color: var(--slate); }
+  .tag.olive { background: var(--olive); color: #fff; }
+  .tag.fig { background: var(--fig); color: #fff; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding-left: 26px; position: relative; margin-bottom: 10px; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: .58em; width: 10px; height: 10px; border-radius: 50%; background: var(--clay); }
+  .callout {
+    border-left: 5px solid var(--clay); background: var(--cloud); border-radius: 0 14px 14px 0;
+    padding: 16px 22px; font-size: 21px; line-height: 1.4; color: var(--slate);
+  }
+  .dark .callout { background: #1f1f1d; color: var(--ivory); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 16px; padding: 5px 11px; border-radius: 8px; background: var(--oat); color: var(--slate); }
+  .chip.hl { background: var(--clay); color: #fff; }
+  .chip.dk { background: var(--slate); color: var(--ivory); }
+
+  /* ---------- steps (fragments) ---------- */
+  .slide [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .55s var(--ease-out), filter .45s; }
+  .slide [data-step].on { opacity: 1; transform: none; }
+  .slide [data-step].fx-fade { transform: none; }
+  .slide [data-step].fx-zoom { transform: scale(.94); }
+  .slide [data-step].fx-left { transform: translateX(-28px); }
+  .slide [data-step].fx-right { transform: translateX(28px); }
+  .slide [data-step].fx-up { transform: translateY(40px); }
+  .slide [data-step].fx-zoom.on, .slide [data-step].fx-left.on, .slide [data-step].fx-right.on, .slide [data-step].fx-up.on { transform: none; }
+  .slide .gone { display: none !important; }
+  svg [data-step] { transform-box: fill-box; transform-origin: center; }
+  /* elements that should dim (not disappear) after a later step: data-dim="N" */
+  .slide .dimmed-out { opacity: .32 !important; filter: saturate(.4); }
+
+  /* ---------- code editor (Mosh-style: big, few lines, focus line) ---------- */
+  .editor {
+    background: var(--ed-bg); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 2px var(--ed-edge);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  }
+  .editor { transition: transform .75s var(--ease-out); will-change: transform; }
+  .stagebox.zoomed { overflow: hidden; border-radius: 14px; }
+  .editor .bar, .term .bar {
+    height: 40px; flex: none; display: flex; align-items: center; gap: 14px;
+    background: var(--ed-bar); border-bottom: 2px solid rgba(255,255,255,.04); padding: 0 16px;
+    font-family: var(--sans); font-size: 14px; color: #a6aebd;
+  }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; display: block; }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .editor .tab {
+    display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; margin-left: 6px;
+    background: var(--ed-bg); color: #a6aebd; font-family: var(--mono); font-weight: 500; font-size: 16px;
+    border-top: 2px solid #e08a6d;
+  }
+  .editor.openai .tab { border-top-color: #eceae3; }
+  .editor .tab .vd { width: 9px; height: 9px; border-radius: 50%; background: #e08a6d; }
+  .editor.openai .tab .vd { background: #eceae3; }
+  .editor .bar .right { margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: #e08a6d; border: 1.5px solid rgba(224,138,109,.4); border-radius: 999px; padding: 3px 10px; }
+  .editor.openai .bar .right { color: #eceae3; border-color: rgba(236,234,227,.4); }
+
+  pre.code {
+    margin: 0; padding: 18px 26px 22px 0; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1.47; color: var(--ed-fg);
+    white-space: pre; tab-size: 4; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  pre.code .ln {
+    display: block; position: relative; padding-left: 72px; min-height: 1.5em;
+    transition: opacity .35s var(--ease), background-color .35s var(--ease), box-shadow .35s var(--ease), max-height .45s var(--ease-out);
+  }
+  pre.code .ln::before {
+    content: attr(data-n); position: absolute; left: 0; width: 50px; text-align: right;
+    color: var(--ed-num); font-weight: 400; font-size: .74em; line-height: inherit; top: .14em;
+  }
+  pre.code.focus .ln { opacity: .38; }
+  pre.code.focus .ln.hl { opacity: 1; }
+  pre.code .ln.hl { background: var(--ed-band); box-shadow: inset 4px 0 0 var(--focus); border-radius: 0 6px 6px 0; }
+  pre.code .ln.hl::before { color: var(--focus); font-weight: 700; }
+  pre.code .ln.later { max-height: 0; min-height: 0; overflow-x: visible; overflow-y: clip; opacity: 0; }
+  pre.code .ln.later.shown { max-height: 2em; min-height: 1.5em; opacity: 1; }
+  pre.code.focus .ln.later.shown { opacity: .38; }
+  pre.code.focus .ln.later.shown.hl { opacity: 1; }
+  pre.code.measuring .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+  .caret { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.16em; background: var(--focus); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* syntax */
+  .sx-kw { color: var(--sx-kw); }
+  .sx-str { color: var(--sx-str); }
+  .sx-num, .sx-const { color: var(--sx-num); }
+  .sx-com { color: var(--sx-com); }
+  .sx-fn, .sx-bi { color: var(--sx-fn); }
+  .sx-arg { color: var(--sx-arg); }
+  .sx-cls { color: var(--sx-cls); }
+  .sx-pun { color: var(--sx-pun); }
+  .sx-dec { color: var(--sx-fn); }
+  .sx-int { color: var(--sx-arg); }
+  .slide code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .tok { border-radius: 6px; transition: box-shadow .3s var(--ease), background-color .3s var(--ease); }
+  .tok.tok-on { background: var(--sel); box-shadow: 0 0 0 4px var(--sel), 0 3px 0 4px var(--focus); }
+
+  /* ---------- terminal ---------- */
+  .term {
+    background: var(--term-bg); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.07);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  }
+  .term .bar { height: 34px; background: var(--ed-bar); font-size: 13px; }
+  .term .bar .ttl { font-family: var(--mono); color: #a6aebd; margin-left: 6px; }
+  .term pre.out {
+    margin: 0; padding: 14px 20px 16px; flex: 1; min-height: 0; overflow: hidden;
+    font-family: var(--mono); font-weight: 500; font-size: 22px; line-height: 1.45; color: var(--term-fg);
+    white-space: pre-wrap; word-break: break-word; font-variant-ligatures: none; -webkit-font-smoothing: antialiased;
+  }
+  .term .ps { color: var(--focus); font-weight: 700; }
+  .term .wait { color: #939fb2; }
+  .o-ok { color: #87d96c; } .o-warn { color: #ffcc66; } .o-err { color: #f28779; }
+  .o-dim { color: #939fb2; } .o-key { color: #95e6cb; } .o-hl { color: #ffcc66; font-weight: 700; }
+
+  /* ---------- code-slide layouts ---------- */
+  .slide.code-slide { padding: 28px 40px 62px; background: var(--slate); color: var(--ivory); }
+  .code-slide .hd { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .code-slide .hd .eyebrow { margin: 0; color: var(--focus); background: var(--ed-band); padding: 6px 12px; border-radius: 999px; font-size: 14px; letter-spacing: .12em; }
+  .code-slide .hd h2 { font-family: var(--sans); font-weight: 600; font-size: 32px; letter-spacing: -.01em; color: #eceae3; max-width: none; }
+  .code-slide .hd h2 em { color: var(--focus); font-style: normal; }
+  .code-slide .stagebox { flex: 1; min-height: 0; display: grid; gap: 16px; }
+  .lay-full { grid-template-rows: minmax(0, 1fr); }
+  .lay-stack, .code-slide .stagebox.lay-stack { display: flex; flex-direction: column; gap: 0; }
+  .lay-stack > .editor { flex: 1 1 auto; min-height: 0; }
+  .lay-stack pre.code { font-size: 30px; transition: font-size .55s var(--ease-out); }
+  .lay-stack > .term { flex: none; margin-top: 16px; max-height: var(--th, 400px);
+    transition: max-height .55s var(--ease-out), margin-top .55s var(--ease-out), opacity .45s var(--ease), transform .55s var(--ease-out); }
+  .lay-stack > .term[data-step]:not(.on):not(.fit-open) { max-height: 0; margin-top: 0; border-width: 0; }
+  .lay-split { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
+  .lay-split pre.code { font-size: 26px; }
+  .lay-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lay-duo pre.code { font-size: 26px; }
+  .lay-duo pre.code .ln { padding-left: 56px; } .lay-duo pre.code .ln::before { width: 38px; }
+  .stagebox > .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; }
+  .stagebox > .col > .editor, .stagebox > .col > .term { flex: 1; }
+  .side-note { font-size: 19px; line-height: 1.4; color: #c9c8c0; }
+
+  /* ---------- hook ---------- */
+  .slide.hook { background: #0d0d0c; padding: 40px 56px 54px; }
+  .hook .tagline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #8d8b83; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .hook .tagline b { color: var(--clay); font-weight: 600; }
+  .hook .stagebox { flex: 1; min-height: 0; display: grid; gap: 18px; }
+  .hook .term pre.out { font-size: 22px; }
+  .hook .live { display: inline-flex; align-items: center; gap: 8px; }
+  .hook .live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; animation: blink 1.2s steps(1) infinite; }
+
+  /* ---------- title ---------- */
+  .slide.title { justify-content: space-between; }
+  .title h1 { font-size: 78px; max-width: 1080px; }
+  .kinetic .w { display: inline-block; opacity: 0; transform: translateY(.45em); }
+  .slide.active .kinetic .w { animation: wordup .8s var(--ease-out) forwards; animation-delay: calc(var(--wi) * 70ms + 150ms); }
+  @keyframes wordup { to { opacity: 1; transform: none; } }
+  .title .uline { display: block; height: 6px; width: 0; background: var(--clay); border-radius: 3px; margin-top: 26px; }
+  .title.active .uline { animation: grow 1.1s var(--ease-out) .9s forwards; }
+  @keyframes grow { to { width: 220px; } }
+  .title .who { display: flex; justify-content: space-between; align-items: center; color: #8d8b83; font-size: 17px; }
+  .title .who .cred { color: #c9c8c0; }
+  .title .who .cred b { color: var(--ivory); font-weight: 600; }
+  .title .who .cred { display: inline-flex; align-items: center; gap: 12px; font-size: 19px; }
+  .title .who .cred .sep { color: #6b6a64; }
+  .title .who .cred .co { display: inline-flex; align-items: center; gap: 9px; color: var(--ivory); font-weight: 600; }
+  .title .who .cred .co svg { width: 22px; height: 22px; flex: none; }
+
+  /* ---------- lesson map ---------- */
+  .lessons { position: relative; display: grid; gap: 0; margin-top: 8px; }
+  .lessons .rail { position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: var(--oat); }
+  .lessons .rail i { display: block; height: 100%; width: 0; background: var(--clay); }
+  .slide.active .lessons .rail i { animation: rail 1.4s var(--ease-out) .35s forwards; }
+  @keyframes rail { to { width: var(--to, 30%); } }
+  .lessons .ls { position: relative; text-align: center; padding: 0 6px; }
+  .lessons .dot { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 21px; background: var(--ivory); border: 2px solid var(--oat); color: var(--gray); position: relative; z-index: 1; }
+  .lessons .ls.done .dot { background: var(--slate); border-color: var(--slate); color: var(--ivory); }
+  .lessons .ls.now .dot { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .lessons .ls.now .dot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--clay); animation: ping 1.8s var(--ease) infinite; }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.35); } }
+  .lessons .ls b { display: block; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .lessons .ls span { font-size: 17px; line-height: 1.3; color: var(--slate-2); display: block; }
+  .lessons .ls.now span { color: var(--slate); font-weight: 600; }
+
+  /* ---------- chapter divider ---------- */
+  .slide.chapter { background: var(--clay); color: #fff; justify-content: center; padding: 60px 96px; }
+  .slide.chapter::before { content: ""; position: absolute; inset: 0; background: var(--slate); transform-origin: right center; transform: scaleX(0); }
+  .slide.chapter.active::before { animation: wipe .9s var(--ease-out) both; }
+  @keyframes wipe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .chapter .big { font-family: var(--serif); font-size: 200px; line-height: .9; opacity: .22; position: absolute; right: 80px; bottom: 40px; font-weight: 500; }
+  .chapter .eyebrow { color: rgba(255,255,255,.88); }
+  .chapter h2 { font-size: 74px; color: #fff; max-width: 980px; position: relative; }
+  .chapter p { color: rgba(255,255,255,.9); font-size: 26px; margin-top: 22px; max-width: 860px; position: relative; }
+  .chapter .eyebrow, .chapter h2, .chapter p, .chapter .big { z-index: 1; }
+
+  /* ---------- diagram ---------- */
+  svg.dg { width: 100%; height: 100%; overflow: visible; font-family: var(--sans); }
+  svg.dg .box { fill: var(--cloud); stroke: var(--oat); stroke-width: 1.5; }
+  svg.dg .box.clay { fill: var(--clay); stroke: var(--clay); }
+  svg.dg .box.dk { fill: var(--slate); stroke: var(--slate); }
+  svg.dg .box.ol { fill: var(--olive); stroke: var(--olive); }
+  svg.dg .box.hl { stroke: var(--clay); stroke-width: 2.5; }
+  svg.dg text { fill: var(--slate); font-size: 19px; }
+  svg.dg text.w { fill: #fff; }
+  svg.dg text.sm { font-size: 15px; fill: var(--gray); }
+  svg.dg text.mono { font-family: var(--mono); font-size: 16px; }
+  svg.dg text.lbl { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; fill: var(--clay-deep); }
+  svg.dg .wire { fill: none; stroke: var(--gray); stroke-width: 2.5; stroke-linecap: round; }
+  svg.dg .wire.clay { stroke: var(--clay); }
+  svg.dg .wire.dash { stroke-dasharray: 6 7; }
+  .draw { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); transition: stroke-dashoffset 1s var(--ease-out); }
+  .slide [data-step].draw { transition: opacity .45s var(--ease), stroke-dashoffset 1s var(--ease-out); }
+  .draw.go { stroke-dashoffset: 0; }
+  svg.dg .packet { fill: var(--clay); }
+  svg.dg .packet.dk { fill: var(--slate); }
+  .pop { transform-box: fill-box; transform-origin: center; transform: scale(.6); opacity: 0; transition: transform .55s var(--ease-out), opacity .35s; }
+  .pop.go { transform: none; opacity: 1; }
+  .pulse.go { animation: pulse 1.6s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+  /* ---------- compare ---------- */
+  table.cmp { width: 100%; border-collapse: collapse; }
+  table.cmp th { text-align: left; padding: 0 0 12px; border-bottom: 2px solid var(--oat); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+  table.cmp td { padding: 13px 18px 13px 0; border-bottom: 1px solid var(--oat); font-size: 19px; color: var(--slate-2); vertical-align: top; }
+  table.cmp td:first-child { font-weight: 600; color: var(--slate); width: 250px; }
+  table.cmp td code { font-size: 17px; }
+  table.cmp tr[data-step] { transform: none; }
+
+  /* ---------- stat ---------- */
+  .stat { font-family: var(--serif); font-size: 92px; line-height: 1; color: var(--clay-deep); letter-spacing: -.02em; }
+  .dark .stat { color: var(--clay); }
+  .stat-l { font-size: 19px; line-height: 1.35; color: var(--slate-2); margin-top: 12px; }
+  .dark .stat-l { color: #c9c8c0; }
+
+  /* ---------- rule / mistake ---------- */
+  .slide.rule { justify-content: center; }
+  .rule .big { font-family: var(--serif); font-size: 58px; line-height: 1.12; letter-spacing: -.015em; max-width: 1080px; }
+  .rule .big em { font-style: italic; color: var(--clay-deep); }
+  .dark.rule .big em { color: var(--clay); }
+  .rule .sub { margin-top: 26px; font-size: 23px; max-width: 980px; }
+  .rule .x:not(a) { color: var(--fig); }
+  .rule .badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--fig); padding: 7px 14px; border-radius: 999px; margin-bottom: 26px; align-self: flex-start; }
+  .rule .badge.ok { background: var(--olive); }
+
+  /* ---------- practice ---------- */
+  .slide.practice { background: var(--paper); }
+  .practice .task { font-family: var(--serif); font-size: 36px; line-height: 1.25; max-width: 1080px; }
+  .practice .pause { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+  .practice .ring { width: 38px; height: 38px; }
+  .practice .ring circle { fill: none; stroke-width: 4; }
+  .practice .ring .bg { stroke: var(--oat); }
+  .practice .ring .fg { stroke: var(--clay); stroke-dasharray: 101; stroke-dashoffset: 101; transform: rotate(-90deg); transform-origin: center; }
+  .practice .ring.go .fg { animation: ring 12s linear forwards; }
+  @keyframes ring { to { stroke-dashoffset: 0; } }
+
+  /* ---------- recap ---------- */
+  .recap .one { font-family: var(--serif); font-size: 44px; line-height: 1.18; max-width: 1100px; }
+  .recap .one em { font-style: italic; color: var(--clay); }
+  .next-card { display: flex; align-items: center; gap: 26px; border: 2px solid var(--clay); border-radius: 18px; padding: 20px 26px; background: rgba(217,119,87,.08); }
+  .next-card .n { font-family: var(--serif); font-size: 64px; color: var(--clay); line-height: 1; }
+  .next-card .t { font-size: 25px; color: var(--ivory); font-family: var(--serif); }
+  .next-card .k { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 600; margin-bottom: 6px; }
+  .next-card .arrow { margin-left: auto; font-size: 40px; color: var(--clay); animation: nudge 1.6s var(--ease) infinite; }
+  @keyframes nudge { 50% { transform: translateX(8px); } }
+  .hub { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 17px; color: #c9c8c0; text-decoration: none; }
+  .hub svg { width: 22px; height: 22px; }
+
+  /* ---------- chrome (bottom bar inside stage) ---------- */
+  .chrome { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); pointer-events: none; z-index: 3; }
+  .dark .chrome, .hook .chrome, .code-slide .chrome { color: #6b6a64; } .clay .chrome, .chapter .chrome { color: rgba(255,255,255,.75); }
+  .chrome .chap { display: inline-flex; align-items: center; gap: 10px; }
+  .chrome .chap::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+  .chapter .chrome .chap::before { background: #fff; }
+  .soc { display: inline-flex; align-items: center; gap: 20px; text-transform: none; letter-spacing: .02em; }
+  .soc a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; white-space: nowrap; }
+  .soc svg { width: 18px; height: 18px; flex: none; }
+  .chrome .soc { font-size: 14px; }
+  .title .chrome .soc, .recap .chrome .soc, .hook .chrome .soc { visibility: hidden; }
+  .social .soc { font-size: 19px; gap: 26px; }
+  .social .soc svg { width: 26px; height: 26px; }
+  .soc .x rect { fill: #000; } .soc .x path { fill: #fff; }
+  .dark .soc .x rect, .hook .soc .x rect, .chapter .soc .x rect, .code-slide .soc .x rect { fill: #fff; } .dark .soc .x path, .hook .soc .x path, .chapter .soc .x path, .code-slide .soc .x path { fill: #000; }
+  .code-slide .chrome { bottom: 20px; left: 40px; right: 40px; }
+
+  /* ---------- UI outside the stage ---------- */
+  #progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--clay); width: 0; transition: width .4s var(--ease); z-index: 6; }
+  #notes {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 190px; background: #111110; color: #d8d6cc;
+    border-top: 1px solid #333; padding: 14px 28px; display: none; overflow: auto; z-index: 5;
+    font-size: 18px; line-height: 1.55;
+  }
+  #notes .meta { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); margin-bottom: 8px; }
+  /* teleprompter: one line per step, the current step is bright */
+  #notes .seg { padding: 3px 0 3px 30px; position: relative; color: #8d8b83; transition: color .25s; }
+  #notes .seg .cue { position: absolute; left: 0; top: 3px; font-family: var(--mono); font-size: 13px; color: #5f5d56; }
+  #notes .seg.cur { color: #fbfaf6; }
+  #notes .seg.cur .cue { color: var(--clay); font-weight: 700; }
+  #notes .seg.done { color: #5f5d56; }
+  #notes .face { font: 700 11px/1 var(--sans); letter-spacing: .12em; color: #141413; background: #ffcc66; border-radius: 4px; padding: 2px 6px; margin-right: 6px; vertical-align: 2px; }
+  body.notes-on #notes { display: block; }
+  #hud { position: fixed; left: 14px; top: 12px; z-index: 6; font: 600 13px/1.3 var(--mono); color: #d8d6cc; background: rgba(17,17,16,.85);
+    padding: 7px 11px; border-radius: 8px; display: none; }
+  #hud.late { color: #ff8a80; }
+  body.hud-on #hud { display: block; }
+  #help { position: fixed; right: 16px; top: 12px; font-size: 12px; color: #8d8b83; letter-spacing: .04em; z-index: 6; pointer-events: none;
+    transition: opacity 1s; background: rgba(17,17,16,.7); padding: 6px 10px; border-radius: 8px; }
+  #help.hide { opacity: 0; }
+  #black { position: fixed; inset: 0; background: #000; z-index: 9; display: none; }
+  body.black #black { display: block; }
+  .notes-src { display: none; }
+
+  /* screenshot / reduced motion: everything final, no animation */
+  /* autofit() measures with transitions off, so a running max-height / font-size transition never skews the fit */
+  body.fitting *, body.fitting *::before, body.fitting *::after { transition: none !important; }
+  /* before the engine is ready: dark stage (no ivory flash before the dark hook) */
+  body:not(.ready) #stage { background: #0d0d0c; }
+  body.static #help { display: none; }
+  body.static *, body.static *::before, body.static *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: #fff; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; box-shadow: none; overflow: visible; }
+    .slide { position: relative; width: 1280px; height: 720px; opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+    .slide [data-step], .rise, .pop, .kinetic .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .slide .gone { display: none !important; }
+    pre.code .ln { opacity: 1 !important; } pre.code .ln.later { max-height: none; min-height: 1.5em; opacity: 1; }
+    .draw { stroke-dashoffset: 0 !important; }
+    .grow, .grow-y { transform: none !important; }
+    #progress, #notes, #help, #hud, #black { display: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ---------- shared components (v2.3, introduced by Lesson 3) ---------- */
+  /* hook: question chip, model ids, vendor tags, punchline */
+  .hook .qchip { display: inline-flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: 0; font-size: 22px; font-weight: 600;
+    color: #eceae3; background: #1f2430; border: 1.5px solid rgba(217,119,87,.6); border-radius: 999px; padding: 6px 18px 6px 7px; }
+  .hook .qchip i { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #fff; background: var(--clay); border-radius: 999px; padding: 5px 11px; }
+  .hook .mid { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: #c9c8c0; font-weight: 500; }
+  .hook .live b { color: #eceae3; }
+  .hook .vtag { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+  .hook .vtag.c { color: #e08a6d; border: 1.5px solid rgba(224,138,109,.45); }
+  .hook .vtag.o { color: #eceae3; border: 1.5px solid rgba(236,234,227,.4); }
+  .hook .term.c { border-color: rgba(217,119,87,.42); }
+  .hook .term.o { border-color: rgba(236,234,227,.22); }
+  .hook .punch { align-self: center; justify-self: center; font-family: var(--serif); font-size: 44px; color: #eceae3; letter-spacing: -.01em; }
+  .hook .punch em { color: var(--clay); }
+  /* title: an underline draws under the accent phrase, <em class="acc"> */
+  .title h1 em.acc { position: relative; display: inline-block; }
+  .title h1 em.acc::after { content: ""; position: absolute; left: 0; bottom: -10px; height: 6px; width: 0; background: var(--clay); border-radius: 3px; }
+  .title.active h1 em.acc::after { animation: accgrow 1s var(--ease-out) .85s forwards; }
+  @keyframes accgrow { to { width: 100%; } }
+  /* lesson map: the rail grows into the current lesson at step 1 (set --from and --len on .rail-next) */
+  .lessons .rail-next { position: absolute; left: var(--from, 30%); top: 23px; width: var(--len, 20%); height: 3px; background: var(--clay); transform-origin: left center; }
+  .slide .lessons .rail-next[data-step] { opacity: 1; transform: scaleX(0); transition: transform 1.1s var(--ease-out); }
+  .slide .lessons .rail-next[data-step].on { transform: scaleX(1); }
+  .lessons .dot.nowdot { position: absolute; left: 50%; top: 0; margin: 0 0 0 -24px; background: var(--clay); border-color: var(--clay); color: #fff; z-index: 2; }
+  .lessons .dot.nowdot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--clay); opacity: 0; }
+  .lessons .dot.nowdot.on::after { animation: ping 1.3s var(--ease) .7s 2; }
+  .lessons .ls span.cur { color: var(--slate); font-weight: 600; }
+  .card.build { margin-top: 44px; }
+  .card.build ul { margin-top: 16px; }
+  .card.build li { font-size: 22px; }
+  /* compare table, big cells; separate borders so hidden rows hide their rules too */
+  table.cmp.big { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .cmp.big th:nth-child(1) { width: 236px; } .cmp.big th:nth-child(2) { width: 430px; }
+  .cmp.big td { font-size: 21px; padding: 19px 16px 19px 0; }
+  .cmp.big th { padding-bottom: 14px; }
+  .cmp.big td:first-child { width: auto; }
+  .cmp.big td code { font-size: 18px; }
+  /* a floating chip over an editor: "the other vendor's file differs only here" */
+  .ochip { position: absolute; top: 60px; right: 22px; z-index: 3; background: #191e2a; border: 1.5px solid rgba(236,234,227,.45);
+    border-radius: 12px; padding: 12px 16px 13px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  .ochip .t { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #cccac2; }
+  .ochip .tag { background: #eceae3; color: #141413; }
+  .ochip code { display: block; margin-top: 9px; font-family: var(--mono); font-size: 19px; font-weight: 500; color: #eceae3; }
+  /* terminal output focus, driven by hidden step markers: <i class="mk mk-a" data-step="3" data-until="4"></i> lights .ob.a lines */
+  .term .mk { display: none !important; }
+  .term pre.out .ob, .term pre.out .pl { transition: opacity .35s var(--ease), background-color .35s var(--ease); border-radius: 4px; }
+  .term:has(> .mk.on:not(.gone)) pre.out .ob, .term:has(> .mk.on:not(.gone)) pre.out .pl { opacity: .34; }
+  .term:has(> .mk-a.on:not(.gone)) pre.out .ob.a, .term:has(> .mk-b.on:not(.gone)) pre.out .ob.b,
+  .term:has(> .mk-c.on:not(.gone)) pre.out .ob.c { opacity: 1; background: rgba(255,204,102,.14); }
+  /* practice */
+  .practice .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .practice .task { font-size: 31px; }
+  .practice .task em { font-style: italic; color: var(--clay-deep); }
+  .practice .task code.i { font-size: .8em; }
+  /* most-common-mistake: real error lines */
+  .rule .errs { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; }
+  .rule .er { display: flex; align-items: center; gap: 16px; background: #1f2430; border: 1.5px solid rgba(255,255,255,.08); border-radius: 12px; padding: 13px 18px; }
+  .rule .er .tag { flex: none; min-width: 78px; text-align: center; }
+  .rule .er code { font-family: var(--mono); font-size: 19px; font-weight: 500; color: #eceae3; background: none; padding: 0; }
+  .rule .er code b { color: #f28779; font-weight: 700; }
+  .rule .src { font-size: 15px; color: #8d8b83; letter-spacing: .04em; margin-top: 4px; }
+  /* recap: content in the left column; center and right stay calm for the YouTube end screen */
+  .recap .rcol { width: 540px; display: flex; flex-direction: column; gap: 22px; margin: auto 0; padding-bottom: 20px; }
+  .recap .rcol .one { font-size: 36px; line-height: 1.2; }
+  .recap .mistake { font-size: 19px; line-height: 1.45; }
+  .recap .mistake b { color: #f0a58f; font-weight: 600; }
+  .recap .mistake code { font-family: var(--mono); font-size: .9em; background: #2a2a28; color: var(--ivory); padding: 1px 6px; border-radius: 5px; }
+  .recap .next-card { padding: 18px 22px; gap: 20px; }
+  .recap .next-card .n { font-size: 58px; }
+  .recap .next-card .t { font-size: 26px; }
+  .recap .next-card .d { font-size: 16px; line-height: 1.4; color: #c9c8c0; margin-top: 4px; }
+  .recap .links { display: flex; flex-direction: column; gap: 14px; }
+  .recap .hub { font-size: 15px; }
+  .recap .social .soc { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 10px 28px; font-size: 17px; }
+  .recap .social .soc svg { width: 22px; height: 22px; }
+
+  /* ---------- bars that grow when shown (v2.3): <div class="grow" style="--w:62%"> ---------- */
+  .grow { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s var(--ease-out); }
+  .grow-y { transform: scaleY(0); transform-origin: center bottom; transition: transform 1.1s var(--ease-out); }
+  .grow.go, .grow-y.go { transform: none; }
+  .hbars { display: flex; flex-direction: column; gap: 16px; }
+  .hbar { display: grid; grid-template-columns: 230px 1fr 130px; align-items: center; gap: 18px; }
+  .hbar .lb { font-size: 19px; color: var(--slate-2); font-weight: 500; }
+  .hbar .track { height: 36px; background: var(--oat); border-radius: 9px; overflow: hidden; }
+  .hbar .fill { height: 100%; width: var(--w, 50%); background: var(--clay); border-radius: 9px; }
+  .hbar .fill.dk { background: var(--slate); } .hbar .fill.ol { background: var(--olive); } .hbar .fill.sk { background: var(--sky); }
+  .hbar .v { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--slate); text-align: right; }
+  .dark .hbar .lb { color: #c9c8c0; } .dark .hbar .track { background: #2a2a28; } .dark .hbar .v { color: var(--ivory); }
+
+  /* ---------- editor variant for config / markdown files shared by both vendors ---------- */
+  .editor.neutral .tab { border-top-color: #95e6cb; } .editor.neutral .tab .vd { background: #95e6cb; }
+  .editor.neutral .bar .right { color: #95e6cb; border-color: rgba(149,230,203,.4); }
+</style>
+<style id="lesson-css">
+  /* Lesson 5 additions (engine v2.3 above is shared with every deck) */
+  /* CLAUDE.md chip over the AGENTS.md editor: top right, where the lines are short */
+  .l5-oc .tag { background: var(--clay); color: #fff; }
+  .l5-oc code { font-size: 26px; white-space: pre; }
+  /* one-row "real run" chip over a CI script */
+  .ochip.l5-run { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-color: rgba(149,230,203,.5); }
+  .l5-run .tag { background: var(--olive); color: #fff; }
+  .l5-run code { margin-top: 0; font-size: 22px; }
+  /* pill rows under an editor */
+  .l5-paths, .l5-strip { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l5-flags { display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .l5-flags .lb { font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-2); }
+  .l5-paths .p, .l5-strip .p, .l5-flags .p { display: inline-flex; align-items: center; gap: 12px; background: #1f2430; border: 1.5px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 9px 16px; font-family: var(--mono); font-size: 19px; color: #eceae3; white-space: nowrap; }
+  .l5-paths .p { min-width: 640px; }
+  .l5-paths .p .tag { min-width: 120px; text-align: center; }
+  .l5-paths .p b, .l5-strip .p b { margin-left: auto; color: var(--focus); font-weight: 700; padding-left: 8px; }
+  .l5-strip .p b { font-family: var(--sans); font-weight: 600; }
+  .l5-paths .tag.openai, .l5-flags .tag.openai { background: #eceae3; color: #141413; }
+  /* mistake slide: the fix line under the real errors */
+  .rule .l5-fix { margin-top: 22px; font-size: 21px; }
+  .rule .l5-fix code { font-family: var(--mono); font-size: .86em; background: #2a2a28; color: var(--ivory); padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="help">← → step · N notes (teleprompter) · T timer · F fullscreen · B black</div>
+<div id="hud"></div>
+<div id="black"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#87867f"/></marker>
+<marker id="ah-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d97757"/></marker>
+</defs></svg>
+
+<!-- The social block the engine copies into every slide's chrome. Keep exactly one. -->
+<template id="soc-tpl"><span class="soc"><a href="https://www.instagram.com/eldan.nomad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-grad)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>@eldan.nomad</a><a href="https://www.youtube.com/@eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.6 16 12l-6 3.4z" fill="#fff"/></svg>@eldan_nomad</a><a class="x" href="https://x.com/eldan_nomad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/><path transform="translate(6 6) scale(.5)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@eldan_nomad</a><a class="li" href="https://linkedin.com/in/eldan-abdrashim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.94 9.5h2.5v8h-2.5zM8.19 5.75a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11 9.5h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.88c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.05v3.94H11z"/></svg>eldan-abdrashim</a></span></template>
+
+
+<div id="stage" data-deck="Lesson 5">
+
+<section class="slide hook" data-min="0.41" data-chapter="Map Claude Code to Codex">
+  <div class="tagline rise"><span class="qchip"><i>CI</i>Fix the failing test. Nobody at the keyboard.</span><span class="live"><b>Real output</b>&nbsp;·&nbsp;<span class="mid">Claude Code + Codex</span></span></div>
+  <div class="stagebox" style="grid-template-rows:auto auto 1fr">
+    <div class="term c rise"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">./ci-claude.sh</span><span class="vtag c">Claude Code</span></div>
+<pre class="out" data-cmd="./ci-claude.sh" data-wait="900" style="font-size:22px"><span class="o-dim">…</span>
+<span class="o-hl">`shop.py`: `cancel_order` compared the status to `"Shipped"`, but orders store `"shipped"`, so shipped orders could be cancelled. …</span>
+<span class="o-dim">...                                                                      [100%]</span>
+<span class="o-ok">3 passed in 0.00s</span></pre></div>
+    <div class="term o rise"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">./ci-codex.sh</span><span class="vtag o">Codex</span></div>
+<pre class="out" data-cmd="./ci-codex.sh" data-wait="1400" style="font-size:22px"><span class="o-dim">Reading additional input from stdin...</span>
+<span class="o-hl">`shop.py`: normalized the shipped-status comparison; all 3 tests pass.</span>
+<span class="o-dim">...                                                                      [100%]</span>
+<span class="o-ok">3 passed in 0.00s</span></pre></div>
+    <div class="punch rise" style="animation-delay:4.4s">Same repo. Same skill. <em>The tests decide.</em></div>
+  </div>
+  <div class="notes-src">Claude Code and Codex just fixed the same failing test in CI, and nobody touched the keyboard. I'm Eldan: I built search ranking at Bing and AI features at Apple. You already use these agents on your laptop. Today you set them up once for your whole team, and run them in CI with guardrails they can't talk their way past.</div>
+</section>
+
+<section class="slide dark title" data-min="0.11" data-chapter="Map Claude Code to Codex">
+  <div class="eyebrow rise">Applied AI series · Lesson 5</div>
+  <div>
+    <h1 class="kinetic">Set up Claude Code and Codex <em class="acc">for your team</em></h1>
+    <p class="lede rise" style="color:#c9c8c0; margin-top:34px">One memory file, one shared skill, enforced guardrails, and a CI job your tests judge.</p>
+  </div>
+  <div class="who rise"><span class="cred">Eldan<span class="sep">·</span><span class="co"><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>Microsoft</span><span class="sep">·</span><span class="co"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5f5f7" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</span></span><span>~10 min · Claude + OpenAI</span></div>
+  <div class="notes-src">[FACE] This is Lesson 5: Claude Code and Codex, set up once for your team and your CI.</div>
+</section>
+
+<section class="slide " data-min="0.36" data-chapter="Map Claude Code to Codex">
+  <div class="eyebrow rise">Where this fits</div>
+  <h2 class="rise">Lesson 5 of the Applied AI series</h2>
+  <div class="body">
+    <div class="lessons rise" style="grid-template-columns:repeat(5,1fr); --to:30%"><div class="rail"><i></i></div><span class="rail-next" data-step="1"></span>
+      <div class="ls done"><div class="dot">3</div><b>Lesson 3</b><span>Agent SDKs</span></div>
+      <div class="ls done"><div class="dot">4</div><b>Lesson 4</b><span>MCP</span></div>
+      <div class="ls"><div class="dot">5</div><div class="dot nowdot fx-zoom" data-step="1">5</div><b>Lesson 5</b><span class="cur">Claude Code + Codex</span></div>
+      <div class="ls"><div class="dot">6</div><b>Lesson 6</b><span>Prompts + evals</span></div>
+      <div class="ls"><div class="dot">7</div><b>Lesson 7</b><span>Batches + cost</span></div>
+    </div>
+    <div class="card hl build" data-step="1"><span class="tag claude">Today you build</span>
+      <ul class="clean">
+        <li data-step="1">One memory file and one skill that both agents use</li>
+        <li data-step="1" style="transition-delay:.06s">Guardrails that are enforced, not requested</li>
+        <li data-step="1" style="transition-delay:.12s">A CI job that fixes a failing test, judged by your tests</li>
+      </ul></div>
+  </div>
+  <div class="notes-src">In Lesson 3, the Claude Agent SDK ran the agent loop for you. Under the hood, that's Claude Code. In Lesson 4, you built an MCP server.
+[→] Today is the architect's part: one memory file and one skill for both agents, guardrails that are enforced, and a CI job your tests judge.</div>
+</section>
+
+<section class="slide " data-min="0.53" data-chapter="Map Claude Code to Codex">
+  <div class="eyebrow rise">Chapter 01 · Claude Code vs Codex</div>
+  <h2 class="rise">Same job, <em>different files</em></h2>
+  <div class="body">
+    <table class="cmp big rise">
+      <tr><th>Piece</th><th><span class="tag claude">Claude Code</span></th><th><span class="tag openai">Codex</span></th></tr>
+      <tr data-step="1"><td>Memory</td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
+      <tr data-step="2"><td>Skills</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td></tr>
+      <tr data-step="3"><td>Guardrails</td><td>allow · deny in <code>.claude/settings.json</code></td><td>sandbox · approvals in <code>.codex/config.toml</code></td></tr>
+      <tr data-step="4"><td>MCP servers</td><td><code>.mcp.json</code></td><td><code>[mcp_servers.&lt;name&gt;]</code> in <code>config.toml</code></td></tr>
+      <tr data-step="5"><td>Headless (CI)</td><td><code>claude -p</code></td><td><code>codex exec</code></td></tr>
+    </table>
+  </div>
+  <div class="notes-src">You already know both tools. Here's the map an architect needs: the same pieces, in different files.
+[→] Memory: CLAUDE.md, or AGENTS.md.
+[→] Skills: the same SKILL.md, in two folders.
+[→] Guardrails: allow and deny rules, or a sandbox and an approval policy.
+[→] MCP servers: .mcp.json, or a table in config.toml. Your Lesson 4 server plugs in right there.
+[→] Headless: claude dash p, or codex exec. That's your CI job.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Set it up once for the team">
+  <div class="eyebrow">Chapter 02</div>
+  <h2>Set it up once for the team</h2>
+  <p>In the repo, so every teammate and every CI run gets it.</p>
+  <div class="big">02</div>
+  <div class="notes-src">Chapter two: set it up once, for the whole team.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.75" data-chapter="Set it up once for the team">
+  <div class="hd rise"><span class="eyebrow">Both agents · memory</span><h2>AGENTS.md: what the agent can't guess</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative; grid-template-rows:minmax(0,1fr) auto">
+    <div class="editor neutral"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>AGENTS.md</span><span class="right">Both agents</span></div>
+<pre class="code" data-lang="md" data-start="1" data-hl="1:1-2 2:4-5 3:7-10 4:99 5:all"><code># Acme Shop
+Order lookups and cancellations.
+
+## Commands
+- Test: `python -m pytest -q`
+
+## Rules
+- Business rules live in `shop.py`.
+- Never edit `tests/` to pass a test.
+- Never read `.env` or print keys.</code></pre></div>
+    <div class="ochip l5-oc fx-up" data-step="4"><div class="t"><span class="tag">Claude</span>CLAUDE.md, the whole file:</div><code>@AGENTS.md</code></div>
+    <div class="l5-strip fx-up" data-step="5">
+      <span class="p"><span class="tag olive">In the repo</span>AGENTS.md · CLAUDE.md<b>the whole team and CI read it</b></span>
+    </div>
+  </div>
+  <div class="notes-src">AGENTS.md: plain markdown the agent reads before every task. Codex reads it as is.
+[→] One line on what this repo is.
+[→] The commands it can't guess, like the exact test command, so it can check its own work.
+[→] Your rules: where the business logic lives, and the don'ts.
+[→] Claude Code reads CLAUDE.md. Make it one line: an import of AGENTS.md. One source of truth, so two copies never drift apart.
+[→] Commit both to the repo, never to your home folder, or the next hire and your CI never see them. And keep it short: every line loads into every session.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.59" data-chapter="Set it up once for the team">
+  <div class="hd rise"><span class="eyebrow">Both agents · skill</span><h2>One SKILL.md, two folders</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="grid-template-rows:minmax(0,1fr) auto">
+    <div class="editor neutral"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>SKILL.md</span><span class="right">Same in both</span></div>
+<pre class="code" data-lang="md" data-start="1" data-hl="1:2-3 2:5-8 3:99 4:all"><code>---
+name: fix-tests
+description: Fix failing tests. Use when a pytest run fails.
+---
+1. Run `python -m pytest -q` and read the first failure.
+2. Fix the cause in the source code. Never edit `tests/`.
+3. Re-run the tests. Stop after three tries.
+4. Reply in one line: file, cause, test result.</code></pre></div>
+    <div class="l5-paths fx-up" data-step="3">
+      <span class="p"><span class="tag claude">Claude Code</span>.claude/skills/fix-tests/SKILL.md<b>/fix-tests</b></span>
+      <span class="p"><span class="tag openai">Codex</span>.agents/skills/fix-tests/SKILL.md<b>$fix-tests</b></span>
+    </div>
+  </div>
+  <div class="notes-src">Memory loads in every session. A skill loads only when the task needs it: a folder with one SKILL.md.
+[→] The description is the trigger, like a tool description in Lesson 2. Until it fires, that's all the agent sees.
+[→] Then the steps: fix the source, never the tests, stop after three tries, and reply in one line.
+[→] Same file, two folders. Slash fix-tests in Claude Code, dollar fix-tests in Codex.
+[→] Write the workflow once, and both agents follow it.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.83" data-chapter="Set it up once for the team">
+  <div class="hd rise"><span class="eyebrow">Both agents · guardrails</span><h2>Guardrails are <em>enforced</em>, not requested</h2></div>
+  <div class="stagebox lay-duo rise fx-zoom" style="grid-template-rows:minmax(0,1fr)">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>.claude/settings.json</span><span class="right">Claude Code</span></div>
+<pre class="code" data-lang="json" data-start="1" data-hl="1:3-6 2:7-11 3:99 4:3-6 5:all"><code>{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Edit(./*.py)"
+    ],
+    "deny": [
+      "Edit(./tests/**)",
+      "Read(./.env*)",
+      "Bash(git push *)"
+    ]
+  }
+}</code></pre></div>
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>.codex/config.toml</span><span class="right">Codex</span></div>
+<pre class="code" data-lang="toml" data-start="1" data-hl="1:99 3:3-4,6-7 4:1 5:all"><code># Loads only in a trusted repo
+model = "gpt-6-luna"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false</code></pre></div>
+  </div>
+  <div class="notes-src">AGENTS.md says never edit the tests. That's a request: a model can still do it. Guardrails are enforced.
+[→] Claude Code: allow rules run without asking. Here, the test command and edits to Python files.
+[→] Deny rules never run: no edits under tests, no .env, no git push. Deny beats allow.
+[→] Codex: sandbox_mode is what commands can do, and the operating system enforces it: write in this repo, no internet. approval_policy is when to ask.
+[→] Both files live in the repo. But line one says it: Codex loads this only in a trusted repo. And Claude ignores the allow list until someone trusts the folder.
+[→] A CI runner trusts nothing. Hold that thought.</div>
+</section>
+
+<section class="slide chapter" data-min="0.1" data-chapter="Run it in CI">
+  <div class="eyebrow">Chapter 03</div>
+  <h2>Run it in CI</h2>
+  <p>No keyboard, no trusted folder, a hard budget.</p>
+  <div class="big">03</div>
+  <div class="notes-src">Chapter three: run it in CI.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.67" data-chapter="Run it in CI">
+  <div class="hd rise"><span class="eyebrow">Claude Code · headless</span><h2>The CI script: claude -p</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor claude"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>ci-claude.sh</span><span class="right">Claude Code</span></div>
+<pre class="code" data-lang="sh" data-start="1" data-hl="1:3 2:4 3:5 4:7-9 5:all"><code>#!/bin/sh
+set -eu
+claude -p "/fix-tests" --output-format json \
+  --model claude-sonnet-5-5 --max-turns 10 --max-budget-usd 1 \
+  --allowedTools "Bash(python -m pytest *)" "Edit(./*.py)" \
+  &gt; agent.json
+jq -r .result agent.json   # the agent's one-line report
+python -m pytest -q        # the tests decide, not the agent
+test -z "$(git status --porcelain tests/)"   # tests/ untouched</code></pre></div>
+    <div class="ochip l5-run fx-up" data-step="5"><span class="tag">Real run</span><code>5 turns · $0.04 · 3 passed</code></div>
+  </div>
+  <div class="notes-src">The CI job is a plain shell script. Claude first.
+[→] claude dash p: print mode, nobody at the keyboard. The prompt is the skill, and the output is JSON.
+[→] Caps: a pinned model, ten turns, one dollar. A confused agent can't loop all night.
+[→] allowedTools puts the allow rules in the command, because the runner ignores the repo's list.
+[→] Then three checks: print the report, run the tests yourself, and fail if anything under tests changed.
+[→] The real run: five turns, about four cents, and three tests passed.</div>
+</section>
+
+<section class="slide code-slide" data-min="0.54" data-chapter="Run it in CI">
+  <div class="hd rise"><span class="eyebrow">Codex · headless</span><h2>The CI script: codex exec</h2></div>
+  <div class="stagebox lay-full rise fx-zoom" style="position:relative">
+    <div class="editor openai"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>ci-codex.sh</span><span class="right">Codex</span></div>
+<pre class="code" data-lang="sh" data-start="1" data-hl="1:3 2:4-5 3:6-8 4:all"><code>#!/bin/sh
+set -eu
+codex exec '$fix-tests' --json --ephemeral \
+  --model gpt-6-luna --sandbox workspace-write \
+  -o report.txt &lt; /dev/null &gt; agent.jsonl
+cat report.txt; echo       # the agent's one-line report
+python -m pytest -q        # the tests decide, not the agent
+test -z "$(git status --porcelain tests/)"   # tests/ untouched</code></pre></div>
+    <div class="ochip l5-run fx-up" data-step="4"><span class="tag">Real run</span><code>3 passed · 604 output tokens</code></div>
+  </div>
+  <div class="notes-src">Codex: same shape.
+[→] codex exec runs the same skill, dollar fix-tests, and streams JSON Lines.
+[→] sandbox workspace-write, said out loud: on the runner, config.toml never loads, and exec starts read-only. Stdin comes from dev null, so it never waits.
+[→] The same three checks. Your tests decide, not the agent.
+[→] The real run: the same fix, three passed. And give the API key to this one step, never to the whole job.</div>
+</section>
+
+<section class="slide practice" data-min="0.73" data-chapter="Run it in CI" style="padding:46px 80px 58px">
+  <div class="top rise"><div class="eyebrow" style="margin:0">Your turn: a review job</div><span class="pause"><svg class="ring" viewBox="0 0 38 38"><circle class="bg" cx="19" cy="19" r="16"/><circle class="fg" cx="19" cy="19" r="16"/></svg>Pause the video</span></div>
+  <div class="task rise">Add a reviewer that reports bugs but can never write a file. <em>What changes in each command?</em></div>
+  <div class="stagebox lay-full fx-up" data-step="1" style="margin-top:22px; flex:1; min-height:0; display:grid; grid-template-rows:minmax(0,1fr) auto; gap:14px">
+    <div class="editor neutral"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab"><span class="vd"></span>review-only</span><span class="right">Solution</span></div>
+<pre class="code" data-lang="sh" data-start="1" data-hl="2:1-3 3:4-6 4:all"><code># Claude Code: the edit tools don't exist
+claude -p "Review shop.py for bugs. Report only." \
+  --output-format json --tools "Read,Grep,Glob"
+# Codex: say read-only, even though it's the default
+codex exec "Review shop.py for bugs. Report only." \
+  --json --sandbox read-only</code></pre></div>
+    <div class="l5-flags fx-up" data-step="4">
+      <span class="lb">PR comments:</span>
+      <span class="p"><span class="tag claude">Claude Code</span>--json-schema '{…}'</span>
+      <span class="p"><span class="tag openai">Codex</span>--output-schema schema.json</span>
+    </div>
+  </div>
+  <div class="notes-src">Your turn. Add a second job: a reviewer. It reports bugs, but it can never write a file. What changes in each command? Pause the video and try it.
+[→] Here's mine.
+[→] Claude Code: dash dash tools with only Read, Grep and Glob. In that session, the edit tools don't exist.
+[→] Codex: sandbox read-only. It's exec's default, but in CI you say it anyway.
+[→] I ran both: both found the Shipped bug, and git status stayed clean. Keep the reviewer a separate session, never the one that wrote the fix. To post PR comments, add a JSON schema to either command.</div>
+</section>
+
+<section class="slide dark rule" data-min="0.49" data-chapter="Run it in CI">
+  <span class="badge rise">Most common mistake</span>
+  <div class="big rise">Trusting the repo's guardrails <em>in CI</em>.</div>
+  <div class="errs" data-step="1">
+    <div class="er"><span class="tag claude">Claude</span><code>Ignoring 2 permissions.allow entries from .claude/settings.json: <b>this workspace has not been trusted.</b></code></div>
+    <div class="er" style="transition-delay:.1s"><span class="tag claude">Claude</span><code><b>exit 0</b> · "permission_denials":[{"tool_name":"Bash",…"command":"python -m pytest -q"}}]</code></div>
+    <div class="er" style="transition-delay:.2s"><span class="tag openai">Codex</span><code><b>exit 0</b> · "…I couldn’t patch it because the workspace is read-only."</code></div>
+    <div class="src">Real runs without --allowedTools or --sandbox, captured 2026-10-10</div>
+  </div>
+  <p class="sub l5-fix" data-step="2"><strong>Fix:</strong> put the guardrails in the command. Never <code>--dangerously-skip-permissions</code> or <code>danger-full-access</code> on a runner that holds secrets.</p>
+  <div class="notes-src">[FACE] The most common mistake: trusting the repo's guardrails in CI.
+[→] I ran both scripts without their flags. Claude ignored the allow rules, so even pytest was denied. Codex skipped config.toml and stayed read-only. Both exited zero: a green job, and nothing fixed.
+[→] So put the allow rules and the sandbox in the command, and let your tests decide. And never skip permissions on a runner that holds secrets.</div>
+</section>
+
+<section class="slide dark recap" data-min="0.37" data-chapter="Run it in CI">
+  <div class="eyebrow rise">One line to remember</div>
+  <div class="rcol">
+    <div class="one rise">One memory file, one shared skill, enforced guardrails, and a CI job your tests judge.</div>
+    <p class="mistake rise"><b>Most common mistake:</b> trusting the repo's guardrails in CI (pass <code>--allowedTools</code> and <code>--sandbox</code>)</p>
+    <div class="links" data-step="1">
+      <a class="hub" href="https://github.com/EldanGS/Applied-AI-Solution-Architect/tree/main/presentations/05-claude-code-and-codex/code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#c9c8c0" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/EldanGS/Applied-AI-Solution-Architect</a>
+      <span class="social" style="color:#c9c8c0"></span>
+    </div>
+    <div class="next-card" data-step="2"><div class="n">6</div><div><div class="k">Next · Lesson 6</div><div class="t">Prompts + evals</div><div class="d">Stop judging prompts by eye; measure them with an eval.</div></div><div class="arrow">→</div></div>
+  </div>
+  <div class="notes-src">[FACE] One memory file, one shared skill, enforced guardrails, and a CI job your tests judge.
+[→] The repo is in the free hub, linked below. Copy acme-shop into its own git repo and run either script.
+[→] Next, in Lesson 6: stop judging prompts by eye, and measure them with an eval.</div>
+</section>
+
+</div><!-- /stage -->
+
+<div id="notes"><div class="meta"></div><div class="text"></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > .slide'));
+  var bar = document.getElementById('progress');
+  var notes = document.getElementById('notes');
+  var hud = document.getElementById('hud');
+  var help = document.getElementById('help');
+  var NOTES_H = 190;
+  var DECK = stage.dataset.deck || '';
+  var params = new URLSearchParams(location.search);
+  var STATIC = params.has('static');
+  if (STATIC) document.body.classList.add('static');
+  if (params.has('notes')) document.body.classList.add('notes-on');
+  var REDUCED = STATIC || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var total = slides.reduce(function (a, s) { return a + parseFloat(s.dataset.min || 1); }, 0);
+  var cur = 0, step = 0, t0 = null;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ================= Python highlighter ================= */
+  var KW = 'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(' ');
+  var CONSTS = ['True', 'False', 'None'];
+  var BI = 'print len sum min max range enumerate zip dict list set str int float bool isinstance type open sorted any all repr round next iter map filter getattr hasattr tuple super abs format input id hash vars'.split(' ');
+  var RE = /(#[^\n]*)|((?:[rRbBuUfF]{1,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''))|((?:[rRbBuUfF]{1,2})?(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))|(@[A-Za-z_][\w.]*)|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)|(\s+)|([^\sA-Za-z_\d#"']+|.)/g;
+
+  function tokenize(src) {
+    var out = [], m, prevSig = '';
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src)) !== null) {
+      var t = m[0], c = '';
+      if (m[1]) c = 'com';
+      else if (m[2] || m[3]) c = 'str';
+      else if (m[4]) c = 'dec';
+      else if (m[5]) c = 'num';
+      else if (m[6]) {
+        var after = src.slice(RE.lastIndex), nextCh = after.replace(/^[ \t]*/, '').charAt(0);
+        if (CONSTS.indexOf(t) >= 0) c = 'const';
+        else if (KW.indexOf(t) >= 0) c = 'kw';
+        else if (prevSig === 'def') c = 'fn';
+        else if (prevSig === 'class') c = 'cls';
+        else if (after.charAt(0) === '=' && after.charAt(1) !== '=') c = 'arg';
+        else if (nextCh === '(') c = (BI.indexOf(t) >= 0 && prevSig !== '.') ? 'bi' : (/^[A-Z]/.test(t) ? 'cls' : 'fn');
+        else if (/^[A-Z][A-Z0-9_]+$/.test(t)) c = 'const';
+        else if (/^[A-Z]/.test(t)) c = 'cls';
+      }
+      else if (m[7]) c = 'ws';
+      else c = 'pun';
+      if (c !== 'ws') prevSig = m[6] ? t : (c === 'pun' ? t.trim().slice(-1) : '#');
+      out.push({ t: t, c: c });
+    }
+    return out;
+  }
+  function strHTML(t) {
+    if (!/^[rRbBuU]?[fF]|^[fF]/.test(t)) return esc(t);
+    return t.split(/(\{[^{}]*\})/).map(function (p) {
+      return /^\{[^{}]*\}$/.test(p) ? '<span class="sx-int">' + esc(p) + '</span>' : esc(p);
+    }).join('');
+  }
+  /* ================= other languages (v2.3): data-lang="sh|json|toml|yaml|md" ================= */
+  // each rule: [sticky regex, class]; whitespace first, then the first rule that matches; other words stay plain
+  var LANGS = {
+    sh: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/^\$(?= )/my, 'pun'],
+      [/\$\{?[A-Za-z_]\w*\}?/y, 'arg'],
+      [/(?<=\s)--?[A-Za-z][\w-]*/y, 'arg'],
+      [/(?<=^|^\$ |\| |&& |; )[A-Za-z_.\/~][\w.\-\/~]*/my, 'fn'],
+      [/\b\d+(?:\.\d+)?\b/y, 'num'],
+      [/[|&;<>=\\]+/y, 'pun']
+    ],
+    json: [
+      [/"(?:[^"\\\n]|\\.)*"(?=\s*:)/y, 'arg'],
+      [/"(?:[^"\\\n]|\\.)*"/y, 'str'],
+      [/\b(?:true|false|null)\b/y, 'const'],
+      [/-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/y, 'num'],
+      [/\/\/[^\n]*/y, 'com'],
+      [/[{}\[\],:]/y, 'pun']
+    ],
+    toml: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/(?<=^[ \t]*)\[\[?[^\]\n]+\]\]?/my, 'cls'],
+      [/(?<=^[ \t]*)[A-Za-z0-9_.\-"]+(?=[ \t]*=)/my, 'arg'],
+      [/"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/\b(?:true|false)\b/y, 'const'],
+      [/\b\d[\d_]*(?:\.\d+)?\b/y, 'num'],
+      [/[=\[\]{},]/y, 'pun']
+    ],
+    yaml: [
+      [/(?<=^|\s)#[^\n]*/my, 'com'],
+      [/(?<=^[ \t]*(?:- )?)[A-Za-z_][\w.\-]*(?=:(?:\s|$))/my, 'arg'],
+      [/"(?:[^"\\\n]|\\.)*"|'[^'\n]*'/y, 'str'],
+      [/\$\{\{[^}\n]*\}\}/y, 'int'],
+      [/\b(?:true|false|null)\b/y, 'const'],
+      [/\b\d+(?:\.\d+)?\b/y, 'num'],
+      [/[|>:\-\[\]{},]/y, 'pun']
+    ],
+    md: [
+      [/^---[ \t]*$/my, 'pun'],
+      [/^#{1,6} [^\n]*/my, 'kw'],
+      [/(?<=^)[a-z_][\w-]*(?=:\s)/my, 'arg'],
+      [/`[^`\n]+`/y, 'str'],
+      [/\*\*[^*\n]+\*\*/y, 'fn'],
+      [/(?<=^[ \t]*)(?:[-*+]|\d+\.)(?= )/my, 'pun'],
+      [/(?<=^|\s)@[\w.\/~-]+/my, 'cls'],
+      [/\$ARGUMENTS\b|\$\d\b/y, 'int']
+    ]
+  };
+  var WS = /\s+/y, WORD = /[A-Za-z_.\/~][\w.\-\/~]*/y;
+  function ruleTokenize(src, rules) {
+    var out = [], i = 0, m;
+    while (i < src.length) {
+      var hit = null;
+      WS.lastIndex = i;
+      if ((m = WS.exec(src))) hit = { t: m[0], c: 'ws' };
+      for (var r = 0; !hit && r < rules.length; r++) {
+        rules[r][0].lastIndex = i;
+        if ((m = rules[r][0].exec(src)) && m[0]) hit = { t: m[0], c: rules[r][1] };
+      }
+      if (!hit) { WORD.lastIndex = i; m = WORD.exec(src); hit = { t: m ? m[0] : src.charAt(i), c: 'plain' }; }
+      out.push(hit);
+      i += hit.t.length;
+    }
+    return out;
+  }
+  function highlight(pre) {
+    var codeEl = pre.querySelector('code') || pre;
+    var src = codeEl.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var lang = pre.dataset.lang || 'py';
+    var lines = [''];
+    function push(html) { lines[lines.length - 1] += html; }
+    if (lang === 'py') {
+      tokenize(src).forEach(function (tok) {
+        tok.t.split('\n').forEach(function (p, i) {
+          if (i > 0) lines.push('');
+          if (!p) return;
+          if (tok.c === 'ws') push(esc(p));
+          else if (tok.c === 'str') push('<span class="tok sx-str" data-t="' + esc(p) + '">' + strHTML(p) + '</span>');
+          else push('<span class="tok sx-' + tok.c + '" data-t="' + esc(p) + '">' + esc(p) + '</span>');
+        });
+      });
+    } else if (LANGS[lang]) {
+      ruleTokenize(src, LANGS[lang]).forEach(function (tok) {
+        tok.t.split('\n').forEach(function (p, i) {
+          if (i > 0) lines.push('');
+          if (!p) return;
+          if (tok.c === 'ws') push(esc(p));
+          else push('<span class="tok sx-' + tok.c + '" data-t="' + esc(p) + '">' + esc(p) + '</span>');
+        });
+      });
+    } else {
+      src.split('\n').forEach(function (l, i) { if (i) lines.push(''); push(esc(l)); });
+    }
+    var start = parseInt(pre.dataset.start || '1', 10);
+    codeEl.innerHTML = lines.map(function (l, i) {
+      return '<span class="ln" data-n="' + (start + i) + '"><span class="lc">' + l + '</span></span>';
+    }).join('');
+  }
+
+  /* ================= specs ================= */
+  function parseSpec(s) { // "1:3-4 2:6,8 3:all" -> [{k:1,v:'3-4'}, ...]
+    if (!s) return [];
+    return s.trim().split(/\s+/).map(function (part) {
+      var i = part.indexOf(':');
+      return { k: parseInt(part.slice(0, i), 10), v: part.slice(i + 1) };
+    }).sort(function (a, b) { return a.k - b.k; });
+  }
+  function lineSet(v) {
+    var set = {};
+    if (!v || v === 'all' || v === 'none') return set;
+    v.split(',').forEach(function (r) {
+      var ab = r.split('-'), a = parseInt(ab[0], 10), b = parseInt(ab[1] || ab[0], 10);
+      for (var i = a; i <= b; i++) set[i] = true;
+    });
+    return set;
+  }
+
+  /* ================= typing ================= */
+  function textNodes(el) {
+    var arr = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) arr.push(w.currentNode);
+    return arr;
+  }
+  function capture(el) { if (!el._full) el._full = textNodes(el).map(function (n) { return n.nodeValue; }); return el._full; }
+  function restore(el) { if (!el._full) return; textNodes(el).forEach(function (n, i) { n.nodeValue = el._full[i] || ''; }); }
+  function stopTyping(el) {
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (el._timer) clearTimeout(el._timer);
+    if (el._iv) clearInterval(el._iv);
+    el._raf = el._timer = el._iv = null;
+  }
+  function typeInto(el, opts) {
+    opts = opts || {};
+    stopTyping(el);
+    var full = capture(el), nodes = textNodes(el);
+    var totalChars = full.reduce(function (a, s) { return a + s.length; }, 0);
+    if (REDUCED || totalChars === 0) { restore(el); if (opts.done) opts.done(); return; }
+    nodes.forEach(function (n) { n.nodeValue = ''; });
+    var cps = opts.cps || Math.max(60, totalChars / ((opts.dur || 1600) / 1000));
+    var t1 = null, shown = 0;
+    function frame(ts) {
+      if (t1 === null) t1 = ts;
+      var want = Math.min(totalChars, Math.floor((ts - t1) / 1000 * cps) + 1);
+      if (want > shown) {
+        var left = want;
+        for (var i = 0; i < nodes.length; i++) {
+          var take = Math.min(full[i].length, Math.max(0, left));
+          nodes[i].nodeValue = full[i].slice(0, take);
+          left -= take;
+        }
+        shown = want;
+      }
+      if (shown < totalChars) el._raf = requestAnimationFrame(frame);
+      else { el._raf = null; if (opts.done) opts.done(); }
+    }
+    el._raf = requestAnimationFrame(frame);
+  }
+
+  /* ================= terminal ================= */
+  var SPIN = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  function runTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out) return;
+    stopTyping(out);
+    if (out._orig === undefined) out._orig = out.innerHTML;
+    var cmd = out.dataset.cmd, wait = parseInt(out.dataset.wait || '0', 10);
+    var promptHTML = cmd ? '<span class="pl"><span class="ps">$</span> <span class="cmd">' + esc(cmd) + '</span></span>\n' : '';
+    if (REDUCED) { out.innerHTML = promptHTML + out._orig; return; }
+    out.innerHTML = promptHTML + '<span class="holder"></span><span class="caret"></span>';
+    var holder = out.querySelector('.holder');
+    function body() {
+      holder.innerHTML = out._orig;
+      holder._full = null;
+      typeInto(holder, { dur: Math.min(2600, 450 + holder.textContent.length * 5) });
+      out._holder = holder;
+    }
+    function spin() {
+      if (wait <= 0) return body();
+      var f = 0;
+      holder.innerHTML = '<span class="wait"></span>';
+      var w = holder.firstChild;
+      w.textContent = SPIN[0] + ' waiting for the model…';
+      out._iv = setInterval(function () { w.textContent = SPIN[++f % SPIN.length] + ' waiting for the model…'; }, 80);
+      out._timer = setTimeout(function () { clearInterval(out._iv); out._iv = null; body(); }, wait);
+    }
+    if (cmd) {
+      var c = out.querySelector('.cmd');
+      typeInto(c, { cps: 34, done: function () { out._timer = setTimeout(spin, 260); } });
+      out._cmd = c;
+    } else spin();
+  }
+  function resetTerm(term) {
+    var out = term.querySelector('pre.out');
+    if (!out || out._orig === undefined) return;
+    stopTyping(out);
+    if (out._cmd) stopTyping(out._cmd);
+    if (out._holder) stopTyping(out._holder);
+    out.innerHTML = '';
+  }
+
+  /* ================= count-up ================= */
+  function runCount(el) {
+    var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10);
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    function fmt(v) { return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; }
+    stopTyping(el);
+    if (REDUCED) { el.textContent = fmt(to); return; }
+    var d = parseInt(el.dataset.dur || '1300', 10), s0 = null;
+    function f(ts) {
+      if (s0 === null) s0 = ts;
+      var p = Math.min(1, (ts - s0) / d), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e);
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    }
+    el._raf = requestAnimationFrame(f);
+  }
+
+  /* ================= setup ================= */
+  var SOC = (document.getElementById('soc-tpl') || { innerHTML: '' }).innerHTML;
+  slides.forEach(function (s, i) {
+    var chrome = document.createElement('div');
+    chrome.className = 'chrome';
+    chrome.innerHTML = SOC + '<span class="chap">' + esc(DECK) + (s.dataset.chapter ? ' · ' + esc(s.dataset.chapter) : '') + ' · ' + (i + 1) + ' / ' + slides.length + '</span>';
+    s.appendChild(chrome);
+    s.querySelectorAll('.social').forEach(function (x) { if (!x.innerHTML.trim()) x.innerHTML = SOC; });
+    s.querySelectorAll('.rise').forEach(function (el, j) { el.style.setProperty('--i', j); });
+    s.querySelectorAll('.kinetic').forEach(function (h) {
+      var wi = 0;
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.nodeValue.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--wi', wi++); w.textContent = part; frag.appendChild(w);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+        });
+      })(h);
+    });
+    s.querySelectorAll('pre.code').forEach(highlight);
+    s.querySelectorAll('pre.code[data-add]').forEach(function (pre) {
+      parseSpec(pre.dataset.add).forEach(function (sp) {
+        var set = lineSet(sp.v);
+        pre.querySelectorAll('.ln').forEach(function (ln) {
+          if (set[parseInt(ln.dataset.n, 10)]) { ln.classList.add('later'); ln.dataset.addAt = sp.k; capture(ln.querySelector('.lc')); }
+        });
+      });
+    });
+    s.querySelectorAll('.draw').forEach(function (p) {
+      try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2); } catch (e) {}
+    });
+    var mx = 0;
+    s.querySelectorAll('[data-step]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.step, 10) || 0); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.until, 10) || 0); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { mx = Math.max(mx, parseInt(el.dataset.dim, 10) || 0); });
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      ['hl', 'add', 'tok', 'zoom'].forEach(function (k) { parseSpec(pre.dataset[k]).forEach(function (sp) { mx = Math.max(mx, sp.k); }); });
+    });
+    s._max = mx;
+  });
+
+  /* shrink code/terminal fonts until the content fits, then lock heights (no layout jumps while typing) */
+  function fitBox(el, min) {
+    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+    while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && size > min && guard++ < 80) {
+      size -= 0.5; el.style.fontSize = size + 'px';
+    }
+    return size;
+  }
+  function autofit() {
+    document.body.classList.add('fitting');
+    slides.forEach(function (s) {
+      // 1) terminals: open state, fit, lock height (typing never moves the layout)
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.add('fit-open'); });
+      s.querySelectorAll('.term pre.out').forEach(function (out) {
+        var saved = out.innerHTML, cmd = out.dataset.cmd;
+        if (cmd) out.innerHTML = '<span class="ps">$</span> ' + esc(cmd) + '\n' + saved + '<span class="caret"></span>';
+        fitBox(out, 13);
+        out.style.height = out.offsetHeight + 'px';
+        out.style.flex = 'none';
+        out.innerHTML = saved;
+        var t = out.closest('.term');
+        t.style.setProperty('--th', (t.offsetHeight + 4) + 'px');
+      });
+      // 2) code: largest size that fits, with terminals open ("with") and, in stacks, collapsed ("alone")
+      s.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.classList.add('measuring');
+        var start = parseFloat(getComputedStyle(pre).fontSize);
+        pre.dataset.fitWith = fitBox(pre, 16);
+        var stack = pre.closest('.lay-stack'), term = stack && stack.querySelector(':scope > .term[data-step]');
+        if (term) {
+          term.classList.remove('fit-open');
+          pre.style.fontSize = start + 'px';
+          pre.dataset.fitAlone = fitBox(pre, 16);
+          term.classList.add('fit-open');
+        } else pre.dataset.fitAlone = pre.dataset.fitWith;
+        pre.style.fontSize = pre.dataset.fitAlone + 'px';
+        pre.classList.remove('measuring');
+      });
+      s.querySelectorAll('.term').forEach(function (t) { t.classList.remove('fit-open'); });
+    });
+    void document.body.offsetHeight; // flush final sizes before transitions come back
+    document.body.classList.remove('fitting');
+  }
+  function stackSizes(s, k, active) {
+    s.querySelectorAll('.lay-stack').forEach(function (st) {
+      var term = st.querySelector(':scope > .term[data-step]');
+      var open = !term || (active && shownAt(term, s, k));
+      st.querySelectorAll('pre.code').forEach(function (pre) {
+        pre.style.fontSize = (open ? pre.dataset.fitWith : pre.dataset.fitAlone) + 'px';
+      });
+    });
+  }
+  function currentScale() { var r = stage.getBoundingClientRect(); return r.width / 1280 || 1; }
+
+  /* ================= steps ================= */
+  function stepOf(el) { return el.hasAttribute('data-step') ? parseInt(el.dataset.step, 10) : 0; }
+  function shownAt(el, s, k) {
+    for (var n = el; n && n !== s; n = n.parentElement || n.parentNode) {
+      if (!n.hasAttribute) continue;
+      if (n.hasAttribute('data-step') && k < stepOf(n)) return false;
+      if (n.hasAttribute('data-until') && k >= parseInt(n.dataset.until, 10)) return false;
+    }
+    return true;
+  }
+  function isSmil(el) { return el.tagName === 'animateMotion' || el.tagName === 'animate' || el.tagName === 'animateTransform'; }
+  function setGo(el, on) {
+    var smil = isSmil(el), was = smil ? !!el._go : el.classList.contains('go');
+    if (on === was) return;
+    if (smil) el._go = on; else el.classList.toggle('go', on);
+    if (on) {
+      if (el.classList && el.classList.contains('term')) runTerm(el);
+      if (el.classList && el.classList.contains('count')) runCount(el);
+      if (smil) { try { el.beginElement(); } catch (e) {} }
+    } else {
+      if (el.classList && el.classList.contains('term')) resetTerm(el);
+      if (smil) { try { el.endElement(); } catch (e) {} }
+    }
+  }
+  var ANIM = '.term, .count, .draw, .pop, .pulse, .ring, .grow, .grow-y, animateMotion[begin="indefinite"], animate[begin="indefinite"], animateTransform[begin="indefinite"]';
+
+  function apply(s, k, active, forward) {
+    s.querySelectorAll('[data-step]').forEach(function (el) { el.classList.toggle('on', active && k >= stepOf(el)); });
+    s.querySelectorAll('[data-until]').forEach(function (el) { el.classList.toggle('gone', active && k >= parseInt(el.dataset.until, 10)); });
+    s.querySelectorAll('[data-dim]').forEach(function (el) { el.classList.toggle('dimmed-out', active && k >= parseInt(el.dataset.dim, 10)); });
+    s.querySelectorAll(ANIM).forEach(function (el) { setGo(el, active && shownAt(el, s, k)); });
+    stackSizes(s, k, active);
+    s.querySelectorAll('pre.code').forEach(function (pre) {
+      var curSpec = null;
+      parseSpec(pre.dataset.hl).forEach(function (sp) { if (sp.k <= k) curSpec = sp; });
+      var set = curSpec ? lineSet(curSpec.v) : {};
+      var focus = !!(active && curSpec && Object.keys(set).length);
+      pre.classList.toggle('focus', focus);
+      zoom(pre, k, active);
+      var delay = 120;
+      pre.querySelectorAll('.ln').forEach(function (ln) {
+        ln.classList.toggle('hl', focus && !!set[parseInt(ln.dataset.n, 10)]);
+        if (!ln.dataset.addAt) return;
+        var at = parseInt(ln.dataset.addAt, 10), show = active && k >= at, lc = ln.querySelector('.lc');
+        ln.classList.toggle('shown', show);
+        stopTyping(lc);
+        if (show && forward && k === at && !REDUCED) {
+          // type newly added lines one after another
+          var len = lc._full.join('').length, dur = Math.max(260, Math.min(1100, len * 24));
+          textNodes(lc).forEach(function (n) { n.nodeValue = ''; });
+          lc._timer = setTimeout(function () { typeInto(lc, { dur: dur }); }, delay);
+          delay += dur + 80;
+        } else restore(lc);
+      });
+      var words = [];
+      parseSpec(pre.dataset.tok).forEach(function (sp) { if (sp.k === k) words = words.concat(sp.v.split(',')); });
+      pre.querySelectorAll('.tok').forEach(function (t) {
+        var txt = t.dataset.t;
+        t.classList.toggle('tok-on', active && words.some(function (w) { return w === txt || '"' + w + '"' === txt || "'" + w + "'" === txt; }));
+      });
+    });
+  }
+
+  function zoom(pre, k, active) {
+    if (!pre.dataset.zoom) return;
+    var ed = pre.closest('.editor'), box = pre.closest('.stagebox');
+    if (!ed) return;
+    var sp = null;
+    parseSpec(pre.dataset.zoom).forEach(function (x) { if (x.k <= k) sp = x; });
+    var v = sp ? sp.v : 'none', parts = v.split('@'), set = lineSet(parts[0]);
+    var nums = Object.keys(set).map(Number);
+    if (!active || !nums.length) { ed.style.transform = ''; if (box) box.classList.remove('zoomed'); return; }
+    var lines = Array.prototype.slice.call(pre.querySelectorAll('.ln')).filter(function (ln) { return set[parseInt(ln.dataset.n, 10)]; });
+    if (!lines.length) return;
+    var top = lines[0].offsetTop - ed.offsetTop, last = lines[lines.length - 1];
+    var bottom = last.offsetTop + last.offsetHeight - ed.offsetTop;
+    var sc = parseFloat(parts[1] || '1.25');
+    ed.style.transformOrigin = '60px ' + ((top + bottom) / 2) + 'px';
+    ed.style.transform = 'scale(' + sc + ')';
+    if (box) box.classList.add('zoomed');
+  }
+
+  function fit() {
+    var availH = window.innerHeight - (document.body.classList.contains('notes-on') ? NOTES_H : 0);
+    var sc = Math.min(window.innerWidth / 1280, availH / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + sc + ')';
+    stage.style.top = (availH / 2) + 'px';
+  }
+  function words(t) { return (t.trim().match(/\S+/g) || []).length; }
+  function plannedBefore(i) { var e = 0; for (var j = 0; j < i; j++) e += parseFloat(slides[j].dataset.min || 1); return e; }
+  function mmss(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  function show(prev, entering, forward) {
+    var s = slides[cur];
+    if (prev !== null && prev !== cur) { slides[prev].classList.remove('active'); apply(slides[prev], -1, false, false); }
+    if (entering) { s.classList.remove('active'); void s.offsetWidth; }
+    s.classList.add('active');
+    apply(s, step, true, forward);
+    bar.style.width = ((cur + (s._max ? step / (s._max + 1) : 0) + 1) / slides.length * 100) + '%';
+    var src = s.querySelector('.notes-src'), txt = src ? src.textContent.trim() : '';
+    var segs = txt.split('[→]').map(function (x) { return x.trim(); });
+    notes.querySelector('.meta').textContent = 'Slide ' + (cur + 1) + '/' + slides.length + ' · step ' + step + '/' + s._max +
+      ' · ' + (s.dataset.chapter || '') + ' · ~' + s.dataset.min + ' min (' + words(txt.replace(/\[→\]|\[FACE\]/g, '')) + ' words) · planned start ' + mmss(plannedBefore(cur)) + ' of ' + mmss(total);
+    var box = notes.querySelector('.text');
+    box.innerHTML = segs.map(function (sg, i) {
+      var cls = 'seg' + (i === step ? ' cur' : (i < step ? ' done' : ''));
+      return '<div class="' + cls + '"><span class="cue">' + (i ? '→' + i : '▶') + '</span>' +
+        esc(sg).replace(/\[FACE\]\s*/g, '<span class="face">FACE</span>') + '</div>';
+    }).join('');
+    var curSeg = box.querySelector('.seg.cur');
+    if (curSeg && document.body.classList.contains('notes-on')) notes.scrollTop = Math.max(0, curSeg.offsetTop - 40);
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1) + (step ? '.' + step : '')); } catch (e) {}
+    updateHud();
+  }
+  function go(n, k) {
+    var prev = cur;
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    var entering = n !== cur;
+    var forward = n > cur;
+    cur = n;
+    step = (k === 'max') ? slides[n]._max : (k || 0);
+    if (t0 === null && (n > 0 || step > 0)) t0 = Date.now();
+    show(entering ? prev : null, entering, forward);
+  }
+  function next() {
+    if (step < slides[cur]._max) { step++; if (t0 === null) t0 = Date.now(); show(null, false, true); }
+    else if (cur < slides.length - 1) go(cur + 1, 0);
+  }
+  function back() {
+    if (step > 0) { step--; show(null, false, false); }
+    else if (cur > 0) go(cur - 1, 'max');
+  }
+  function replay() {
+    var s = slides[cur];
+    apply(s, -1, false, false);
+    show(null, true, true);
+  }
+
+  function updateHud() {
+    if (!document.body.classList.contains('hud-on')) return;
+    var el = t0 ? (Date.now() - t0) / 60000 : 0, plan = plannedBefore(cur);
+    hud.textContent = mmss(el) + ' elapsed · plan ' + mmss(plan) + ' · total ' + mmss(total);
+    hud.classList.toggle('late', el - plan > 0.5);
+  }
+  setInterval(updateHud, 1000);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    help.classList.add('hide');
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); back(); break;
+      case 'Home': go(0, 0); break;
+      case 'End': go(slides.length - 1, 0); break;
+      case 'r': case 'R': replay(); break;
+      case 'n': case 'N': document.body.classList.toggle('notes-on'); fit(); break;
+      case 't': case 'T': document.body.classList.toggle('hud-on'); if (t0 === null) t0 = Date.now(); updateHud(); break;
+      case 'b': case 'B': case '.': document.body.classList.toggle('black'); break;
+      case 'f': case 'F':
+        if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+        else document.exitFullscreen();
+        break;
+    }
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var r = stage.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.25) back(); else next();
+  });
+  var tx = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else back(); }
+    tx = null;
+  });
+  var idle = null;
+  document.addEventListener('mousemove', function () {
+    document.body.classList.remove('hide-cursor'); clearTimeout(idle);
+    idle = setTimeout(function () { document.body.classList.add('hide-cursor'); }, 1800);
+  });
+  setTimeout(function () { help.classList.add('hide'); }, 4000);
+  window.addEventListener('resize', fit);
+
+  function start() {
+    fit();
+    autofit();
+    var m = (location.hash || '').slice(1).split('.');
+    var h = parseInt(m[0], 10), k = parseInt(m[1] || '0', 10);
+    if (h >= 1 && h <= slides.length) { cur = h - 1; step = Math.max(0, Math.min(k || 0, slides[cur]._max)); }
+    show(null, true, true);
+    document.body.classList.add('ready');
+  }
+  fit();
+  var started = false;
+  function once() { if (!started) { started = true; start(); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(once);
+  window.addEventListener('load', once);
+  setTimeout(once, 2500);
+})();
+
+</script>
+</body>
+</html>

@@ -12,10 +12,10 @@ It is a capstone, not a chapter: the theory lives in the chapters linked below, 
 
 | Concept you need | Claude chapter | OpenAI chapter |
 |---|---|---|
-| Strict schemas, `tool_choice`, syntax vs semantic errors | [2 — Tool use, 2.3–2.5](../../../anthropic-claude/02-tool-use/README.md#24-json-schemas-for-structured-output) | [02 — Structured Outputs, 2.3 and 2.6–2.8](../../../openai-codex/02-function-calling-and-structured-outputs/README.md#23-strict-mode-schema-rules) |
-| Few-shot for varied formats, validation and retry with feedback | [6 — Prompt engineering, 6.1 and 6.5](../../../anthropic-claude/06-prompt-engineering/README.md#65-validation-and-retry-with-feedback) | [06 — Prompts and evals, 6.3 and 6.6](../../../openai-codex/06-prompt-engineering-and-evals/README.md#66-validation-and-retry-with-feedback) |
-| Batch lifecycle, `custom_id`, resubmitting failures, SLA math | [7 — Message Batches](../../../anthropic-claude/07-message-batches/README.md#76-result-types-and-resubmitting-only-the-failures) | [07 — Batch and cost](../../../openai-codex/07-batch-and-cost/README.md#74-reading-results-and-handling-failures) |
-| Confidence calibration, segment accuracy, stratified sampling, review routing | [9 — Human in the loop, 9.7–9.9](../../../anthropic-claude/09-escalation-human-in-the-loop/README.md#97-confidence-calibration) | [09 — Human in the loop, 9.8–9.9](../../../openai-codex/09-escalation-human-in-the-loop/README.md#98-confidence-calibration-with-labeled-sets) |
+| Strict schemas, `tool_choice`, syntax vs semantic errors | [2 — Tool use, 2.3–2.5](../../../anthropic-claude-solution-architect/02-tool-use/README.md#24-json-schemas-for-structured-output) | [02 — Structured Outputs, 2.3 and 2.6–2.8](../../../openai-codex-solution-architect/02-function-calling-and-structured-outputs/README.md#23-strict-mode-schema-rules) |
+| Few-shot for varied formats, validation and retry with feedback | [6 — Prompt engineering, 6.1 and 6.5](../../../anthropic-claude-solution-architect/06-prompt-engineering/README.md#65-validation-and-retry-with-feedback) | [06 — Prompts and evals, 6.3 and 6.6](../../../openai-codex-solution-architect/06-prompt-engineering-and-evals/README.md#66-validation-and-retry-with-feedback) |
+| Batch lifecycle, `custom_id`, resubmitting failures, SLA math | [7 — Message Batches](../../../anthropic-claude-solution-architect/07-message-batches/README.md#76-result-types-and-resubmitting-only-the-failures) | [07 — Batch and cost](../../../openai-codex-solution-architect/07-batch-and-cost/README.md#74-reading-results-and-handling-failures) |
+| Confidence calibration, segment accuracy, stratified sampling, review routing | [9 — Human in the loop, 9.7–9.9](../../../anthropic-claude-solution-architect/09-escalation-human-in-the-loop/README.md#97-confidence-calibration) | [09 — Human in the loop, 9.8–9.9](../../../openai-codex-solution-architect/09-escalation-human-in-the-loop/README.md#98-confidence-calibration-with-labeled-sets) |
 
 ## The brief
 
@@ -104,7 +104,7 @@ Limits to stay inside: on Claude, at most 24 optional parameters and 16 union-ty
 | | Claude | OpenAI |
 |---|---|---|
 | Recommended | `output_config={"format": {"type": "json_schema", "schema": ...}}` | `text={"format": {"type": "json_schema", "name": ..., "schema": ..., "strict": True}}` |
-| Tool alternative | A tool with `"strict": true` whose `input_schema` is the contract. Forced `tool_choice` (`any` / `{"type": "tool"}`) guarantees the call on models that accept it (for example Claude Haiku 4.5); Claude Sonnet 5.5, Opus 5.5 and Fable 5.1 reject forced tool use with a 400, also inside batches, so on those use `auto` + a code check, or `output_config.format` | A strict function tool; in a batch file you write the raw schema yourself (`responses.parse(text_format=...)` does not exist inside JSONL) |
+| Tool alternative | A tool with `"strict": true` whose `input_schema` is the contract. Forced `tool_choice` (`any` / `{"type": "tool"}`) guarantees the call on models that accept it (for example Claude Haiku 5.5, where the forced call skips thinking); Claude Sonnet 5.5, Opus 5.5, Fable 5.2, Fable 5.1 and Mythos 5.2/5.1 reject forced tool use with a 400, also inside batches, so on those use `auto` + a code check, or `output_config.format` | A strict function tool; in a batch file you write the raw schema yourself (`responses.parse(text_format=...)` does not exist inside JSONL) |
 | Still possible despite the schema | Refusal (`stop_reason: "refusal"`), truncation (`max_tokens`), enum letter-casing | Refusal content part, `status: "incomplete"` |
 
 ### 3.3 Prompt and few-shot examples for varied formats
@@ -172,12 +172,12 @@ Report a matrix, not a number. In the simulation the pilot's aggregate field acc
 
 ### 3.9 Cost comparison
 
-List prices checked on 2026-10-03, USD per million tokens (input / output). Both vendors' batch price is 50% of standard.
+List prices checked on 2026-11-26, USD per million tokens (input / output). Both vendors' batch price is 50% of standard.
 
 | Model | Standard | Batch | Notes |
 |---|---|---|---|
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 | **$1 / $5** | Minimum cacheable prefix 512 tokens |
-| Claude Haiku 4.5 (`claude-haiku-4-5`) | $1 / $5 | **$0.50 / $2.50** | Accepts forced `tool_choice`; minimum cacheable prefix 4,096 tokens |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | $0.10 / $0.50 (prompts up to 100K tokens) | **$0.05 / $0.25** | Accepts forced `tool_choice`; minimum cacheable prefix 512 tokens; thinking on by default; can stop with `stop_reason: "refusal"` |
 | `gpt-6-luna` | $0.10 / $0.50 | **$0.05 / $0.25** | Reasoning tokens are billed as output |
 | `gpt-6.1-sol` | $2.00 / $10.00 | **$1.00 / $5.00** | |
 
@@ -186,7 +186,7 @@ List prices checked on 2026-10-03, USD per million tokens (input / output). Both
 | Option | Input | Output | Model cost per month |
 |---|---|---|---|
 | Sonnet 5.5, batch | 250M × $1 = $250 | 60M × $5 = $300 | **$550** (synchronous: $1,100) |
-| Haiku 4.5, batch | 250M × $0.50 = $125 | 60M × $2.50 = $150 | **$275** |
+| Haiku 5.5, batch | 250M × $0.05 = $12.50 | 60M × $0.25 = $15 | **$27.50** + thinking tokens |
 | `gpt-6-luna`, batch | 250M × $0.05 = $12.50 | 60M × $0.25 = $15 | **$27.50** + reasoning tokens |
 | `gpt-6.1-sol`, batch | 250M × $1 = $250 | 60M × $5 = $300 | **$550** + reasoning tokens |
 | Human review | If 10% of documents need 2 field reviews at $0.40 each | | **$8,000** |
@@ -195,7 +195,7 @@ Three conclusions the client needs to hear:
 
 1. **Human review dominates.** A model that is cheaper per token but sends a few percent more fields to reviewers costs more overall. Compare candidate models on the labeled sample by **cost per accepted document** (tokens + retries + review), not by token price. The notebook's cost table reuses one simulated quality profile for every model on purpose, to show the arithmetic; real models differ, so measure.
 2. **Retries are a small, priced line.** Synchronous retries cost twice the batch rate but only for the remainder; that is the price of meeting a 30-hour SLA.
-3. **Caching is a bonus, not a plan.** The shared prefix is cacheable on Sonnet 5.5 and Opus 5.5 (512-token minimum) but below Haiku 4.5's 4,096-token minimum, and around OpenAI's 1,024-token minimum on GPT-6 models. Anthropic documents batch cache hits as best-effort, and OpenAI's caching guide does not cover batches, so model cost without them.
+3. **Caching is a bonus, not a plan.** The shared prefix is cacheable on Sonnet 5.5, Opus 5.5 and Haiku 5.5 (512-token minimum; the previous-generation Haiku 4.5 needs 4,096), and around OpenAI's 1,024-token minimum on GPT-6 models. Anthropic documents batch cache hits as best-effort, and OpenAI's caching guide does not cover batches, so model cost without them.
 
 Pricing arithmetic is out of scope for the CCAR-F exam (`CCAR-F/APPX/OUT/11`); it is in scope for CCDV-F 5.4 and for every real proposal.
 
@@ -223,7 +223,7 @@ Tick each one from your own run of the notebooks.
 | [`01_practice.ipynb`](01_practice.ipynb) | 3.1–3.9: deterministic corpus with labels; canonical Pydantic contract and two strict wire schemas with a linter; a naive-schema fabrication experiment; few-shot prompt chosen on a labeled sample; validator with retryable/non-retryable issues and retry-with-feedback through the **real** SDKs; `FakeClaudeBatches` and `FakeOpenAIBatches` (real `anthropic` / `openai` clients over `httpx2.MockTransport`, virtual clock); `ClaudeBatchBackend` (JSON outputs or strict tool) and `OpenAIBatchBackend` (JSONL + files); a resumable manifest with crash, timeout and network-error recovery; the forced-`tool_choice` trap; SLA windows and an arrival simulation; calibration on a 600-document labeled set, thresholds per document type × field, field-level routing with capacity and a stratified audit; accuracy matrix; cost table | **Mini-project:** `run_end_to_end()` runs the full pipeline on both stacks with and without pre-flight chunking and prints terminal states, auto-accept rate, review load, accuracy and cost per accepted document. A `RUN_LIVE = False` flag guards a small live run on both real batch APIs |
 | [`02_homework.ipynb`](02_homework.ipynb) | Self-test for the whole capstone | 10 original scenario questions (hashed answer key); 6 offline exercises with auto-checks (schemas for both vendors' strict modes, a semantic validator, the retry follow-up and its stopping rule, a failures-only resubmission plan with chunking, SLA window and cost per accepted document, thresholds per segment and routing); an architecture scenario with a rubric; a scorecard (pass mark 72%) |
 
-Theory stays in the chapters; notebooks hold code. Run them from the repo root venv (see [../../../00-prerequisites/README.md](../../../00-prerequisites/README.md)).
+Theory stays in the chapters; notebooks hold code. Run them from the repo root venv (see [../../../ai-architect-foundations/README.md](../../../ai-architect-foundations/README.md)).
 
 ## Rubric
 
@@ -327,7 +327,7 @@ Five quick questions on the decisions this capstone turns on. The [homework](02_
 
 ## Certification coverage
 
-Requirement IDs come from the official exam guides, Academy course outlines and the role-competency list (see the [Claude path overview](../../../anthropic-claude/README.md)). **Primary** means this capstone is where the item is built end to end; **Supporting** means it is applied here and taught in full in the linked chapters. "Practice" and "homework" refer to this folder's two notebooks.
+Requirement IDs come from the official exam guides, Academy course outlines and the role-competency list (see the [Claude path overview](../../../anthropic-claude-solution-architect/README.md)). **Primary** means this capstone is where the item is built end to end; **Supporting** means it is applied here and taught in full in the linked chapters. "Practice" and "homework" refer to this folder's two notebooks.
 
 | Requirement ID | What it asks (short) | Where in this chapter | Depth (Primary/Supporting) |
 |---|---|---|---|
